@@ -6,6 +6,8 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\TimeSlotController;
 use App\Http\Controllers\Admin\BookingController;
+use App\Http\Controllers\Admin\StaffRequestController;
+use App\Http\Controllers\Admin\TicketTypeController;
 
 Route::view('/museum', 'landing')->name('landing');// Home
 
@@ -69,4 +71,35 @@ Route::middleware(['auth', 'admin'])
 
         Route::patch('/bookings/{id}/cancel', [BookingController::class, 'cancel'])
             ->name('bookings.cancel');
+
+            Route::get('/staff-requests', [StaffRequestController::class, 'index'])
+               ->name('staff.index');
+
+               Route::patch('/staff-requests/{id}/approve',
+    [StaffRequestController::class, 'approve'])
+    ->name('staff.approve');
+
+Route::patch('/staff-requests/{id}/reject',
+    [StaffRequestController::class, 'reject'])
+    ->name('staff.reject');
+
+
+    Route::get('/ticket-types', [TicketTypeController::class, 'index'])
+    ->name('ticket-types.index');
+
+
+    Route::get('/ticket-types', [TicketTypeController::class, 'index'])
+    ->name('ticket-types.index');
+
+Route::post('/ticket-types', [TicketTypeController::class, 'store'])
+    ->name('ticket-types.store');
+
+Route::put('/ticket-types/{id}', [TicketTypeController::class, 'update'])
+    ->name('ticket-types.update');
+
+Route::patch('/ticket-types/{id}/status', [TicketTypeController::class, 'toggleStatus'])
+    ->name('ticket-types.status');
+
+Route::delete('/ticket-types/{id}', [TicketTypeController::class, 'destroy'])
+    ->name('ticket-types.destroy');
     });

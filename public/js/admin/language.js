@@ -1,6 +1,100 @@
 (function () {
 
     const translations = {
+                // Ticket Types
+
+        "Manage museum ticket types and prices.": "إدارة أنواع تذاكر المتحف وأسعارها.",
+        "All Ticket Types": "جميع أنواع التذاكر",
+        "View and manage available ticket types.": "عرض وإدارة أنواع التذاكر المتاحة.",
+
+        // Statistics
+
+        "Total Ticket Types": "إجمالي أنواع التذاكر",
+        "Active Tickets": "التذاكر المفعلة",
+        "Inactive Tickets": "التذاكر غير المفعلة",
+
+        // Actions and Forms
+
+        "Add Ticket Type": "إضافة نوع تذكرة",
+        "Edit Ticket Type": "تعديل نوع التذكرة",
+        "Description": "الوصف",
+        "Price": "السعر",
+        "Price (JOD)": "السعر (د.أ)",
+        "Activate": "تفعيل",
+        "Deactivate": "إيقاف التفعيل",
+        "Enter ticket name": "أدخل اسم التذكرة",
+        "Enter ticket description": "أدخل وصف التذكرة",
+        "No ticket types found.": "لا توجد أنواع تذاكر.",
+
+        // Ticket Messages
+
+        "Ticket type added successfully": "تمت إضافة نوع التذكرة بنجاح",
+        "Ticket type updated successfully": "تم تعديل نوع التذكرة بنجاح",
+        "Ticket status updated successfully": "تم تحديث حالة التذكرة بنجاح",
+        "Ticket type deleted successfully": "تم حذف نوع التذكرة بنجاح",
+        "Cannot delete a ticket type linked to bookings": "لا يمكن حذف نوع تذكرة مرتبط بحجوزات",
+
+        // Ticket Names
+
+        "Resident Families": "العائلات المقيمة في الأردن",
+        "Non-Resident Families": "العائلات غير المقيمة في الأردن",
+        "Children Under 1 Year": "الأطفال دون عمر السنة",
+        "Organized Groups": "المجموعات المنظمة",
+        "Non-Member Private Schools": "المدارس الخاصة غير الأعضاء",
+        "Museum Members": "أعضاء المتحف",
+        "Member Schools": "المدارس الأعضاء",
+
+        // Ticket Descriptions
+
+        "Admission per person for families residing in Jordan.": "رسوم الدخول للشخص الواحد للعائلات المقيمة في الأردن.",
+
+        "Admission per person for non-resident families.": "رسوم الدخول للشخص الواحد للعائلات غير المقيمة في الأردن.",
+
+        "Free admission for children under one year old.": "دخول مجاني للأطفال دون عمر السنة.",
+
+        "Admission per person for organized groups of 10 or more.": "رسوم الدخول للشخص الواحد للمجموعات المنظمة المكونة من 10 أشخاص فأكثر.",
+
+        "Admission per person for non-member private schools.": "رسوم الدخول للشخص الواحد للمدارس الخاصة غير الأعضاء.",
+
+        "Free admission for museum members.": "دخول مجاني لأعضاء المتحف.",
+
+        "Free admission according to the annual membership quota.": "دخول مجاني وفقاً للحصة السنوية للعضوية.",
+
+        // Demo Tickets
+
+        "Demo Adult Ticket": "تذكرة بالغ تجريبية",
+        "Demo Child Ticket": "تذكرة طفل تجريبية",
+        "Demo Group Ticket": "تذكرة مجموعة تجريبية",
+
+        // Ticket Validation
+
+        "The name field is required.": "اسم التذكرة مطلوب.",
+        "The name field must be a string.": "يجب أن يكون اسم التذكرة نصاً.",
+        "The name field must not be greater than 255 characters.": "يجب ألا يتجاوز اسم التذكرة 255 حرفاً.",
+        "The description field must be a string.": "يجب أن يكون الوصف نصاً.",
+        "The price field is required.": "سعر التذكرة مطلوب.",
+        "The price field must be a number.": "يجب أن يكون السعر رقماً.",
+        "The price field must be at least 0.": "يجب ألا يقل السعر عن صفر.",
+        "The price field must not be greater than 9999999.999.": "السعر يتجاوز الحد المسموح.",
+        "The price field must have 0-3 decimal places.": "يجب ألا يتجاوز السعر ثلاث منازل عشرية.",
+
+        // Staff Requests
+
+        "Review and manage staff registration requests.": "مراجعة وإدارة طلبات تسجيل الموظفين.",
+        "All Staff Members": "جميع الموظفين",
+        "Review staff accounts and their approval status.": "مراجعة حسابات الموظفين وحالة الموافقة عليها.",
+        "Total Staff": "إجمالي الموظفين",
+        "Pending Requests": "الطلبات المعلقة",
+        "Approved Staff": "الموظفون المقبولون",
+        "Rejected Requests": "الطلبات المرفوضة",
+        "Approve": "قبول",
+        "Reject": "رفض",
+        "Awaiting Review": "بانتظار المراجعة",
+        "No staff members found.": "لا يوجد موظفون.",
+        "Staff approved successfully": "تم قبول الموظف بنجاح",
+        "Staff rejected successfully": "تم رفض الموظف بنجاح",
+
+        // Time Slots and Bookings Messages
 
         "Update Time Slot": "تحديث الموعد",
         "No time slots found.": "لا توجد مواعيد.",
@@ -18,6 +112,9 @@
         "Entry Time": "وقت الدخول",
         "Completion Time": "وقت الإكمال",
         "Cancellation Time": "وقت الإلغاء",
+
+        // Validation
+
         "The slot date field is required.": "تاريخ الموعد مطلوب.",
         "The start time field is required.": "وقت البداية مطلوب.",
         "The end time field is required.": "وقت النهاية مطلوب.",
@@ -25,11 +122,13 @@
         "The capacity field is required.": "السعة مطلوبة.",
         "The capacity field must be at least 1.": "يجب ألا تقل السعة عن واحد.",
 
+        // Users Messages
 
         "No users found.": "لا يوجد مستخدمون.",
         "User deleted successfully": "تم حذف المستخدم بنجاح",
         "Inactive": "غير نشط",
 
+        // Dashboard
 
         "Welcome to Children's Museum Jordan!": "أهلاً بكم في متحف الأطفال الأردن!",
         "Manage visits, monitor bookings, and create joyful experiences.": "إدارة الزيارات ومتابعة الحجوزات وصناعة تجارب ممتعة.",
@@ -66,6 +165,8 @@
         "Amount": "المبلغ",
         "Visit Time": "وقت الزيارة",
 
+        // Sidebar and Header
+
         "Admin Dashboard": "لوحة الإدارة",
         "Administrator": "مدير النظام",
         "Children's Museum Jordan": "متحف الأطفال الأردن",
@@ -82,12 +183,16 @@
         "AI Campaign Studio": "استوديو الحملات الذكية",
         "Logout": "تسجيل الخروج",
 
+        // Page Headers
+
         "Manage Users": "إدارة المستخدمين",
         "Manage visitors and staff accounts.": "إدارة حسابات الزوار والموظفين.",
         "Manage Time Slots": "إدارة المواعيد",
         "Manage museum visiting times and capacity.": "إدارة أوقات زيارة المتحف والسعة الاستيعابية.",
         "Manage Bookings": "إدارة الحجوزات",
         "View and manage museum visitor bookings.": "عرض وإدارة حجوزات زوار المتحف.",
+
+        // Filters and Tables
 
         "Search": "بحث",
         "Search by name": "البحث بالاسم",
@@ -119,6 +224,8 @@
         "View": "عرض",
         "Loading...": "جاري التحميل...",
 
+        // Time Slots
+
         "Add Time Slot": "إضافة موعد",
         "Edit Time Slot": "تعديل الموعد",
         "All Time Slots": "جميع المواعيد",
@@ -134,6 +241,8 @@
         "Newest First": "الأحدث أولاً",
         "Oldest First": "الأقدم أولاً",
 
+        // Bookings
+
         "All Bookings": "جميع الحجوزات",
         "Visit Date": "تاريخ الزيارة",
         "Booking No.": "رقم الحجز",
@@ -147,41 +256,83 @@
         "Absent": "لم يحضر",
         "Booking Details": "تفاصيل الحجز",
         "Close": "إغلاق",
+
+        // Pagination
+
         "Previous": "السابق",
-        "Next": "التالي"
+        "Next": "التالي",
+        "Showing": "عرض",
+        "to": "إلى",
+        "of": "من أصل",
+        "results": "نتيجة"
     };
 
-    const reverse = Object.fromEntries(
-        Object.entries(translations).map(
-            ([en, ar]) => [ar, en]
-        )
-    );
 
     let language = localStorage.getItem('sq_lang') === 'ar'
         ? 'ar' : 'en';
 
     const originals = new WeakMap();
 
+
+    // Convert English Numbers to Arabic Numbers
+
+    function translateNumbers(value) {
+
+        const arabicNumbers = '٠١٢٣٤٥٦٧٨٩';
+
+        return String(value).replace(/[0-9]/g, number => {
+
+            return arabicNumbers[Number(number)];
+
+        });
+    }
+
+
+    // Translate Dynamic Values
+
     function translateValue(value) {
 
-        const totalSlots = value.trim()
-            .match(/^Total time slots:\s*(\d+)$/);
+        const text = value.replace(/\s+/g, ' ').trim();
+
+
+        // Staff Members Count
+
+        const staffMatch = text.match(
+            /^(\d+)\s+Staff Members$/
+        );
+
+        if (staffMatch) {
+            return `${staffMatch[1]} موظف`;
+        }
+
+
+        // Total Time Slots
+
+        const totalSlots = text.match(
+            /^Total time slots:\s*(\d+)$/
+        );
 
         if (totalSlots) {
             return 'إجمالي المواعيد: ' + totalSlots[1];
         }
 
-        const totalBookings = value.trim()
-            .match(/^Total bookings:\s*(\d+)$/);
+
+        // Total Bookings
+
+        const totalBookings = text.match(
+            /^Total bookings:\s*(\d+)$/
+        );
 
         if (totalBookings) {
             return 'إجمالي الحجوزات: ' + totalBookings[1];
         }
 
 
-        // MVC users pagination
-        const usersMatch = value.trim().replace(/\s+/g, ' ')
-            .match(/^Showing (\d+)\s*-\s*(\d+) of (\d+) users$/);
+        // Users Pagination
+
+        const usersMatch = text.match(
+            /^Showing (\d+)\s*[-–—]\s*(\d+) of (\d+) users$/
+        );
 
         if (usersMatch) {
             return 'عرض ' + usersMatch[1] + ' إلى '
@@ -190,11 +341,27 @@
         }
 
 
-        if (translations[value]) {
-            return translations[value];
+        // Staff Pagination
+
+        const staffPagination = text.match(
+            /^Showing (\d+)\s*(?:to|[-–—])\s*(\d+) of (\d+) (?:staff members|results)$/i
+        );
+
+        if (staffPagination) {
+            return 'عرض ' + staffPagination[1] + ' إلى '
+                + staffPagination[2] + ' من أصل '
+                + staffPagination[3] + ' نتيجة';
         }
 
-        const text = value.replace(/\s+/g, ' ').trim();
+
+        // Dictionary Translation
+
+        if (translations[text]) {
+            return translations[text];
+        }
+
+
+        // Daily Revenue
 
         if (text.startsWith('Daily paid revenue')) {
 
@@ -203,6 +370,9 @@
             return 'الإيرادات اليومية المدفوعة - '
                 + (translations[period] || period);
         }
+
+
+        // Bookings Count
 
         let match = text.match(/^(\d+) of (\d+) bookings$/);
 
@@ -216,12 +386,21 @@
             return match[1] + ' حجز';
         }
 
-        match = text.match(/^Showing (\d+)\s*[-–—]\s*(\d+) of (\d+) bookings$/);
+
+        // Bookings Pagination
+
+        match = text.match(
+            /^Showing (\d+)\s*[-–—]\s*(\d+) of (\d+) bookings$/
+        );
 
         if (match) {
             return 'عرض ' + match[1] + ' إلى '
-                + match[2] + ' من أصل ' + match[3] + ' حجز';
+                + match[2] + ' من أصل '
+                + match[3] + ' حجز';
         }
+
+
+        // Currency
 
         if (text.endsWith(' JOD')) {
             return text.replace(' JOD', ' د.أ');
@@ -229,6 +408,9 @@
 
         return value;
     }
+
+
+    // Translate Text Elements
 
     function translateText(element) {
 
@@ -241,23 +423,84 @@
         let record = originals.get(element);
 
         if (!record || current !== record.rendered) {
+
             record = {
                 original: current,
                 rendered: current
             };
         }
 
-        const translated = language === 'ar'
-            ? translateValue(record.original)
-            : record.original;
+
+        let translated = record.original;
+
+        if (language === 'ar') {
+
+            translated = translateValue(record.original);
+
+            translated = translateNumbers(translated);
+        }
+
 
         if (current !== translated) {
             element.textContent = translated;
         }
 
         record.rendered = translated;
+
         originals.set(element, record);
     }
+
+
+    // Translate Pagination Text Without Removing HTML
+
+    function translatePagination() {
+
+document.querySelectorAll(
+    '.staff-pagination p, .tickets-pagination p'
+)            .forEach(paragraph => {
+
+                paragraph.childNodes.forEach(node => {
+
+                    if (node.nodeType !== Node.TEXT_NODE) return;
+
+                    const current = node.textContent;
+
+                    let record = originals.get(node);
+
+                    if (!record || current !== record.rendered) {
+
+                        record = {
+                            original: current,
+                            rendered: current
+                        };
+                    }
+
+                    let translated = record.original;
+
+                    if (language === 'ar') {
+
+                        translated = translated
+                            .replace(/\bShowing\b/g, 'عرض')
+                            .replace(/\bto\b/g, 'إلى')
+                            .replace(/\bof\b/g, 'من أصل')
+                            .replace(/\bresults\b/g, 'نتيجة');
+
+                        translated = translateNumbers(translated);
+                    }
+
+                    if (current !== translated) {
+                        node.textContent = translated;
+                    }
+
+                    record.rendered = translated;
+
+                    originals.set(node, record);
+                });
+            });
+    }
+
+
+    // Apply Language
 
     function applyLanguage() {
 
@@ -266,7 +509,47 @@
         document.documentElement.dir =
             language === 'ar' ? 'rtl' : 'ltr';
 
+
         const selectors = [
+                        // Ticket Types
+
+            '.tickets-stat-card h2',
+            '.tickets-stat-card p',
+            '.ticket-status',
+            '.ticket-price',
+            '.ticket-description',
+            '.ticket-reset-btn',
+            '.tickets-pagination a',
+            '.tickets-pagination span',
+            '.tickets-pagination p',
+            '.ticket-modal h2',
+            '.ticket-modal label',
+            '.ticket-modal button',
+            '.ticket-actions button',
+            '.tickets-empty',
+
+            // Staff Requests
+
+            '.staff-status',
+            '.staff-total',
+            '.staff-success',
+            '.staff-reset-btn',
+            '.staff-action-pending',
+            '.staff-stat-card h2',
+            '.staff-stat-card p',
+
+            // Staff Dates
+
+            '.staff-table tbody td:nth-child(5)',
+
+            // Staff Pagination
+
+            '.staff-pagination a',
+            '.staff-pagination span',
+            '.staff-pagination p',
+
+
+            // MVC Pages
 
             '.mvc-success',
             '.mvc-error p',
@@ -279,12 +562,16 @@
             '.bookings-page #paginationInfo',
 
 
+            // Users
+
             '.user-role',
             '.users-success',
             '.users-page .reset-btn',
             '.users-page #paginationLinks a',
             '.users-page #paginationInfo',
 
+
+            // Dashboard
 
             '.museum-kpi-label',
             '.museum-kpi-value',
@@ -297,11 +584,18 @@
             '.museum-status',
             '.museum-empty',
 
+
+            // Shared Layout
+
             '.nx-sidebar__link span',
             '.nx-sidebar__footer button',
             '.museum-brand-text span',
             '.nx-topbar__left strong',
             '.nx-topbar__right small',
+
+
+            // Shared Page Elements
+
             '.nx-dashboard__main h1',
             '.nx-dashboard__main h2',
             '.nx-dashboard__main h3',
@@ -310,18 +604,32 @@
             '.nx-dashboard__main th',
             '.nx-dashboard__main button',
             '.nx-dashboard__main option',
+
             '.user-status',
             '.booking-status',
             '.slot-status',
             '.booking-detail-item span',
+
             'td[colspan]'
         ];
+
+
+        // Translate Elements
 
         document.querySelectorAll(selectors.join(','))
             .forEach(translateText);
 
-        document.querySelectorAll('input[placeholder]')
-            .forEach(input => {
+
+        // Translate Pagination
+
+        translatePagination();
+
+
+        // Translate Input Placeholders
+
+document.querySelectorAll(
+    'input[placeholder], textarea[placeholder]'
+)            .forEach(input => {
 
                 const original = input.dataset.originalPlaceholder
                     || input.placeholder;
@@ -329,16 +637,29 @@
                 input.dataset.originalPlaceholder = original;
 
                 input.placeholder = language === 'ar'
-                    ? translations[original] || original
+                    ? translateNumbers(
+                        translations[original] || original
+                    )
                     : original;
             });
+
+
+        // Language Button
 
         const button = document.getElementById('languageToggle');
 
         if (button) {
-            button.textContent = language === 'ar' ? 'EN' : 'AR';
+
+            const label = language === 'ar' ? 'EN' : 'AR';
+
+            if (button.textContent !== label) {
+                button.textContent = label;
+            }
         }
     }
+
+
+    // Initialize Language
 
     document.addEventListener('DOMContentLoaded', function () {
 
@@ -358,15 +679,20 @@
 
         applyLanguage();
 
+
+        // Observe Dynamic Content
+
         const main = document.getElementById('nx-main');
 
         if (main) {
 
             const observer = new MutationObserver(function () {
+
                 applyLanguage();
             });
 
             observer.observe(main, {
+
                 childList: true,
                 subtree: true,
                 characterData: true
