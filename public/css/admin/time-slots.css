@@ -1,0 +1,761 @@
+/* Page */
+
+.slots-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.slots-page * {
+    box-sizing: border-box;
+}
+
+
+/* Panels */
+
+.slots-panel {
+    background: var(--nx-card, #ffffff);
+    border: 1px solid var(--nx-border, #e5e7eb);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    min-width: 0;
+}
+
+.slots-panel h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 22px;
+}
+
+
+/* Forms */
+
+.slots-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: end;
+}
+
+.slots-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: end;
+    margin-bottom: 24px;
+}
+
+.slot-field {
+    min-width: 0;
+}
+
+.slot-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.slot-field input,
+.slot-field select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--nx-border, #e5e7eb);
+    border-radius: 8px;
+    background: var(--nx-card, #ffffff);
+    color: inherit;
+    font-size: 14px;
+}
+
+.slot-field input:focus,
+.slot-field select:focus {
+    outline: 2px solid var(--nx-primary, #27875f);
+    outline-offset: 1px;
+}
+
+
+/* Buttons */
+
+.slot-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.slots-panel button {
+    border: none;
+    border-radius: 7px;
+    min-height: 40px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.slots-panel button[hidden] {
+    display: none;
+}
+
+.slots-panel button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.slots-panel .apply-btn {
+    background: var(--nx-primary, #27875f);
+    color: #ffffff;
+}
+
+.slots-panel .apply-btn:hover {
+    background: var(--nx-primary-hover, #206f4f);
+}
+
+.slots-panel .reset-btn {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+
+/* Table */
+
+.slots-table-wrapper {
+    width: 100%;
+    min-width: 0;
+}
+
+.slots-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.slots-table th,
+.slots-table td {
+    padding: 16px 12px;
+    text-align: left;
+    font-size: 14px;
+    border-bottom: 1px solid var(--nx-border, #e5e7eb);
+}
+
+.slots-table th {
+    background: #f8f9fa;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.slots-table tbody tr:hover {
+    background: #fafafa;
+}
+
+.slots-table td[colspan] {
+    text-align: center;
+    padding: 24px;
+}
+
+
+/* Status */
+
+.slot-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.slot-status.status-available {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.slot-status.status-closed {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* Actions */
+
+.slots-panel .edit-btn {
+    background: #eff6ff;
+    color: #2563eb;
+    margin: 3px;
+}
+
+.slots-panel .edit-btn:hover {
+    background: #dbeafe;
+}
+
+.slots-panel .delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+    margin: 3px;
+}
+
+.slots-panel .delete-btn:hover {
+    background: #fecaca;
+}
+
+
+/* Pagination */
+
+.slots-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 24px;
+    font-size: 14px;
+}
+
+.slots-page #paginationLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.slots-page #paginationLinks button {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.slots-page #paginationLinks button.active {
+    background: var(--nx-primary, #27875f);
+    color: #ffffff;
+}
+
+
+/* Success Notification */
+
+.success-toast {
+    position: fixed;
+    top: 85px;
+    right: 20px;
+    max-width: calc(100vw - 40px);
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+    border-radius: 10px;
+    padding: 16px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    z-index: 9999;
+    pointer-events: none;
+}
+
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+
+    .slots-form,
+    .slots-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* Mobile */
+
+@media (max-width: 900px) {
+
+    .slots-panel {
+        padding: 16px;
+    }
+
+    .slots-table,
+    .slots-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .slots-table thead {
+        display: none;
+    }
+
+    .slots-table tbody tr {
+        display: block;
+        border: 1px solid var(--nx-border, #e5e7eb);
+        border-radius: 10px;
+        margin-bottom: 16px;
+        padding: 12px;
+    }
+
+    .slots-table tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        width: 100%;
+        padding: 12px 4px;
+        text-align: right;
+    }
+
+    .slots-table tbody td::before {
+        content: attr(data-label);
+        font-size: 13px;
+        font-weight: 600;
+        color: #6b7280;
+        text-align: left;
+    }
+
+    .slots-table tbody td:last-child {
+        border-bottom: none;
+    }
+
+    .slots-table tbody td.slot-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .slots-table tbody td.slot-actions::before {
+        grid-column: 1 / -1;
+    }
+
+    .slots-table .edit-btn,
+    .slots-table .delete-btn {
+        width: 100%;
+        margin: 0;
+        min-height: 44px;
+    }
+
+    .slots-table td[colspan] {
+        display: block;
+        text-align: center;
+    }
+
+    .slots-table td[colspan]::before {
+        display: none;
+    }
+}
+
+
+/* Responsive Notification */
+
+@media (max-width: 600px) {
+
+    .success-toast {
+        right: 15px;
+        left: 15px;
+        max-width: none;
+        text-align: center;
+        padding: 14px;
+    }
+}
+
+
+/* Small Mobile */
+
+@media (max-width: 480px) {
+
+    .slots-form,
+    .slots-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .slots-panel {
+        padding: 14px;
+    }
+
+    .slot-form-actions button {
+        flex: 1;
+    }
+
+    .slots-pagination {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* Museum Identity and White Space */
+
+.slots-page {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    color: #243247;
+}
+
+.slots-page * {
+    box-sizing: border-box;
+}
+
+.slots-page .nx-page-header {
+    background: #B9DDF5;
+    border: 0;
+    border-radius: 20px;
+    padding: 22px;
+    margin: 0 0 18px;
+}
+
+.slots-page .nx-page-header h1 {
+    color: #243247;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.slots-page .nx-page-header p {
+    color: #526174;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Panels */
+
+#slotsPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.slots-page .slots-panel {
+    background: #FFFFFF;
+    border: 1px solid #ECE4D8;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    box-shadow: 0 3px 16px rgba(36,50,71,.04);
+}
+
+.slots-panel h3 {
+    color: #243247;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 16px;
+}
+
+/* Add Form and Filters */
+
+.slots-page .slots-form,
+.slots-page .slots-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin: 0;
+}
+
+.slots-page .slots-filters {
+    margin-bottom: 18px;
+}
+
+.slots-page .slot-field {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 125px;
+    min-width: 0;
+    gap: 6px;
+}
+
+.slots-page .slot-field label {
+    color: #526174;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.slots-page .slot-field input,
+.slots-page .slot-field select {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 8px 12px;
+    background: #FFFFFF;
+    color: #243247;
+    border: 1px solid #ECE4D8;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.slots-page .slot-field input:focus,
+.slots-page .slot-field select:focus {
+    border-color: #2F6E9E;
+    outline: 2px solid #B9DDF5;
+    outline-offset: 1px;
+}
+
+/* Buttons */
+
+.slots-page .slot-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0;
+}
+
+.slots-page .apply-btn,
+.slots-page .reset-btn {
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.slots-page .apply-btn {
+    background: #243247;
+    color: #FFFFFF;
+    border: 1px solid #243247;
+}
+
+.slots-page .apply-btn:hover {
+    background: #2F6E9E;
+}
+
+.slots-page .reset-btn {
+    background: #FFF9F0;
+    color: #243247;
+    border: 1px solid #ECE4D8;
+}
+
+.slots-page .reset-btn:hover {
+    background: #F6EFE4;
+}
+
+.slots-page [hidden] {
+    display: none !important;
+}
+
+/* Table */
+
+.slots-page .slots-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border: 1px solid #ECE4D8;
+    border-radius: 14px;
+}
+
+.slots-page .slots-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.slots-page .slots-table th {
+    background: #FFF9F0;
+    color: #243247;
+    font-weight: 600;
+}
+
+.slots-page .slots-table th,
+.slots-page .slots-table td {
+    padding: 12px;
+    text-align: start;
+    vertical-align: middle;
+    border-bottom: 1px solid #ECE4D8;
+}
+
+.slots-page .slots-table tbody tr:hover {
+    background: #F2F8FC;
+}
+
+.slots-page .slots-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.slots-page .slots-table td[colspan] {
+    padding: 24px;
+    text-align: center;
+    color: #66707F;
+}
+
+/* Status */
+
+.slots-page .status-available {
+    background: #BCE5D0;
+    color: #17613F;
+}
+
+.slots-page .status-closed {
+    background: #FFE3DD;
+    color: #A52D20;
+}
+
+/* Edit and Delete */
+
+.slots-page .edit-btn {
+    background: #E6F3FC;
+    color: #2F6E9E;
+    border: 1px solid #B9DDF5;
+    border-radius: 10px;
+    padding: 7px 12px;
+}
+
+.slots-page .delete-btn {
+    background: #FFF0EC;
+    color: #B9503C;
+    border: 1px solid #FFB5A7;
+    border-radius: 10px;
+    padding: 7px 12px;
+}
+
+/* Pagination */
+
+.slots-page .slots-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.slots-page #paginationInfo {
+    color: #66707F;
+    font-size: 12px;
+}
+
+.slots-page #paginationLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.slots-page #paginationLinks button {
+    min-width: 34px;
+    height: 34px;
+    background: #FFFFFF;
+    border: 1px solid #ECE4D8;
+    border-radius: 10px;
+    color: #243247;
+}
+
+.slots-page #paginationLinks button.active,
+.slots-page #paginationLinks button.active:hover {
+    background: #243247;
+    border-color: #243247;
+    color: #FFFFFF;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .slots-page .nx-page-header {
+        padding: 16px;
+        margin-bottom: 12px;
+    }
+
+    #slotsPanel {
+        gap: 12px;
+    }
+
+    .slots-page .slots-panel {
+        padding: 14px;
+    }
+
+    .slots-page .slot-field {
+        flex: 1 1 45%;
+    }
+
+    .slots-page .slots-form,
+    .slots-page .slots-filters {
+        gap: 10px;
+    }
+
+    .slots-page .slot-form-actions {
+        width: 100%;
+    }
+
+    .slots-page .slots-pagination {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .slots-page .slot-field {
+        flex: 1 1 100%;
+    }
+
+    .slots-page .slots-panel {
+        padding: 12px;
+    }
+}
+
+
+/* MVC Forms and Pagination */
+
+.slots-page .reset-btn,
+.bookings-page .reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.delete-slot-form,
+.cancel-booking-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.mvc-success {
+    background: #BCE5D0;
+    color: #243247;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.mvc-error {
+    background: #FFE1DA;
+    color: #9B3434;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+#paginationLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+#paginationLinks a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #ECE4D8;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #243247;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+#paginationLinks a.active {
+    background: #243247;
+    color: #FFFFFF;
+}
+
+.slots-table td,
+.slots-table th,
+.bookings-table td,
+.bookings-table th {
+    text-align: start;
+}
+

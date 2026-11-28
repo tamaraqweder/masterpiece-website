@@ -1,0 +1,186 @@
+/* =========================================================================
+   Smart Queue — landing film (v4): walking families, bright minimal city
+   ========================================================================= */
+.landing { background: var(--cream) }
+.film { position: relative; height: 100vh; height: 100svh; background: var(--cream) }
+.film.sticky .stage { position: sticky; top: 0 }
+.stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--cream) }
+.frame { position: absolute; inset: var(--nav-h) 12px 12px; border-radius: 26px; overflow: hidden; isolation: isolate; background: linear-gradient(#e6f2fb 0%, #f4f6f2 48%, #fff9f0 72%); --u: 14px }
+.sky { position: absolute; inset: 0 } .sun-disc { position: absolute; top: 9%; right: 14%; width: 15vmin; height: 15vmin; border-radius: 50%; background: #ffe7a3; box-shadow: 0 0 90px 40px rgb(255 218 118 / .35) }
+[dir=rtl] .sun-disc { right: auto; left: 14% }
+.far { position: absolute; left: 0; bottom: 27%; height: 36%; width: 400%; will-change: transform }
+.far .bf { position: absolute; bottom: 0; left: calc(var(--x) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * 1.6%); background: #e3e7e6; border-radius: 4px 4px 0 0 }
+.zoom, .world { position: absolute; inset: 0; will-change: transform }
+.mid { position: absolute; left: 0; bottom: 27%; height: 44%; width: calc(186 * var(--u)) }
+.mid .bm { position: absolute; bottom: 0; left: calc(var(--x) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * 1.9%); background: #e9dfcf; border-radius: 6px 6px 0 0 }
+.mid .bm::after { content: ''; position: absolute; inset: 12% 16% 24%; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .6) 0 9px, transparent 9px 20px); -webkit-mask: repeating-linear-gradient(0deg, #000 0 12px, transparent 12px 26px); mask: repeating-linear-gradient(0deg, #000 0 12px, transparent 12px 26px) }
+.mid .bm:nth-child(3n) { background-color: #e2e6e0 } .mid .bm:nth-child(4n+1) { background-color: #f0e3cf }
+.lamp { position: absolute; bottom: 27%; height: 40%; width: 4px } .lamp i { position: absolute; inset: 0; background: #cdbfaa; border-radius: 2px }
+.lamp b { position: absolute; top: -6px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #ffe6a6; box-shadow: 0 0 50px 24px rgb(255 218 118 / .3) }
+.road { position: absolute; left: calc(-40 * var(--u)); width: calc(400 * var(--u)); bottom: 0; height: 27%; background: #ecdfcb }
+.road .curb { position: absolute; left: 0; right: 0; top: 0; height: 7px; background: #dccdb6 } .road .walkway { position: absolute; left: 0; right: 0; top: 7px; height: 38%; background: #f3e8d6 }
+
+/* the museum (stylised) */
+.museum { position: absolute; bottom: 27%; width: calc(100 * var(--u)); height: 58% }
+.mu-body { position: absolute; inset: 0; background: #b9ddf5; border-radius: 22px 22px 0 0; box-shadow: inset 0 -10px 0 rgb(36 50 71 / .05) }
+.mu-sign { position: absolute; top: 7%; left: calc(55 * var(--u)); transform: translateX(-50%); display: grid; justify-items: center; padding: 10px 26px; border-radius: 14px; background: var(--white); color: var(--ink); white-space: nowrap }
+.mu-sign span { font-size: clamp(16px, 1.7vw, 26px); font-weight: 600 } .mu-sign small { font-size: 12px; color: var(--muted) } .mu-sign small[lang=ar] { font-family: var(--f-ar) }
+.mu-wins { position: absolute; top: 30%; left: calc(8 * var(--u)); right: calc(8 * var(--u)); display: flex; justify-content: space-between }
+.mu-wins i { width: calc(9 * var(--u)); aspect-ratio: 1; border-radius: 14px; background: #fff3cf } .mu-wins .w-coral { background: #ffe0d9 } .mu-wins .w-mint { background: #dff2e8 } .mu-wins .w-sky { background: #e6f3fb } .mu-wins i:nth-child(3), .mu-wins i:nth-child(4) { visibility: hidden }
+.gate { position: absolute; bottom: 0; left: calc(55 * var(--u)); transform: translateX(-50%); width: calc(15 * var(--u)); height: 46%; padding: 9px 9px 0; border-radius: 999px 999px 0 0; background: var(--white); perspective: 900px; overflow: hidden }
+.gate-light { position: absolute; inset: 9px 9px 0; border-radius: 999px 999px 0 0; background: radial-gradient(60% 70% at 50% 70%, #fff, #fff1c9 50%, #ffd88a); opacity: calc(.25 + var(--open, 0) * .75) }
+.gd { position: absolute; top: 9px; bottom: 0; width: calc(50% - 9px); background: linear-gradient(160deg, #e6f3fb, #a9d2ee); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .8) }
+.gd-l { left: 9px; border-radius: 999px 0 0 0 / 999px 0 0 0; transform-origin: 0 50%; transform: rotateY(calc(var(--open, 0) * 80deg)) }
+.gd-r { right: 9px; border-radius: 0 999px 0 0 / 0 999px 0 0; transform-origin: 100% 50%; transform: rotateY(calc(var(--open, 0) * -80deg)) }
+.lane-sign { position: absolute; bottom: 30%; left: calc(70 * var(--u)); } .lane-sign span { display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px; background: var(--white); font-size: 12px; font-weight: 600; color: var(--mint-d); white-space: nowrap } .lane-sign .ic { width: 15px; height: 15px }
+
+/* people */
+.ent { position: absolute; left: 0; bottom: 5%; --fh: clamp(104px, 24vh, 220px); transform-origin: 30% 100%; will-change: transform }
+.queue { bottom: 15%; --fh: clamp(88px, 19.5vh, 180px); z-index: 2 } .passer { bottom: 18%; --fh: clamp(74px, 16vh, 146px); z-index: 1 } .staff { bottom: 13%; z-index: 3; --fh: clamp(84px, 19vh, 170px) } .hero { z-index: 5 }
+.grp { display: flex; align-items: flex-end; direction: ltr } .grp.face-l { transform: scaleX(-1) }
+.m { margin-inline: calc(var(--fh) * -.05) } .fig { display: block; overflow: visible } .fig.adult { height: var(--fh); width: auto } .fig.child { height: calc(var(--fh) * .764) }
+.fig .limb { transform-box: view-box; transition: transform .35s ease } .fig .prop { display: none }
+.fig { --wd: .82s } .m.ch .fig { --wd: .62s }
+.is-moving .walking .fig .leg-a { animation: wl var(--wd) ease-in-out infinite } .is-moving .walking .fig .leg-b { animation: wl var(--wd) ease-in-out infinite; animation-delay: calc(var(--wd) * -.5) }
+.is-moving .walking .fig .arm-a { animation: wa var(--wd) ease-in-out infinite; animation-delay: calc(var(--wd) * -.5) } .is-moving .walking .fig .arm-b { animation: wa var(--wd) ease-in-out infinite }
+.is-moving .walking .fig .body { animation: bob calc(var(--wd) / 2) ease-in-out infinite }
+@keyframes wl { 0%, 100% { transform: rotate(-25deg) } 50% { transform: rotate(25deg) } } @keyframes wa { 0%, 100% { transform: rotate(-22deg) } 50% { transform: rotate(22deg) } } @keyframes bob { 50% { transform: translateY(-1.6px) } }
+.waiting .m.ch .fig { animation: hop 1.2s ease-in-out infinite; transform-origin: bottom } .waiting .m.ch:nth-child(3) .fig { animation-delay: -.5s; animation-duration: .9s }
+@keyframes hop { 0%, 100% { transform: translateY(0) } 30% { transform: translateY(-5px) rotate(-2deg) } 60% { transform: translateY(0) rotate(2deg) } }
+.queue .grp .m:first-child .arm-a { transform: rotate(-36deg) } .queue .grp .m:first-child .prop { display: block } .queue .grp .m:nth-child(2):not(.ch) .arm-b { transform: rotate(14deg) }
+.phone-up .m:first-child .arm-a { transform: rotate(-48deg) } .phone-up .m:first-child .prop { display: block }
+.grp.scan .arm-a { transform: rotate(-62deg) } .grp.scan .prop { display: block }
+.glow { animation: glow 1.4s ease-in-out infinite } @keyframes glow { 50% { opacity: .55 } }
+.you, .tagline-sm { opacity: var(--lbl, 1); transition: opacity .2s; position: absolute; top: -30px; left: 6px; padding: 3px 10px; border-radius: 999px; background: var(--white); font-size: 12px; font-weight: 600; white-space: nowrap; box-shadow: 0 4px 12px rgb(36 50 71 / .08) }
+.tagline-sm { left: auto; right: 0; color: var(--muted) }
+
+/* inside the museum */
+.inside { position: absolute; inset: 0; z-index: 20; opacity: var(--o, 0); pointer-events: none; background: linear-gradient(#e8f4fc 0%, #fff9f0 62%, #e3f2ea 62%) }
+.ex { position: absolute; bottom: 38% } .ex-planet { left: 12%; bottom: 52% } .ex-planet i { display: block; width: 14vmin; height: 14vmin; border-radius: 50%; background: var(--sun); box-shadow: inset -12px -10px 0 rgb(230 189 85 / .6) }
+.ex-planet::after { content: ''; position: absolute; left: -35%; right: -35%; top: 44%; height: 14%; border-radius: 50%; border: 4px solid var(--coral); transform: rotate(-14deg) }
+.ex-rocket { left: 46%; } .ex-rocket i { display: block; width: 6vmin; height: 20vmin; border-radius: 50% 50% 12px 12px; background: var(--coral) } .ex-rocket b { position: absolute; left: 50%; top: 32%; width: 2.6vmin; height: 2.6vmin; margin-left: -1.3vmin; border-radius: 50%; background: var(--white) }
+.ex-blocks { right: 14%; display: grid; grid-template-columns: repeat(2, 6vmin); gap: 6px } .ex-blocks i { height: 6vmin; border-radius: 8px; background: var(--mint) } .ex-blocks i:nth-child(2) { background: var(--sky) } .ex-blocks i:nth-child(3) { grid-column: span 2; background: var(--sun) }
+.ex-arch { left: 70%; width: 12vmin; height: 16vmin; border-radius: 999px 999px 0 0; border: 10px solid var(--sky); border-bottom: 0 }
+.kid-run { position: absolute; left: 0; bottom: 30%; --fh: clamp(80px, 18vh, 160px) } .kid-run[data-i="1"], .kid-run[data-i="3"] { bottom: 22% }
+.in-fam { position: absolute; left: 0; bottom: 6%; --fh: clamp(96px, 22vh, 200px) }
+.veil { position: absolute; inset: 0; z-index: 25; background: var(--cream); opacity: var(--o, 0); pointer-events: none }
+.bloom { position: absolute; inset: 0; z-index: 30; pointer-events: none; opacity: var(--o, 0); background: radial-gradient(55% 65% at 50% 60%, #fff 0%, #fff6dd 45%, rgb(255 249 240 / 0) 80%) }
+
+/* captions (top-left, over the sky) */
+.caps { position: absolute; z-index: 40; top: calc(var(--nav-h) + 44px); inset-inline-start: clamp(36px, 5vw, 84px); width: min(600px, calc(100% - 80px)) }
+.cap { position: absolute; inset-inline-start: 0; top: 0; width: 100%; opacity: var(--o, 0); transform: translateY(var(--ty, 0)); will-change: opacity, transform }
+.cap h1 { font-size: clamp(42px, 6.4vw, 96px); font-weight: 600; letter-spacing: -.035em; line-height: .98; margin-bottom: 14px }
+.cap h2 { font-size: clamp(32px, 4.3vw, 62px); font-weight: 600; letter-spacing: -.025em; line-height: 1.04; margin-bottom: 12px }
+html[lang=ar] .cap h1, html[lang=ar] .cap h2 { letter-spacing: 0; line-height: 1.25 }
+.cap p { font-size: clamp(16px, 1.3vw, 19px); color: #4a5566; max-width: 46ch; margin: 0 } .cap .eyebrow { margin-bottom: 16px }
+.cap .echo { font-size: clamp(18px, 1.8vw, 24px); color: var(--ink); opacity: .7; margin: 0 0 22px } html[dir=ltr] .echo { text-align: left } html[dir=rtl] .echo { text-align: right }
+.echo[lang=ar] { font-family: var(--f-ar) } .echo[lang=en] { font-family: var(--f-lat) }
+.cap .note { display: block; font-size: 13px; color: var(--muted); margin-top: 8px; max-width: 52ch } .cap .row { gap: 10px }
+
+
+/* overlays */
+.bubble { position: absolute; z-index: 42; opacity: var(--o, 0); transform: translateX(-50%) translateY(calc((1 - var(--o, 0)) * 8px)); background: var(--white); border-radius: 16px; box-shadow: 0 14px 36px rgb(36 50 71 / .14); pointer-events: none }
+.bubble::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; background: var(--white); transform: rotate(45deg); border-radius: 3px }
+.scan-card { bottom: 47%; width: 260px; padding: 12px 14px; display: grid; gap: 8px; font-size: 13px }
+.sc-row { display: flex; gap: 8px; align-items: center } .sc-row b { font-weight: 600 } .sc-qr .ic { width: 18px; color: var(--sky-d) } .sc-n { margin-inline-start: auto; display: inline-flex; gap: 4px; align-items: center; color: var(--muted) } .sc-n .ic { width: 14px }
+.sc-checks { display: grid; gap: 4px } .sc-checks span { display: flex; gap: 6px; align-items: center; padding: 5px 8px; border-radius: 8px; background: var(--soft); color: var(--muted); font-size: 12px; transition: .3s } .sc-checks .ic { width: 13px; height: 13px; stroke-width: 3 }
+.scan-card.verified .sc-checks span { background: #e6f3ec; color: var(--mint-d); font-weight: 600 } .sc-st { display: flex; justify-content: space-between; align-items: center } .sc-st small { color: var(--muted); font-size: 11px }
+.st-flip { position: relative; display: inline-grid } .st-flip .badge { grid-area: 1 / 1; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; font-size: 12px }
+.st-flip[data-st=confirmed] .st-confirmed, .st-flip[data-st=waiting] .st-waiting, .st-flip[data-st=inside] .st-inside { opacity: 1; transform: none }
+.push { bottom: 44%; display: flex; gap: 10px; align-items: center; padding: 10px 14px; white-space: nowrap } .push small { display: block; color: var(--muted); font-size: 11px } .push b { font-size: 14px; font-weight: 600 }
+/* the one waiting indicator */
+.clock { position: absolute; z-index: 40; top: calc(var(--nav-h) + 30px); left: 62%; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; padding: 10px 18px 10px 10px; border-radius: 999px; background: var(--white); box-shadow: 0 10px 30px rgb(36 50 71 / .1); opacity: var(--o, 0) }
+[dir=rtl] .clock { padding: 10px 10px 10px 18px }
+.dial { position: relative; width: 40px; height: 40px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--ink) } .dial i { position: absolute; left: 50%; bottom: 50%; width: 2px; border-radius: 2px; background: var(--ink); transform-origin: bottom center }
+.dial .mm { height: 14px; transform: translateX(-50%) rotate(var(--r, 0deg)) } .dial .hh { height: 9px; background: var(--coral-d); transform: translateX(-50%) rotate(calc(var(--r, 0deg) / 12 + 60deg)) }
+.clock small { display: block; font-size: 12px; color: var(--muted) } .clock b { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap }
+
+/* realistic phone */
+.phone { position: absolute; z-index: 42; left: 72%; top: 52%; width: clamp(240px, 19.5vw, 290px); aspect-ratio: 9 / 19.3; padding: 10px; border-radius: 48px;
+  background: linear-gradient(145deg, #f4f1ec, #d9d4cc 40%, #f7f5f1 60%, #cfc9bf); box-shadow: 0 50px 100px rgb(36 50 71 / .25), 0 12px 24px rgb(36 50 71 / .12), inset 0 0 0 1px rgb(255 255 255 / .8), inset 0 0 0 3px #bdb6ab;
+  opacity: var(--o, 0); transform: translate(calc(-50% + var(--x, 0px)), calc(-50% + var(--y, 60%))) rotate(var(--rot, 0deg)) scale(var(--s, .72)); will-change: transform, opacity }
+.ph-btn-side { position: absolute; right: -3px; top: 22%; width: 3px; height: 54px; border-radius: 2px; background: #c3bcb1 }
+.ph-screen { position: relative; height: 100%; border-radius: 39px; overflow: hidden; background: var(--cream); padding: 14px 14px; font-size: 13px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06) }
+.ph-screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(125deg, rgb(255 255 255 / .35), transparent 30%) }
+.island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 34%; height: 24px; border-radius: 14px; background: #10141b; z-index: 4 }
+.ph-status { display: flex; justify-content: space-between; padding: 2px 10px 0; font-size: 11px; font-weight: 600 } .ph-sig { display: flex; gap: 2px; align-items: flex-end } .ph-sig i { width: 3px; background: var(--ink); border-radius: 1px } .ph-sig i:nth-child(1) { height: 5px } .ph-sig i:nth-child(2) { height: 7px } .ph-sig i:nth-child(3) { height: 9px }
+.ph-app { margin: 18px 4px 0 } .ph-app b { display: block; font-size: 15px } .ph-app small { color: var(--muted); font-size: 11px }
+.scr { position: absolute; inset: 104px 14px 14px; opacity: 0; transform: translateY(12px); transition: opacity .4s ease, transform .4s ease; display: flex; flex-direction: column; gap: 8px }
+.scr.on { opacity: 1; transform: none } .scr h4 { font-size: 15px; font-weight: 600; margin: 0 0 4px }
+.ph-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px } .ph-cal span { aspect-ratio: .82; border-radius: 10px; background: var(--white); display: grid; place-content: center; text-align: center; font-weight: 600; font-size: 12px; line-height: 1.1; transition: .3s }
+.ph-cal small { display: block; font-size: 9px; color: var(--muted); font-weight: 500 } .ph-cal .off { opacity: .3 } .ph-cal .pick { background: var(--ink); color: #fff; transform: scale(1.06) } .ph-cal .pick small { color: rgb(255 255 255 / .7) }
+.ph-row { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 11px; border-radius: 12px; background: var(--white); font-weight: 600 }
+.ph-row small { display: block; color: var(--muted); font-weight: 500; font-size: 10px } .ph-row.pick { box-shadow: inset 0 0 0 2px var(--ink) } .ph-row.full { opacity: .45 }
+.ph-row .cap { height: 4px; border-radius: 2px; background: var(--soft); overflow: hidden } .ph-row .cap i { display: block; height: 100%; background: var(--mint-d) }
+.scr[data-s="2"] .ph-row { grid-template-columns: 1fr auto }
+.step { display: inline-flex; align-items: center; gap: 8px } .step i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); font-weight: 600 } .step b { min-width: 14px; text-align: center; font-size: 15px }
+.ph-sum { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 4px; border-top: 1px solid var(--line); margin-top: 6px } .ph-sum b { font-size: 18px }
+.stripe { display: grid; gap: 10px; background: var(--white); border-radius: 14px; padding: 12px } .stripe small { color: #635bff; font-weight: 600; font-size: 11px }
+.cardf { border: 1px solid #e3ded4; border-radius: 9px; padding: 9px; font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted) } .ph-total { display: flex; justify-content: space-between } .ph-total b { font-size: 16px }
+.paybtn { position: relative; height: 42px; border-radius: 11px; background: #635bff; color: #fff; font-weight: 600; overflow: hidden }
+.paybtn > span { position: absolute; inset: 0; display: flex; gap: 6px; align-items: center; justify-content: center; opacity: 0; transition: opacity .25s } .paybtn .ic { width: 16px; height: 16px; stroke-width: 3 }
+.paybtn[data-s=a] .pay-a, .paybtn[data-s=b] .pay-b, .paybtn[data-s=c] .pay-c { opacity: 1 } .paybtn[data-s=c] { background: var(--mint-d) }
+.spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .4); border-top-color: #fff; animation: spin .7s linear infinite } @keyframes spin { to { transform: rotate(360deg) } }
+.ph-ok { width: 72px; height: 72px; margin: 40px auto 10px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: var(--mint-d) } .ph-ok .ic { width: 34px; height: 34px; stroke-width: 2.5 }
+.ph-mute { color: var(--muted); font-size: 11px } .center { text-align: center }
+.ph-ticket { display: grid; justify-items: center; gap: 6px; text-align: center } .ph-ticket b { font-size: 15px; font-weight: 600 } .ph-ticket > small:first-child { color: var(--muted); font-size: 11px }
+.ph-qr { position: relative; padding: 9px; border-radius: 16px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; transition: box-shadow .35s } .ph-qr .qr { width: 140px; height: auto }
+.phone.verified .ph-qr { box-shadow: inset 0 0 0 2px var(--mint-d) }
+.scanline { position: absolute; left: 8px; right: 8px; top: 8px; height: 2px; background: var(--sky-d); box-shadow: 0 0 14px 3px rgb(47 110 158 / .35); opacity: 0 }
+.phone.scanning .scanline { opacity: 1; animation: scan 1s ease-in-out infinite alternate } @keyframes scan { to { top: calc(100% - 10px) } }
+.chip-row { display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--muted) }
+.st-flip { position: relative; display: inline-grid } .st-flip .badge { grid-area: 1 / 1; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; font-size: 12px }
+.st-flip[data-st=confirmed] .st-confirmed, .st-flip[data-st=waiting] .st-waiting, .st-flip[data-st=inside] .st-inside { opacity: 1; transform: none }
+.ph-push { position: absolute; z-index: 5; top: 42px; left: 8px; right: 8px; display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 18px; background: rgb(255 255 255 / .96); box-shadow: 0 12px 30px rgb(36 50 71 / .16); transform: translateY(-160%); opacity: 0; transition: transform .5s cubic-bezier(.2, .9, .3, 1.15), opacity .3s }
+.ph-push small { display: block; color: var(--muted); font-size: 10px } .ph-push b { font-size: 13px; font-weight: 600 } .phone.notified .ph-push { transform: none; opacity: 1 }
+
+[dir=rtl] .phone { left: 28% } .ph-row.two { grid-template-columns: 1fr auto }
+/* passport preview (result) */
+.pp-mini { position: absolute; z-index: 41; right: clamp(40px, 7vw, 120px); bottom: clamp(84px, 13vh, 124px); width: min(330px, 34vw); padding: 18px; border-radius: 22px; background: var(--white); box-shadow: 0 30px 70px rgb(36 50 71 / .14); opacity: var(--o, 0); transform: translateY(var(--y, 30px)) }
+[dir=rtl] .pp-mini { right: auto; left: clamp(40px, 7vw, 120px) }
+.ppm-head { display: flex; gap: 10px; align-items: center } .ppm-head small { display: block; color: var(--muted); font-size: 12px } .ppm-head b { font-weight: 600 } .kid-av { width: 40px; height: 40px; border-radius: 50%; background: var(--sun); display: grid; place-items: center; font-weight: 600; flex: none }
+.ppm-pts { margin-inline-start: auto; font-size: 28px !important; font-variant-numeric: tabular-nums }
+.ppm-q { font-weight: 600; margin: 14px 0 8px; font-size: 15px } .ppm-a { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--soft); font-weight: 600; transition: .3s }
+.ppm-plus { color: var(--mint-d); opacity: 0; transition: .3s } .pp-mini.answered .ppm-a { background: var(--mint) } .pp-mini.answered .ppm-plus { opacity: 1 }
+.ppm-bar { height: 6px; border-radius: 3px; background: var(--soft); margin: 14px 0 10px; overflow: hidden } .ppm-bar i { display: block; height: 100%; width: 90%; background: var(--sun) }
+.ppm-reward { display: flex; gap: 8px; align-items: center; padding: 9px 12px; border-radius: 12px; background: #fff3cf; color: var(--sun-d); font-size: 13px; font-weight: 600; opacity: 0; transform: translateY(6px); transition: .4s } .ppm-reward .ic { width: 18px } .pp-mini.rewarded .ppm-reward { opacity: 1; transform: none }
+
+/* controls */
+.film-ui { position: absolute; z-index: 45; inset: auto 12px 12px; height: 0 }
+.film-skip { position: absolute; z-index: 45; top: calc(var(--nav-h) + 26px); inset-inline-end: 32px; display: inline-flex; gap: 6px; align-items: center; padding: 8px 14px; border-radius: 999px; background: rgb(255 255 255 / .9); font-size: 13px; font-weight: 600; text-decoration: none; color: var(--ink) }
+.film-skip .ic { width: 16px; height: 16px }
+.film-progress { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 40px)) }
+.fp-track { height: 2px; border-radius: 2px; background: rgb(36 50 71 / .14); overflow: hidden } .fp-track i { display: block; height: 100%; width: calc(var(--k, 0) * 100%); background: var(--ink) }
+[dir=rtl] .fp-track i { margin-inline-start: 0 }
+.film-progress ol { list-style: none; padding: 0; margin: 0; position: relative; height: 26px }
+.film-progress li button { position: absolute; top: 6px; inset-inline-start: calc(var(--at) * 100%); background: none; border: 0; padding: 2px 0; font: inherit; font-size: 12px; font-weight: 500; color: var(--muted); cursor: pointer; white-space: nowrap; min-height: 24px }
+.film-progress li:last-child button { transform: translateX(-30%) } [dir=rtl] .film-progress li:last-child button { transform: translateX(30%) }
+.film-progress li button.on { color: var(--ink); font-weight: 600 } .film-progress li button.done { color: var(--ink) }
+.film-tag { position: absolute; z-index: 45; bottom: 24px; inset-inline-start: 30px; font-size: 12px; color: var(--muted); background: rgb(255 255 255 / .85); padding: 5px 11px; border-radius: 999px }
+.scroll-cue { position: absolute; z-index: 45; bottom: 70px; left: 50%; transform: translateX(-50%); display: grid; justify-items: center; gap: 8px; font-size: 12px; color: var(--muted); opacity: var(--o, 1); pointer-events: none }
+.scroll-cue i { width: 1px; height: 28px; background: linear-gradient(var(--ink), transparent); animation: cue 1.8s ease-in-out infinite; transform-origin: top } @keyframes cue { 0% { transform: scaleY(0) } 50% { transform: scaleY(1) } 100% { transform: scaleY(1); opacity: 0 } }
+
+
+.rm-steps { display: none } .film.rm .rm-steps { display: flex; gap: 8px; position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%) } .film.rm .scroll-cue { display: none }
+
+/* mobile */
+@media (max-width: 760px) {
+  .frame { inset: var(--nav-h) 8px 8px; border-radius: 20px }
+  .caps { top: calc(var(--nav-h) + 50px); inset-inline: 22px; width: auto } .cap h1 { font-size: 38px } .cap h2 { font-size: 27px } .cap p { font-size: 15px }
+  .ent { --fh: 96px } .queue { --fh: 80px } .passer { --fh: 72px } .staff { --fh: 86px } .you, .tagline-sm { font-size: 11px; top: -26px }
+  .phone, [dir=rtl] .phone { left: 50%; top: auto; bottom: 46px; width: 196px; transform: translate(-50%, var(--y, 60%)) scale(var(--s, .8)) }
+  .clock { left: 50%; top: auto; bottom: 64px } .scan-card { width: 220px } .pp-mini { right: 14px; left: 14px; width: auto; bottom: 60px } [dir=rtl] .pp-mini { left: 14px; right: 14px }
+  .film-tag { display: none } .film-skip { top: calc(var(--nav-h) + 12px); inset-inline-end: 16px }
+  .film-progress li button { font-size: 0 } .film-progress li button::before { content: ''; display: block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-top: 2px }
+  .scroll-cue span { display: none } .mu-sign { padding: 6px 12px } .lane-sign span { font-size: 10px }
+}
+/* after the film */
+.visit { background: #eef7fd; padding: clamp(88px, 11vw, 140px) 0 clamp(64px, 8vw, 100px); text-align: center }
+.visit h2 { font-size: clamp(40px, 6vw, 84px); font-weight: 600; letter-spacing: -.035em; line-height: 1; margin-bottom: 28px } html[lang=ar] .visit h2 { letter-spacing: 0; line-height: 1.2 }
+.visit-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; text-align: start; margin-top: clamp(56px, 7vw, 90px); padding-top: 36px; border-top: 1px solid rgb(36 50 71 / .1) }
+.visit-cols h4 { font-size: 14px; color: var(--muted); font-weight: 600; margin-bottom: 10px } .visit-cols p { margin: 0 0 4px } .visit-cols a { display: inline-block; margin-top: 10px; color: var(--sky-d); font-weight: 600; text-decoration: none }
+@media (max-width: 760px) { .visit-cols { grid-template-columns: 1fr } }
+.project-note { margin-top: 48px; font-size: 13px; color: var(--muted) }
+.film-sound { position: absolute; z-index: 45; top: calc(var(--nav-h) + 26px); inset-inline-end: 190px; display: inline-flex; gap: 6px; align-items: center; padding: 8px 14px; border-radius: 999px; border: 0; background: rgb(255 255 255 / .9); font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; min-height: 36px }
+.film-sound .ic { width: 16px; height: 16px } .film-sound.on { background: var(--ink); color: #fff } .film.rm .film-sound { display: none }
+@media (max-width: 760px) { .film-sound { top: calc(var(--nav-h) + 12px); inset-inline-end: auto; inset-inline-start: 16px; padding: 8px 10px } .film-sound span { display: none } }

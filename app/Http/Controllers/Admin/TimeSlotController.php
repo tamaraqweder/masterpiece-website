@@ -1,0 +1,94 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\TimeSlot;
+use Illuminate\Http\Request;
+
+class TimeSlotController extends Controller
+{
+    public function index(Request $request)
+    {
+        $sortDirection = $request->input('sortDirection', 'desc');
+
+        if (!in_array($sortDirection, ['asc', 'desc'])) {
+            $sortDirection = 'desc';
+        }
+
+        $timeSlots = TimeSlot::orderBy('created_at', $sortDirection)
+            ->orderBy('id', $sortDirection);
+
+        if ($request->filled('date')) {
+            $timeSlots->whereDate('start_at', $request->date);
+        }
+
+        if ($request->filled('status')) {
+            $timeSlots->where('status', $request->status);
+        }
+
+        $timeSlots = $timeSlots->paginate(5)->withQueryString();
+
+        return view('admin.time-slots.index', compact(
+            'timeSlots',
+            'sortDirection'
+        ));
+    }
+
+    private function validateSlot(Request $request)
+    {
+        $validated = $request->validate([
+            'slot_date' => 'required|date_format:Y-m-d',
+            'start_time' => 'required|date_format:H:i',
+            'end_time' => 'required|date_format:H:i|after:start_time',
+            'capacity' => 'required|integer|min:1',
+            'status' => 'required|in:available,closed',
+        ]);
+
+        return [
+            'start_at' => $validated['slot_date'].' '.$validated['start_time'].':00',
+            'end_at' => $validated['slot_date'].' '.$validated['end_time'].':00',
+            'capacity' => $validated['capacity'],
+            'status' => $validated['status'],
+        ];
+    }
+
+    public function store(Request $request)
+    {
+        TimeSlot::create($this->validateSlot($request));
+
+        return redirect()
+            ->route('admin.time-slots.index')
+            ->with('success', 'Time slot added successfully.');
+    }
+
+    public function update(Request $request, $id)
+    {
+        $timeSlot = TimeSlot::findOrFail($id);
+
+        if (substr($timeSlot->start_at, 0, 10) !== substr($timeSlot->end_at, 0, 10)) {
+            return back()->with('error', 'This slot spans multiple dates and cannot be edited using this form.');
+        }
+
+        $timeSlot->update($this->validateSlot($request));
+
+        return redirect()
+            ->route('admin.time-slots.index')
+            ->with('success', 'Time slot updated successfully.');
+    }
+
+    public function destroy($id)
+    {
+        $timeSlot = TimeSlot::findOrFail($id);
+
+        if ($timeSlot->bookings()->exists()) {
+            return back()->with('error', 'Cannot delete a time slot with bookings.');
+        }
+
+        $timeSlot->delete();
+
+        return redirect()
+            ->route('admin.time-slots.index')
+            ->with('success', 'Time slot deleted successfully.');
+    }
+}

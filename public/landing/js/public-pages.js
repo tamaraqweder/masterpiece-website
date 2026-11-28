@@ -1,0 +1,95 @@
+/* =========================================================================
+   Public pages + authentication
+   Laravel: resources/views/{about,exhibitions,plan,tickets,faq,contact}.blade.php
+            resources/views/auth/{login,register,staff-register,pending}.blade.php
+   ========================================================================= */
+(function () {
+  const t = (k, v) => SQ.t(k, v), U = () => SQ.ui;
+  const e = v => SQ.ui.esc(v);
+  const ar = () => SQ.lang === 'ar';
+  const head = (title, lead, kicker) => `<section class="page-head"><div class="wrap">${kicker ? `<span class="kicker">${e(kicker)}</span>` : ''}<h1>${e(title)}</h1>${lead ? `<p class="lead">${e(lead)}</p>` : ''}</div></section>`;
+  const V = SQ.views = SQ.views || {};
+
+  V.about = () => ({
+    html: `${head(t('about_title'), t('about_lead'), t('brand_sub'))}
+    <section class="band"><div class="wrap grid g2" style="align-items:center">
+      <div class="card" style="padding:0;overflow:hidden">${U().media('exhibits', SQ.config.museum.name_en, '', {})}</div>
+      <div><p class="lead">${e(t('about_p2'))}</p>
+        <h3>${e(t('programs'))}</h3><div class="pill-list">${SQ.programs.map(p => `<span class="pill">${e(ar() ? p[1] : p[0])}</span>`).join('')}</div>
+        <p class="muted" style="margin-top:18px">${U().icon('globe')} <a href="${SQ.config.museum.website}" target="_blank" rel="noopener">${e(t('official_site'))}</a></p></div></div></section>
+    <section class="band" style="padding-top:0"><div class="wrap grid g3">
+      ${[['star', SQ.exhibitions.length + '', t('nav_exhibitions')], ['calendar', '2007', ar() ? 'سنة الافتتاح' : 'Opened'], ['map', ar() ? 'عمّان' : 'Amman', t('address')]].map(x => U().statCard(x[2], x[1], x[0])).join('')}
+    </div></section>`,
+  });
+
+  V.exhibitions = () => {
+    const cats = Object.keys(SQ.galleryCats);
+    return {
+      html: `${head(t('exhibitions_title'), t('exhibitions_lead'))}
+      <section class="band"><div class="wrap">
+        <div class="toolbar"><input type="search" id="ex-q" placeholder="${e(t('search_galleries'))}" aria-label="${e(t('search_galleries'))}">
+        <div class="chips" id="ex-cats"><button class="chip on" data-cat="">${e(t('all'))}</button>${cats.map(c => `<button class="chip" data-cat="${c}">${e(SQ.galleryCats[c][ar() ? 1 : 0])}</button>`).join('')}</div></div>
+        <div class="grid g4 ex-grid" id="ex-grid"></div>
+        <h3 style="margin-top:40px">${e(t('facilities'))}</h3><div class="pill-list">${[['The Restaurant', 'المطعم'], ['The Museum’s Shop', 'دكّان المتحف'], ['Outdoor Play Area', 'منطقة اللعب الخارجية']].map(f => `<span class="pill">${e(ar() ? f[1] : f[0])}</span>`).join('')}</div>
+      </div></section>`,
+      mount() {
+        let cat = '';
+        const draw = () => {
+          const q = document.getElementById('ex-q').value.trim().toLowerCase();
+          const list = SQ.exhibitions.filter(g => (!cat || g.cat === cat) && (!q || g.name.toLowerCase().includes(q) || g.name_ar.includes(q)));
+          document.getElementById('ex-grid').innerHTML = list.length ? list.map(g => {
+            SQ.config.media['ex-' + g.slug] = SQ.config.media['ex-' + g.slug] || { local: `assets/images/exhibits/${g.slug}.jpg`, label: g.name, label_ar: g.name_ar, tone: ['sky', 'sun', 'mint', 'coral'][g.slug.length % 4], source: 'Add official gallery photo' };
+            return `<button class="ex-card" data-ex="${g.slug}" style="--h:${g.hue}"><span class="gal-art">${U().media('ex-' + g.slug, g.name, 'fill', { icon: g.icon })}<span class="gal-ic">${U().icon(g.icon)}</span></span><span class="ex-txt"><small>${e(SQ.galleryCats[g.cat][ar() ? 1 : 0])}</small><b>${e(ar() ? g.name_ar : g.name)}</b><span>${e(ar() ? g.name : g.name_ar)}</span></span></button>`;
+          }).join('') : U().empty(t('no_results'));
+        };
+        document.getElementById('ex-q').oninput = draw;
+        document.getElementById('ex-cats').onclick = ev => { const b = ev.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; document.querySelectorAll('#ex-cats .chip').forEach(c => c.classList.toggle('on', c === b)); draw(); };
+        document.getElementById('ex-grid').onclick = ev => { const b = ev.target.closest('[data-ex]'); if (b) SQ.showExhibit(b.dataset.ex); };
+        draw();
+      },
+    };
+  };
+
+  const hoursTable = () => SQ.config.museum.hours.map(h => `<div class="card hours"><h3>${U().icon('clock')}${e(t(h.k))}</h3>${h.range ? `<p class="muted" dir="ltr" style="text-align:start">${e(h.range)}</p>` : ''}<dl class="kv">${h.rows.map(r => `<dt>${e(t(r[0]))}</dt><dd class="nowrap" dir="ltr" style="text-align:start">${r[1] === 'closed' ? e(t('closed')) : e(r[1])}</dd>`).join('')}</dl></div>`).join('');
+
+  V.plan = () => ({
+    html: `${head(t('plan_title'), t('hours_note'))}
+    <section class="band"><div class="wrap"><h2>${e(t('hours_title'))}</h2><div class="grid g4">${hoursTable()}</div>
+      <p class="muted" style="margin-top:12px">${U().icon('info')} ${e(t('hours_note'))} · <a href="${SQ.config.museum.visitPage}" target="_blank" rel="noopener">cmj.jo/visit-us</a></p>
+      <div class="grid g2" style="margin-top:36px"><div class="card"><h3>${U().icon('shield')}${e(t('rules_title'))}</h3><ul class="rules">${SQ.rules.map(r => `<li>${e(ar() ? r[1] : r[0])}</li>`).join('')}</ul></div>
+      <div class="card"><h3>${U().icon('map')}${e(t('address'))}</h3><p>${e(ar() ? SQ.config.museum.address_ar : SQ.config.museum.address_en)}</p><p dir="ltr" style="text-align:start">${U().icon('phone')} ${e(SQ.config.museum.phone)}</p>
+        <div class="row"><a class="btn primary" href="${SQ.config.museum.maps}" target="_blank" rel="noopener">${U().icon('map')}${e(t('directions'))}</a><a class="btn ghost" href="#book">${e(t('nav_book'))}</a></div></div></div></div></section>`,
+  });
+
+  V.tickets = () => {
+    const rows = [['t_members', null], ['t_resident', 3.5], ['t_nonresident', 5], ['t_infant', null], ['t_groups', 3], ['t_schools', 3]];
+    return {
+      html: `${head(t('tickets_title'), t('tickets_lead'))}
+      <section class="band"><div class="wrap"><div class="card"><div class="table-wrap"><table class="stack"><thead><tr><th>${e(t('nav_tickets'))}</th><th class="num">${e(t('amount'))}</th></tr></thead><tbody>
+        ${rows.map(r => `<tr><td data-l="${e(t('nav_tickets'))}">${e(t(r[0]))}</td><td class="num" data-l="${e(t('amount'))}"><b>${r[1] == null ? e(t('t_free')) : U().money(r[1])}</b> ${r[1] == null ? '' : `<small class="muted">${e(t('t_per'))}</small>`}</td></tr>`).join('')}
+      </tbody></table></div><p class="muted" style="margin-top:14px">${U().icon('info')} ${e(t('t_groups_note'))}</p></div>
+      <div class="notice warn" style="margin-top:20px">${U().icon('info')}<span>${e(t('s9_project'))} <a href="${SQ.config.museum.ticketsPortal}" target="_blank" rel="noopener">cmjportal.com</a></span></div></div></section>`,
+    };
+  };
+
+  V.faq = () => ({
+    html: `${head(t('faq_title'))}<section class="band"><div class="wrap faq">${SQ.faq.map((f, i) => `<details class="card" ${i === 0 ? 'open' : ''}><summary><b>${e(ar() ? f[1] : f[0])}</b>${U().icon('plus')}</summary><p>${e(ar() ? f[3] : f[2])}</p></details>`).join('')}</div></section>`,
+  });
+
+  V.contact = () => {
+    const M = SQ.config.museum;
+    return {
+      html: `${head(t('contact_title'), t('contact_lead'))}
+      <section class="band"><div class="wrap grid g2">
+        <div class="card"><dl class="kv"><dt>${e(t('phone'))}</dt><dd dir="ltr" style="text-align:start"><a href="${M.phoneHref}">${e(M.phone)}</a></dd><dt>${e(t('address'))}</dt><dd>${e(ar() ? M.address_ar : M.address_en)}</dd><dt>${e(t('official_site'))}</dt><dd><a href="${M.website}" target="_blank" rel="noopener">cmj.jo</a></dd></dl>
+          <div class="row" style="margin-top:20px"><a class="btn primary" href="${M.maps}" target="_blank" rel="noopener">${U().icon('map')}${e(t('directions'))}</a></div>
+          <h3 style="margin-top:24px">${e(t('follow'))}</h3><div class="socials dark">${Object.entries(M.social).map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${k}">${U().icon(k === 'x' ? 'xsoc' : k)}</a>`).join('')}</div></div>
+        <form class="card form" id="contact-form" novalidate><h3>${e(t('contact_form'))}</h3>
+          <label>${e(t('your_name'))}<input name="name" required autocomplete="name"></label><label>${e(t('email'))}<input name="email" type="email" required autocomplete="email"></label>
+          <label>${e(t('message'))}<textarea name="message" rows="4" required></textarea></label><button class="btn primary">${e(t('send'))}</button>${U().demoTag()}</form>
+      </div></section>`,
+      mount() { const f = document.getElementById('contact-form'); f.onsubmit = ev => { ev.preventDefault(); U().toast(SQ.lang === 'ar' ? 'إرسال الرسائل غير متاح بعد' : 'Message sending is not available yet'); }; },
+    };
+  };
+
+})();

@@ -1,0 +1,317 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+    .nx-dashboard {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    .nx-dashboard__content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .nx-dashboard__sidebar {
+        transition: width .2s ease, transform .2s ease;
+    }
+
+    .nx-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 20px;
+    }
+
+    .nx-topbar__left,
+    .nx-topbar__right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .nx-topbar__right small {
+        display: block;
+        color: var(--nx-text-muted);
+    }
+
+    .nx-sidebar__brand {
+        padding: 20px 16px;
+        color: var(--nx-text);
+    }
+
+    .nx-sidebar__brand small {
+        display: block;
+        color: var(--nx-text-muted);
+    }
+
+    .nx-sidebar__nav {
+        flex: 1;
+        overflow-y: auto;
+        padding: 12px;
+        scrollbar-width: thin;
+    }
+
+    .nx-sidebar__link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        margin-bottom: 4px;
+        border-radius: 8px;
+        color: var(--nx-sidebar-text);
+        text-decoration: none;
+    }
+
+    .nx-sidebar__link:hover {
+        background: var(--nx-sidebar-hover);
+        color: var(--nx-primary-hover);
+    }
+
+    .nx-sidebar__link.is-active {
+        background: var(--nx-primary-hover);
+        color: white;
+    }
+
+    .nx-sidebar__footer {
+        padding: 12px;
+    }
+
+    .nx-sidebar__footer button {
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        width: 100%;
+    }
+
+    /* Desktop Sidebar */
+
+    @media (min-width: 769px) {
+
+        .nx-dashboard.is-nav-collapsed
+        .nx-dashboard__sidebar {
+            display: none;
+        }
+
+        .nx-dashboard.is-nav-collapsed
+        .nx-dashboard__content {
+            flex: 1;
+            width: 100%;
+            min-width: 0;
+            margin-inline-start: 0;
+        }
+    }
+
+    /* Mobile Sidebar */
+
+    @media (max-width: 768px) {
+
+        .nx-dashboard__sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            height: 100vh;
+        }
+
+        .nx-dashboard.is-nav-closed-mobile
+        .nx-dashboard__sidebar {
+            transform: translateX(-100%);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .nx-dashboard__main {
+            padding: 16px;
+        }
+    }
+
+    .nx-dashboard .nx-dashboard__sidebar {
+        background: #FFFFFF;
+        border-inline-end: 1px solid #ECE4D8;
+        box-shadow: none;
+    }
+
+    .nx-dashboard .nx-sidebar__brand {
+        padding: 22px 16px;
+        border-bottom: 1px solid #ECE4D8;
+    }
+
+    .nx-dashboard .nx-sidebar__nav {
+        padding: 16px 12px;
+    }
+
+    .nx-dashboard .nx-sidebar__link {
+        color: #243247;
+        padding: 11px 14px;
+        margin-bottom: 4px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 500;
+        transition: background .2s, color .2s;
+    }
+
+    .nx-dashboard .nx-sidebar__link:hover {
+        background: #FFF9F0;
+        color: #243247;
+    }
+
+    .nx-dashboard .nx-sidebar__link.is-active {
+        background: #B9DDF5;
+        color: #243247;
+        font-weight: 600;
+    }
+
+    .nx-dashboard .nx-sidebar__link svg {
+        color: inherit;
+    }
+
+    .nx-dashboard .nx-sidebar__footer {
+        border-top: 1px solid #ECE4D8;
+        padding: 12px;
+    }
+
+    .nx-dashboard .nx-sidebar__footer button {
+        color: #B9503C;
+    }
+
+    .nx-dashboard .nx-sidebar__footer button:hover {
+        background: #FFF0EC;
+        color: #B9503C;
+    }
+
+
+    body.nx-shell-body {
+        background: #FFF9F0;
+        color: #243247;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html[lang="ar"] body.nx-shell-body {
+        font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    .nx-dashboard .nx-dashboard__content,
+    .nx-dashboard .nx-dashboard__main {
+        background: #FFF9F0;
+    }
+
+    .nx-dashboard .nx-topbar {
+        background: #FFFFFF;
+        color: #243247;
+        border-bottom: 1px solid #ECE4D8;
+        padding: 14px 24px;
+        min-height: 72px;
+        box-shadow: none;
+    }
+
+    .nx-dashboard .nx-topbar strong {
+        color: #243247;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .nx-dashboard .nx-topbar__right small {
+        color: #66707F;
+        font-size: 12px;
+    }
+
+    .nx-dashboard .nx-topbar .nx-avatar {
+        background: #B9DDF5;
+        color: #243247;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+    }
+
+    .nx-dashboard #sidebarToggle {
+        background: #FFF9F0;
+        color: #243247;
+        border: 1px solid #ECE4D8;
+        border-radius: 12px;
+        width: 42px;
+        height: 42px;
+        padding: 8px;
+    }
+
+    .nx-dashboard #sidebarToggle:hover {
+        background: #B9DDF5;
+    }
+
+    .nx-dashboard .nx-dashboard__main {
+        padding: 24px;
+    }
+
+    @media (max-width: 768px) {
+        .nx-dashboard .nx-topbar {
+            padding: 12px;
+        }
+
+        .nx-dashboard .nx-dashboard__main {
+            padding: 12px;
+        }
+    }
+
+
+    /* Final Layout Refinements */
+
+    .nx-dashboard {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .nx-dashboard__content,
+    .nx-dashboard__main {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .nx-dashboard .nx-sidebar__brand {
+        padding: 18px 14px;
+    }
+
+    .nx-sidebar__brand .museum-brand {
+        width: 100%;
+        min-width: 0;
+        gap: 10px !important;
+    }
+
+    .nx-sidebar__brand .museum-brand-text {
+        flex: 1;
+        min-width: 0;
+        overflow: visible;
+        white-space: normal;
+    }
+
+    .nx-sidebar__brand .museum-brand-text span {
+        white-space: normal !important;
+        overflow: visible;
+        text-overflow: clip;
+        overflow-wrap: break-word;
+    }
+
+    .nx-sidebar__brand .museum-brand svg {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+    }
+
+    .nx-dashboard .nx-sidebar__nav {
+        padding: 12px;
+    }
+
+    .nx-dashboard .nx-sidebar__link {
+        padding: 10px 12px;
+        margin-bottom: 3px;
+    }
+
+    .nx-dashboard .nx-dashboard__main {
+        padding: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .nx-dashboard .nx-dashboard__main {
+            padding: 12px;
+        }
+    }

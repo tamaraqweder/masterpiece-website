@@ -1,0 +1,64 @@
+#languageToggle {
+            background: #FFF9F0;
+            color: #243247;
+            border: 1px solid #ECE4D8;
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #languageToggle:hover {
+            background: #B9DDF5;
+        }
+
+        html[dir="rtl"] .nx-shell-body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            text-align: right;
+        }
+
+        html[dir="rtl"] .nx-dashboard__main {
+            text-align: right;
+        }
+
+        html[dir="rtl"] .nx-page-header {
+            text-align: right;
+        }
+
+        html[dir="rtl"] .nx-sidebar__link {
+            text-align: right;
+        }
+
+        html[dir="rtl"] input,
+        html[dir="rtl"] select {
+            text-align: start;
+        }
+
+        html[dir="rtl"] .nx-dashboard__sidebar {
+            border-left: 1px solid #ECE4D8;
+            border-right: 0;
+        }
+
+        @media (max-width: 768px) {
+
+            html[dir="rtl"] .nx-dashboard__sidebar {
+                right: 0;
+                left: auto;
+            }
+
+            html[dir="rtl"]
+            .nx-dashboard.is-nav-closed-mobile
+            .nx-dashboard__sidebar {
+                transform: translateX(100%);
+            }
+
+            .nx-topbar__right {
+                gap: 8px;
+            }
+
+            #languageToggle {
+                padding: 6px 10px;
+            }
+        }
