@@ -136,7 +136,8 @@
       <div class="scroll-cue" id="scroll-cue" aria-hidden="true"><i></i><span>${e(t('scroll'))}</span></div>
     </div></section>
 
-    <section class="visit"><div class="wrap">
+        
+<section class="visit"><div class="wrap">
       <h2>${e(t('s9_title'))}</h2><a class="btn primary lg" href="#book">${e(t('cta_book'))}${ic('arrow', 'flip')}</a>
       <div class="visit-cols">
         <div><h4>${e(t('hours_winter'))}</h4><p>${e(t('hours_sun_wed'))} <span class="nowrap" dir="ltr">9:00–17:00</span></p><p>${e(t('hours_thu_sat'))} <span class="nowrap" dir="ltr">10:00–18:00</span></p><p>${e(t('hours_tue'))}: ${e(t('closed'))}</p><a href="#plan">${e(t('nav_plan'))}</a></div>

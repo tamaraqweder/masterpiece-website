@@ -1,6 +1,202 @@
 (function () {
 
     const translations = {
+        // Campaigns
+
+"+ Create Campaign": "+ إنشاء حملة",
+"Create Campaign +": "إنشاء حملة +",
+"Create and manage creative museum marketing campaigns.": "إنشاء وإدارة الحملات التسويقية الإبداعية للمتحف.",
+"Manage and generate AI marketing content.": "إدارة وتوليد المحتوى التسويقي بالذكاء الاصطناعي.",
+
+// Rewards
+
+"+ Add Reward": "+ إضافة مكافأة",
+"Add Reward +": "إضافة مكافأة +",
+"Manage digital adventure passport rewards.": "إدارة مكافآت جواز المغامرات الرقمي.",
+"Reward": "المكافأة",
+"Type": "النوع",
+"Ticket Discount 5%": "خصم 5% على التذكرة",
+"Ticket Discount 10%": "خصم 10% على التذكرة",
+"Ticket Discount 20%": "خصم 20% على التذكرة",
+
+// Reviews
+
+"Review and manage visitor feedback.": "مراجعة وإدارة آراء الزوار.",
+"Visitor Reviews": "تقييمات الزوار",
+"Approve or reject visitor feedback.": "قبول أو رفض تقييمات الزوار.",
+"Booking": "الحجز",
+"Reviewed By": "تمت المراجعة بواسطة",
+
+// Pagination
+
+"rewards": "مكافأة",
+"campaigns": "حملة",
+"reviews": "تقييم",
+        // My Profile
+
+"My Profile": "ملفي الشخصي",
+"Manage your personal information and account security.": "إدارة معلوماتك الشخصية وأمان حسابك.",
+"Personal Information": "المعلومات الشخصية",
+"Update your personal details.": "تحديث بياناتك الشخصية.",
+"Full Name": "الاسم الكامل",
+"Email Address": "البريد الإلكتروني",
+"Phone Number": "رقم الهاتف",
+"Save Changes": "حفظ التغييرات",
+"Change Password": "تغيير كلمة المرور",
+"Keep your account secure.": "حافظ على أمان حسابك.",
+"Current Password": "كلمة المرور الحالية",
+"New Password": "كلمة المرور الجديدة",
+"Confirm New Password": "تأكيد كلمة المرور الجديدة",
+"Update Password": "تحديث كلمة المرور",
+"Profile updated successfully.": "تم تحديث الملف الشخصي بنجاح.",
+"Password updated successfully.": "تم تحديث كلمة المرور بنجاح.",
+"The current password field is required.": "كلمة المرور الحالية مطلوبة.",
+"The password is incorrect.": "كلمة المرور غير صحيحة.",
+"The password field confirmation does not match.": "كلمتا المرور غير متطابقتين.",
+"The password field must be at least 8 characters.": "يجب ألا تقل كلمة المرور عن 8 أحرف.",
+"The email has already been taken.": "البريد الإلكتروني مستخدم بالفعل.",
+
+// Reviews
+
+"Manage Reviews": "إدارة التقييمات",
+"All Reviews": "جميع التقييمات",
+"Total Reviews": "إجمالي التقييمات",
+"Approved Reviews": "التقييمات المعتمدة",
+"Rejected Reviews": "التقييمات المرفوضة",
+"Average Rating": "متوسط التقييم",
+"Rating": "التقييم",
+"Comment": "التعليق",
+"Approved": "معتمد",
+"Visible": "ظاهر",
+"Hidden": "مخفي",
+"No reviews found.": "لا توجد تقييمات.",
+"Review approved successfully.": "تم اعتماد التقييم بنجاح.",
+"Review rejected successfully.": "تم رفض التقييم بنجاح.",
+
+// Rewards
+
+"Manage Rewards": "إدارة المكافآت",
+"Total Rewards": "إجمالي المكافآت",
+"Active Rewards": "المكافآت النشطة",
+"Inactive Rewards": "المكافآت غير النشطة",
+"All Rewards": "جميع المكافآت",
+"Add Reward": "إضافة مكافأة",
+"Edit Reward": "تعديل المكافأة",
+"Reward Name": "اسم المكافأة",
+"Reward Type": "نوع المكافأة",
+"Required Points": "النقاط المطلوبة",
+"Points": "النقاط",
+"Level": "المستوى",
+"Quantity": "الكمية",
+"Unlimited": "غير محدود",
+"Digital": "رقمية",
+"Physical": "ملموسة",
+"Image": "الصورة",
+"Reward Image": "صورة المكافأة",
+"No rewards found.": "لا توجد مكافآت.",
+"Reward added successfully.": "تمت إضافة المكافأة بنجاح.",
+"Reward updated successfully.": "تم تحديث المكافأة بنجاح.",
+"Reward deleted successfully.": "تم حذف المكافأة بنجاح.",
+"Reward status updated successfully.": "تم تحديث حالة المكافأة بنجاح.",
+
+"Little Explorer Badge": "شارة المستكشف الصغير",
+"5% Ticket Discount": "خصم 5% على التذكرة",
+"Science Hero Badge": "شارة بطل العلوم",
+"10% Ticket Discount": "خصم 10% على التذكرة",
+"Digital Achievement Certificate": "شهادة إنجاز رقمية",
+"20% Ticket Discount": "خصم 20% على التذكرة",
+"Museum Champion Badge": "شارة بطل المتحف",
+"Free Child Admission": "دخول مجاني لطفل",
+
+// AI Campaign Studio
+
+"Create Campaign": "إنشاء حملة",
+"New Campaign": "حملة جديدة",
+"Edit Campaign": "تعديل الحملة",
+"Total Campaigns": "إجمالي الحملات",
+"Active Campaigns": "الحملات النشطة",
+"Draft Campaigns": "مسودات الحملات",
+"All Campaigns": "جميع الحملات",
+"Campaign": "الحملة",
+"Campaign Title": "عنوان الحملة",
+"Campaign Goal": "هدف الحملة",
+"Goal": "الهدف",
+"Target Audience": "الجمهور المستهدف",
+"Language": "اللغة",
+"Content Language": "لغة المحتوى",
+"Content Style": "أسلوب المحتوى",
+"Start Date": "تاريخ البداية",
+"Draft": "مسودة",
+"Archived": "مؤرشفة",
+"Visits": "الزيارات",
+"Open Studio": "فتح الاستوديو",
+"Back to Campaigns": "العودة إلى الحملات",
+"Campaign Details": "تفاصيل الحملة",
+"Campaign Information": "معلومات الحملة",
+"English": "الإنجليزية",
+"Arabic": "العربية",
+"Arabic & English": "العربية والإنجليزية",
+"Both": "كلتا اللغتين",
+"Fun and creative": "مرح وإبداعي",
+"Educational": "تعليمي",
+"Professional": "احترافي",
+"Friendly": "ودود",
+"Inspirational": "ملهم",
+"No campaigns found.": "لا توجد حملات.",
+
+// AI Generation
+
+"AI Generation Tools": "أدوات التوليد بالذكاء الاصطناعي",
+"Generate Caption": "توليد نص إعلاني",
+"Generate Poster": "توليد ملصق إعلاني",
+"Generate Plan": "توليد خطة تسويقية",
+"Social Media Caption": "نص وسائل التواصل الاجتماعي",
+"Campaign Poster": "الملصق الإعلاني",
+"Marketing Plan": "الخطة التسويقية",
+"Caption": "النص الإعلاني",
+"Poster": "الملصق",
+"Plan": "الخطة",
+"Approved Content": "المحتوى المعتمد",
+"Approved Caption": "النص الإعلاني المعتمد",
+"Approved Poster": "الملصق المعتمد",
+"Approved Marketing Plan": "الخطة التسويقية المعتمدة",
+"Generation History": "سجل التوليد",
+"Generated": "تم التوليد",
+"View AI Prompt": "عرض تعليمات الذكاء الاصطناعي",
+"Copy": "نسخ",
+"Copied!": "تم النسخ!",
+"Copy Text": "نسخ النص",
+"Download": "تنزيل",
+"Download Poster": "تنزيل الملصق",
+"Download Artwork": "تنزيل التصميم",
+"Generating...": "جاري التوليد...",
+"Please wait...": "يرجى الانتظار...",
+"No generations yet.": "لا يوجد محتوى مولد بعد.",
+
+// Website Publication
+
+"Website Publication": "النشر على الموقع",
+"Publish": "نشر",
+"Unpublish": "إلغاء النشر",
+"Published": "منشور",
+"Not Published": "غير منشور",
+"Publish Campaign": "نشر الحملة",
+"Unpublish Campaign": "إلغاء نشر الحملة",
+"Campaign is published": "الحملة منشورة",
+"Approved content is ready to publish": "المحتوى المعتمد جاهز للنشر",
+"Please approve the poster and caption before publishing.": "يرجى اعتماد الملصق والنص الإعلاني قبل النشر.",
+"Campaign published successfully.": "تم نشر الحملة بنجاح.",
+"Campaign unpublished successfully.": "تم إلغاء نشر الحملة بنجاح.",
+
+// Social Media Sharing
+
+"Social Media Sharing": "المشاركة عبر وسائل التواصل الاجتماعي",
+"Facebook": "فيسبوك",
+"Instagram": "إنستغرام",
+"Facebook Link": "رابط فيسبوك",
+"Instagram Link": "رابط إنستغرام",
+"Copy Link": "نسخ الرابط",
+"Publish the campaign to enable sharing links.": "انشر الحملة لتفعيل روابط المشاركة.",
         // Payments
 
 "Payments": "المدفوعات",
@@ -335,6 +531,53 @@
 
         const text = value.replace(/\s+/g, ' ').trim();
 
+const paginationMatch = text.match(
+    /^Showing (\d+)\s*(?:to|[-–—])\s*(\d+) of (\d+)(?:\s+(.+))?$/i
+);
+
+if (paginationMatch) {
+    const types = {
+        'payments': 'عملية دفع',
+        'time slots': 'موعد',
+        'slots': 'موعد',
+        'bookings': 'حجز',
+        'users': 'مستخدم',
+        'staff members': 'موظف',
+        'rewards': 'مكافأة',
+        'reviews': 'تقييم',
+        'campaigns': 'حملة',
+        'ticket types': 'نوع تذكرة',
+        'results': 'نتيجة'
+    };
+
+    return 'عرض ' + paginationMatch[1]
+        + ' إلى ' + paginationMatch[2]
+        + ' من أصل ' + paginationMatch[3]
+        + ' ' + (types[(paginationMatch[4] || '').toLowerCase()] || 'نتيجة');
+}
+// Reviews, Rewards and Campaigns Count
+
+const itemCount = text.match(
+    /^(\d+)\s+(Reviews|Rewards|Campaigns)$/i
+);
+
+if (itemCount) {
+    return itemCount[1] + ' ' +
+        translations[itemCount[2].toLowerCase()];
+}
+
+// Pagination
+
+const pageMatch = text.match(
+    /^Showing (\d+)\s*(?:to|[-–—])\s*(\d+) of (\d+) (rewards|campaigns|reviews)$/i
+);
+
+if (pageMatch) {
+    return 'عرض ' + pageMatch[1] +
+        ' إلى ' + pageMatch[2] +
+        ' من أصل ' + pageMatch[3] +
+        ' ' + translations[pageMatch[4].toLowerCase()];
+}
 
         // Staff Members Count
 
@@ -497,7 +740,7 @@
     function translatePagination() {
 
 document.querySelectorAll(
-    '.staff-pagination p, .tickets-pagination p'
+    '[class*="pagination"] p, #paginationInfo'
 )            .forEach(paragraph => {
 
                 paragraph.childNodes.forEach(node => {
@@ -524,7 +767,13 @@ document.querySelectorAll(
                             .replace(/\bShowing\b/g, 'عرض')
                             .replace(/\bto\b/g, 'إلى')
                             .replace(/\bof\b/g, 'من أصل')
-                            .replace(/\bresults\b/g, 'نتيجة');
+                            .replace(/\brewards\b/gi, 'مكافأة')
+.replace(/\bcampaigns\b/gi, 'حملة')
+.replace(/\breviews\b/gi, 'تقييم')
+                            .replace(/\btime slots\b/gi, 'موعد')
+     .replace(/\bslots\b/gi, 'موعد')
+     .replace(/\bpayments\b/gi, 'عملية دفع')
+     .replace(/\bresults\b/gi, 'نتيجة');
 
                         translated = translateNumbers(translated);
                     }
@@ -552,6 +801,87 @@ document.querySelectorAll(
 
 
         const selectors = [
+    '[class*="pagination"] p',
+    '[class*="pagination"] span',
+    '[class*="pagination"] a',
+    '[class*="pagination"] button',
+    '#paginationInfo',
+    '#paginationLinks a',
+    '#paginationLinks span',
+    '.nx-dashboard__main td',
+    '.nx-dashboard__main td strong',
+    '.nx-dashboard__main td small',
+    '.nx-dashboard__main summary',
+    '.nx-dashboard__main a',
+            // Additional Rewards Elements
+
+'.rewards-page td strong',
+'.rewards-page td small',
+'.rewards-page td span',
+'.rewards-page td p',
+'.rewards-page td div',
+'.rewards-page .staff-pagination p',
+
+// Additional Campaign Elements
+
+'.campaigns-page td',
+'.campaigns-page td span',
+'.campaigns-page td small',
+'.campaigns-page td time',
+'.campaigns-page .staff-pagination p',
+
+// Additional Reviews Elements
+
+'.reviews-page span',
+'.reviews-page .staff-total',
+'.reviews-page .staff-pagination p',
+            // My Profile
+
+'.profile-role',
+'.profile-success',
+'.profile-error p',
+
+// Reviews
+
+'.review-status',
+'.review-rating',
+'.reviews-success',
+'.reviews-empty',
+
+// Rewards
+
+'.reward-stat h2',
+'.reward-stat p',
+'.reward-add-btn',
+'.reward-status',
+'.reward-type',
+'.reward-modal h2',
+'.reward-modal label',
+'.reward-modal button',
+'.rewards-page .staff-success',
+'.rewards-page .staff-table td',
+'.rewards-page .staff-table button',
+
+// AI Campaign Studio
+
+'.campaigns-page a',
+'.campaigns-page button',
+'.campaigns-page label',
+'.campaigns-page option',
+'.campaigns-page summary',
+'.campaign-status',
+'.campaign-stat h2',
+'.campaign-stat p',
+'.campaign-publish-panel h3',
+'.campaign-publish-panel p',
+'.campaign-publish-panel button',
+'.campaign-publish-panel label',
+'.campaign-publish-panel span',
+'.studio-tool-card h3',
+'.studio-tool-card p',
+'.studio-tool-card button',
+'.generation-status',
+'.generation-history summary',
                         // Ticket Types
 
             '.tickets-stat-card h2',

@@ -9,9 +9,18 @@ use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\StaffRequestController;
 use App\Http\Controllers\Admin\TicketTypeController;
 use App\Http\Controllers\Admin\PaymentController;
+use App\Http\Controllers\Admin\ReviewController;
+use App\Http\Controllers\Admin\RewardController;
+use App\Http\Controllers\Admin\CampaignController;
+use App\Http\Controllers\LandingController;
+use App\Http\Controllers\CampaignLinkController;
+use App\Http\Controllers\Admin\ProfileController;
 
-Route::view('/museum', 'landing')->name('landing');// Home
 
+// Landing Page
+
+Route::get('/museum', [LandingController::class, 'index'])
+    ->name('landing');
 Route::get('/', function () {
 
     if (auth()->check()) {
@@ -33,7 +42,6 @@ Route::middleware('guest')->group(function () {
         ->name('login.submit');
 });
 
-
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
@@ -46,14 +54,53 @@ Route::middleware(['auth', 'admin'])
     ->name('admin.')
     ->group(function () {
 
+
+        // Dashboard
+
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
+
+
+        // Users
 
         Route::get('/users', [UserController::class, 'index'])
             ->name('users.index');
 
         Route::delete('/users/{id}', [UserController::class, 'destroy'])
             ->name('users.destroy');
+
+
+        // Staff Requests
+
+        Route::get('/staff-requests', [StaffRequestController::class, 'index'])
+            ->name('staff.index');
+
+        Route::patch('/staff-requests/{id}/approve', [StaffRequestController::class, 'approve'])
+            ->name('staff.approve');
+
+        Route::patch('/staff-requests/{id}/reject', [StaffRequestController::class, 'reject'])
+            ->name('staff.reject');
+
+
+        // Ticket Types
+
+        Route::get('/ticket-types', [TicketTypeController::class, 'index'])
+            ->name('ticket-types.index');
+
+        Route::post('/ticket-types', [TicketTypeController::class, 'store'])
+            ->name('ticket-types.store');
+
+        Route::put('/ticket-types/{id}', [TicketTypeController::class, 'update'])
+            ->name('ticket-types.update');
+
+        Route::patch('/ticket-types/{id}/status', [TicketTypeController::class, 'toggleStatus'])
+            ->name('ticket-types.status');
+
+        Route::delete('/ticket-types/{id}', [TicketTypeController::class, 'destroy'])
+            ->name('ticket-types.destroy');
+
+
+        // Time Slots
 
         Route::get('/time-slots', [TimeSlotController::class, 'index'])
             ->name('time-slots.index');
@@ -67,43 +114,113 @@ Route::middleware(['auth', 'admin'])
         Route::delete('/time-slots/{id}', [TimeSlotController::class, 'destroy'])
             ->name('time-slots.destroy');
 
+
+        // Bookings
+
         Route::get('/bookings', [BookingController::class, 'index'])
             ->name('bookings.index');
 
         Route::patch('/bookings/{id}/cancel', [BookingController::class, 'cancel'])
             ->name('bookings.cancel');
 
-            Route::get('/staff-requests', [StaffRequestController::class, 'index'])
-               ->name('staff.index');
 
-               Route::patch('/staff-requests/{id}/approve',
-    [StaffRequestController::class, 'approve'])
-    ->name('staff.approve');
+        // Payments
 
-Route::patch('/staff-requests/{id}/reject',
-    [StaffRequestController::class, 'reject'])
-    ->name('staff.reject');
+        Route::get('/payments', [PaymentController::class, 'index'])
+            ->name('payments.index');
 
 
-    Route::get('/ticket-types', [TicketTypeController::class, 'index'])
-    ->name('ticket-types.index');
+        // Reviews
+
+        Route::get('/reviews', [ReviewController::class, 'index'])
+            ->name('reviews.index');
+
+        Route::patch('/reviews/{id}/approve', [ReviewController::class, 'approve'])
+            ->name('reviews.approve');
+
+        Route::patch('/reviews/{id}/reject', [ReviewController::class, 'reject'])
+            ->name('reviews.reject');
 
 
-    Route::get('/ticket-types', [TicketTypeController::class, 'index'])
-    ->name('ticket-types.index');
+        // Rewards
 
-Route::post('/ticket-types', [TicketTypeController::class, 'store'])
-    ->name('ticket-types.store');
+        Route::get('/rewards', [RewardController::class, 'index'])
+            ->name('rewards.index');
 
-Route::put('/ticket-types/{id}', [TicketTypeController::class, 'update'])
-    ->name('ticket-types.update');
+        Route::post('/rewards', [RewardController::class, 'store'])
+            ->name('rewards.store');
 
-Route::patch('/ticket-types/{id}/status', [TicketTypeController::class, 'toggleStatus'])
-    ->name('ticket-types.status');
+        Route::put('/rewards/{id}', [RewardController::class, 'update'])
+            ->name('rewards.update');
 
-Route::delete('/ticket-types/{id}', [TicketTypeController::class, 'destroy'])
-    ->name('ticket-types.destroy');
+        Route::patch('/rewards/{id}/status', [RewardController::class, 'changeStatus'])
+            ->name('rewards.status');
 
-    Route::get('/payments', [PaymentController::class, 'index'])
-    ->name('payments.index');
+        Route::delete('/rewards/{id}', [RewardController::class, 'destroy'])
+            ->name('rewards.destroy');
+
+
+
+
+
+
+            // AI Campaign Studio
+
+Route::get('campaigns', [CampaignController::class, 'index'])
+    ->name('campaigns.index');
+
+Route::post('campaigns', [CampaignController::class, 'store'])
+    ->name('campaigns.store');
+
+Route::get('campaigns/{id}', [CampaignController::class, 'show'])
+    ->name('campaigns.show');
+
+Route::put('campaigns/{id}', [CampaignController::class, 'update'])
+    ->name('campaigns.update');
+
+Route::delete('campaigns/{id}', [CampaignController::class, 'destroy'])
+    ->name('campaigns.destroy');
+
+Route::post('campaigns/{id}/generate-caption', [CampaignController::class, 'generateCaption'])
+    ->name('campaigns.caption');
+
+Route::post('campaigns/{id}/generate-poster', [CampaignController::class, 'generatePoster'])
+    ->name('campaigns.poster');
+
+Route::post('campaigns/{id}/generate-plan', [CampaignController::class, 'generatePlan'])
+    ->name('campaigns.plan');
+
+Route::patch('campaigns/{id}/generations/{generationId}/approve', [CampaignController::class, 'approveGeneration'])
+    ->name('campaigns.approve');
+
+Route::patch('campaigns/{id}/status', [CampaignController::class, 'changeStatus'])
+    ->name('campaigns.status');
+
+    Route::patch('campaigns/{id}/publish',
+    [CampaignController::class, 'publish'])
+    ->name('campaigns.publish');
+
+Route::patch('campaigns/{id}/unpublish',
+    [CampaignController::class, 'unpublish'])
+    ->name('campaigns.unpublish');
+
+
+    // Profile
+
+Route::get('/profile', [ProfileController::class, 'index'])
+    ->name('profile.index');
+
+Route::put('/profile', [ProfileController::class, 'update'])
+    ->name('profile.update');
+
+Route::patch('/profile/password', [ProfileController::class, 'updatePassword'])
+    ->name('profile.password');
+
     });
+
+
+
+
+    Route::get('/campaign/{code}',
+    [CampaignLinkController::class, 'show'])
+    ->name('campaign.public');

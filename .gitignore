@@ -22,3 +22,7 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+*.bak
+*.backup
+/eum landing page and admin MVC features*

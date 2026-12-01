@@ -1,0 +1,118 @@
+#cmj-promo-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(36, 50, 71, 0.55);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#cmj-promo-popup[hidden] {
+    display: none !important;
+}
+
+#cmj-promo-popup .promo-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fffaf3;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .2);
+    color: #243247;
+    animation: cmjPromoEnter .3s ease;
+}
+
+#cmj-promo-popup .promo-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #243247;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#cmj-promo-popup .promo-image {
+    position: relative;
+    background: #b9ddf5;
+}
+
+#cmj-promo-popup .promo-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+#cmj-promo-popup .promo-content {
+    padding: 24px;
+    text-align: center;
+}
+
+#cmj-promo-popup .promo-label {
+    display: inline-block;
+    background: #bce5d0;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#cmj-promo-popup .promo-title {
+    font-size: 26px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+#cmj-promo-popup .promo-caption {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #66707f;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+#cmj-promo-popup .promo-book {
+    display: block;
+    background: #b9ddf5;
+    color: #243247;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 12px;
+    margin-top: 20px;
+    font-weight: 700;
+}
+
+#cmj-promo-popup .promo-book:hover {
+    background: #9ccceb;
+}
+
+@keyframes cmjPromoEnter {
+    from {
+        opacity: 0;
+        transform: scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #cmj-promo-popup .promo-card {
+        animation: none;
+    }
+}

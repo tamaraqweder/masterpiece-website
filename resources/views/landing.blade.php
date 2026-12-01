@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('landing/css/app.css') }}">
   <link rel="stylesheet" href="{{ asset('landing/css/landing.css') }}">
+<link rel="stylesheet" href="{{ asset('landing/css/campaign-popup.css') }}">
 </head>
 <body>
   <a class="skip" href="#main" onclick="event.preventDefault();var m=document.getElementById('main');m&&m.focus();">Skip to content</a>
@@ -28,5 +29,8 @@
   <script src="{{ asset('landing/js/landing.js') }}"></script>
   <script src="{{ asset('landing/js/public-pages.js') }}"></script>
   <script src="{{ asset('landing/js/landing-init.js') }}"></script>
+@include('campaign-popup')
+
+<script src="{{ asset('landing/js/campaign-popup.js') }}"></script>
 </body>
 </html>

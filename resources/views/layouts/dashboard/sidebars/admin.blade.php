@@ -10,6 +10,7 @@
         ['admin.reviews.index', 'Reviews', 'star'],
         ['admin.rewards.index', 'Rewards', 'star'],
         ['admin.campaigns.index', 'AI Campaign Studio', 'cpu'],
+        ['admin.profile.index', 'My Profile', 'user'],
     ];
 @endphp
 

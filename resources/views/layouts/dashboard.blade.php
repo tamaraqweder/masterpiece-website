@@ -10,13 +10,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ asset('css/smart-queue/design-tokens.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/smart-queue/typography.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/smart-queue/components.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/smart-queue/layout.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/smart-queue/dashboard.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/smart-queue/utilities.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/smart-queue/responsive.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dashboard/design-tokens.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dashboard/typography.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dashboard/components.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dashboard/layout.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dashboard/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dashboard/utilities.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dashboard/responsive.css') }}">
 
     @include('layouts.dashboard.partials.app-compat-styles')
     @include('layouts.dashboard.partials.shell-styles')
