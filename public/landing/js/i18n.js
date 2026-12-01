@@ -1,12 +1,12 @@
 /* =========================================================================
-   Smart Queue — Arabic / English translations
+   CMJ Q — Arabic / English translations
    Laravel: move each dictionary to lang/en/*.php and lang/ar/*.php, or keep
    as JSON (lang/en.json, lang/ar.json) and use __('key').
    ========================================================================= */
 SQ.i18n = {
   en: {
     dir: 'ltr', lang_name: 'English', other_lang: 'العربية',
-    brand: 'Smart Queue', brand_sub: "Children's Museum Jordan",
+    brand: 'CMJ Q', brand_sub: "Children's Museum Jordan",
     demo: 'Demo', demo_label: 'Demonstration — simulated data, no real payment or backend',
     concept: 'Concept animation', real_media: 'Official museum media',
     media_slot: 'Official photo slot', media_slot_hint: 'Loads the museum photo when available',
@@ -40,14 +40,14 @@ SQ.i18n = {
     s5_capacity: 'Slot capacity', s5_family: 'A family of 4 takes 4 places — not 1.',
     s6_kicker: 'Arrival', s6_title: 'Scan, check in, walk in.',
     msg_verified: 'Booking Verified', msg_checked: 'Check-in Successful', msg_ready: "You're Ready to Enter!",
-    s6_notify: 'Smart Queue · now', s6_status: 'Status',
+    s6_notify: 'CMJ Q · now', s6_status: 'Status',
     s7_kicker: 'Inside the museum', s7_title: 'Discover the real galleries.',
     s7_text: 'Gallery names as listed on cmj.jo. Tap a gallery for details.',
     s8_kicker: 'For young explorers', s8_title: 'The Digital Adventure Passport.',
     s8_text: 'Each child gets a passport. Points from challenges add up for good — they are never spent. Rewards unlock automatically at each milestone.',
     s8_replay: 'Play the sample challenge', s8_points: 'points', s8_unlocked: 'Reward unlocked!',
     s9_title: 'Your Next Adventure Awaits.',
-    s9_project: 'Smart Queue is a proposed graduation project. It is not an official service of Children’s Museum Jordan.',
+    s9_project: 'CMJ Q is a proposed graduation project. It is not an official service of Children’s Museum Jordan.',
     tagline: 'Less Waiting. More Wonder.',
     prev: 'Previous', next: 'Next', close: 'Close', details: 'Details',
 
@@ -184,14 +184,13 @@ SQ.i18n = {
     f_chapters: ['Arrive', 'Wait', 'Book', 'Check in', 'Enter', 'Explore'], replay: 'Replay', skip_book: 'Skip to booking', scanner_t: 'Staff scanner', qr_found: 'QR detected', admit_family: 'Admit family',
     film_slate: 'Footage slot', film_needs: 'Add', paying: 'Paying…', paid: 'Paid', visitors_calc: '3 + 1 = 4 visitors', status_lbl: 'Booking status', group_of: 'Group of 4',
     sound_play: 'Turn sound on', sound_mute: 'Mute sound',
-    sign_museum: "Children's Museum", smart_lane: 'Smart Queue · booked visitors', staff_w: 'Staff', you_lbl: 'Your family',
+    sign_museum: "Children's Museum", smart_lane: 'CMJ Q · booked visitors', staff_w: 'Staff', you_lbl: 'Your family',
     visit_info: 'Plan your day', sample: 'Sample', photo_needed: 'Photo slot',
   },
 
   ar: {
     dir: 'rtl', lang_name: 'العربية', other_lang: 'English',
-    brand: 'الطابور الذكي', brand_sub: 'متحف الأطفال الأردني',
-    demo: 'تجريبي', demo_label: 'عرض تجريبي — بيانات محاكاة، بلا دفع حقيقي أو خادم',
+brand: 'CMJ Q', brand_sub: 'متحف الأطفال الأردني',    demo: 'تجريبي', demo_label: 'عرض تجريبي — بيانات محاكاة، بلا دفع حقيقي أو خادم',
     concept: 'رسوم توضيحية للفكرة', real_media: 'وسائط رسمية من المتحف',
     media_slot: 'مكان صورة رسمية', media_slot_hint: 'تظهر صورة المتحف عند توفرها',
     skip: 'انتقل إلى المحتوى',
@@ -222,14 +221,14 @@ SQ.i18n = {
     s5_capacity: 'سعة الفترة', s5_family: 'عائلة من 4 أفراد تشغل 4 أماكن — لا مكانًا واحدًا.',
     s6_kicker: 'عند الوصول', s6_title: 'امسح، سجّل وصولك، وادخل.',
     msg_verified: 'تم التحقق من الحجز', msg_checked: 'تم تسجيل الوصول بنجاح', msg_ready: 'حان وقت الدخول!',
-    s6_notify: 'الطابور الذكي · الآن', s6_status: 'الحالة',
+    s6_notify: 'CMJ Q · الآن', s6_status: 'الحالة',
     s7_kicker: 'داخل المتحف', s7_title: 'اكتشف المعارض الحقيقية.',
     s7_text: 'أسماء المعارض كما وردت في موقع المتحف الرسمي. اضغط على أي معرض للتفاصيل.',
     s8_kicker: 'للمستكشفين الصغار', s8_title: 'جواز سفر المغامرة الرقمي.',
     s8_text: 'لكل طفل جوازه الخاص. النقاط التي يكسبها من التحديات تتراكم دائمًا ولا تُصرف أبدًا، والمكافآت تُمنح تلقائيًا عند كل مرحلة.',
     s8_replay: 'شغّل التحدي التجريبي', s8_points: 'نقطة', s8_unlocked: 'تم فتح مكافأة!',
     s9_title: 'مغامرتكم القادمة بانتظاركم',
-    s9_project: 'الطابور الذكي مشروع تخرج مقترح، وليس خدمة رسمية من متحف الأطفال الأردني.',
+    s9_project: 'CMJ Q مشروع تخرج مقترح، وليس خدمة رسمية من متحف الأطفال الأردني.',
     tagline: 'انتظار أقل، واكتشاف أكثر.',
     prev: 'السابق', next: 'التالي', close: 'إغلاق', details: 'التفاصيل',
 
@@ -360,7 +359,7 @@ SQ.i18n = {
     f_chapters: ['الوصول', 'الانتظار', 'الحجز', 'تسجيل الوصول', 'الدخول', 'الاستكشاف'], replay: 'إعادة', skip_book: 'انتقل للحجز', scanner_t: 'ماسح الموظف', qr_found: 'تم رصد الرمز', admit_family: 'إدخال العائلة',
     film_slate: 'مكان اللقطة', film_needs: 'أضف', paying: 'جارٍ الدفع…', paid: 'تم الدفع', visitors_calc: '3 + 1 = 4 زوار', status_lbl: 'حالة الحجز', group_of: 'مجموعة من 4',
     sound_play: 'شغّل الصوت', sound_mute: 'اكتم الصوت',
-    sign_museum: 'متحف الأطفال', smart_lane: 'الطابور الذكي · للحجوزات', staff_w: 'موظف', you_lbl: 'عائلتك',
+    sign_museum: 'متحف الأطفال', smart_lane: 'CMJ Q · للحجوزات', staff_w: 'موظف', you_lbl: 'عائلتك',
     visit_info: 'خطّط ليومك', sample: 'تجريبي', photo_needed: 'مكان صورة',
   },
 };

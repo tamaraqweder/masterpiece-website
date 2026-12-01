@@ -29,7 +29,7 @@
                 Children's Museum Jordan
             </b>
 
-            <small>Smart Queue</small>
+            <small>CMJ Q</small>
         </span>
     </a>
 
@@ -83,9 +83,9 @@
         <section class="login-form">
 
             <span class="eyebrow"
-                  data-en="SMART QUEUE"
+                  data-en="CMJ Q"
                   data-ar="نظام الطابور الذكي">
-                SMART QUEUE
+                CMJ Q
             </span>
 
             <h2 data-en="Welcome back!"
@@ -159,9 +159,9 @@
             </form>
 
             <div class="login-footer"
-                 data-en="Children's Museum Jordan - Smart Queue"
+                 data-en="Children's Museum Jordan - CMJ Q"
                  data-ar="متحف الأطفال الأردن - نظام الطابور الذكي">
-                Children's Museum Jordan - Smart Queue
+                Children's Museum Jordan - CMJ Q
             </div>
 
         </section>

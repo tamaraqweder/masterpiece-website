@@ -1,5 +1,5 @@
 /* =========================================================================
-   Smart Queue — reusable UI components
+   CMJ Q — reusable UI components
    Each function returns an HTML string; in Laravel these become Blade
    components (resources/views/components/*.blade.php).
    ========================================================================= */
@@ -116,7 +116,7 @@
       <a class="see-all" href="#${roleHome(S.me())}-notifications">${esc(t('see_all'))}</a></div></div>`;
   }
   const roleHome = u => !u ? 'login' : u.role === 'admin' ? 'admin' : u.role === 'staff' ? 'staff' : 'visitor';
-  const brand = () => `<a class="brand" href="#home" aria-label="Smart Queue home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><b>${esc(t('brand'))}</b><small>${esc(t('brand_sub'))}</small></span></a>`;
+  const brand = () => `<a class="brand" href="#home" aria-label="CMJ Q home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><b>${esc(t('brand'))}</b><small>${esc(t('brand_sub'))}</small></span></a>`;
 
   function navbar(route) {
     const me = null;

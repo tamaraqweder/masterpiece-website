@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Smart Queue — Children's Museum Jordan</title>
-  <meta name="description" content="Smart Queue — a proposed graduation project for Children's Museum Jordan: smart reservations, digital queue and QR check-in. Frontend prototype with demonstration data.">
+  <title>CMJ Q — Children's Museum Jordan</title>
+  <meta name="description" content="CMJ Q — a proposed graduation project for Children's Museum Jordan: smart reservations, digital queue and QR check-in. Frontend prototype with demonstration data.">
   <!-- Laravel: <meta name="csrf-token" content="{{ csrf_token() }}"> -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
   <a class="skip" href="#main" onclick="event.preventDefault();var m=document.getElementById('main');m&&m.focus();">Skip to content</a>
   <div id="boot" aria-hidden="true"><span class="brand-mark"><i></i><i></i><i></i></span></div>
   <div id="app" data-login="{{ route('login') }}"></div>
-  <noscript>Smart Queue needs JavaScript to run this interactive prototype.</noscript>
+  <noscript>CMJ Q needs JavaScript to run this interactive prototype.</noscript>
 
   <script src="{{ asset('landing/js/vendor/qr-encoder.js') }}"></script>
   <script src="{{ asset('landing/js/config.js') }}"></script>

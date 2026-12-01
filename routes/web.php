@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\TimeSlotController;
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\StaffRequestController;
 use App\Http\Controllers\Admin\TicketTypeController;
+use App\Http\Controllers\Admin\PaymentController;
 
 Route::view('/museum', 'landing')->name('landing');// Home
 
@@ -102,4 +103,7 @@ Route::patch('/ticket-types/{id}/status', [TicketTypeController::class, 'toggleS
 
 Route::delete('/ticket-types/{id}', [TicketTypeController::class, 'destroy'])
     ->name('ticket-types.destroy');
+
+    Route::get('/payments', [PaymentController::class, 'index'])
+    ->name('payments.index');
     });

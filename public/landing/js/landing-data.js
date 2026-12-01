@@ -56,11 +56,11 @@ SQ.util = {addDays};
     ['Avoid bringing personal belongings; the museum is not responsible for lost items.', 'يُفضّل عدم إحضار مقتنيات شخصية، والمتحف غير مسؤول عن المفقودات.'],
   ];
   SQ.faq = [
-    ['Do I need to book in advance?', 'هل أحتاج إلى الحجز مسبقًا؟', 'In the Smart Queue proposal, booking a time slot guarantees your place and lets you skip the line at the entrance. Today, the museum sells tickets through its official ticket portal.', 'في مقترح الطابور الذكي، يضمن حجز الفترة مكانك ويجنّبك الانتظار عند المدخل. حاليًا يبيع المتحف التذاكر عبر بوابته الرسمية.'],
+    ['Do I need to book in advance?', 'هل أحتاج إلى الحجز مسبقًا؟', 'In the CMJ Q proposal, booking a time slot guarantees your place and lets you skip the line at the entrance. Today, the museum sells tickets through its official ticket portal.', 'في مقترح CMJ Q، يضمن حجز الفترة مكانك ويجنّبك الانتظار عند المدخل. حاليًا يبيع المتحف التذاكر عبر بوابته الرسمية.'],
     ['Does one booking cover my whole family?', 'هل يغطي حجز واحد كل العائلة؟', 'Yes. One booking number and one QR code cover the whole group. Capacity is counted by visitors, so a family of four uses four places.', 'نعم. رقم حجز واحد ورمز QR واحد يغطيان المجموعة كلها. تُحسب السعة بعدد الزوار، فالعائلة المكونة من أربعة تشغل أربعة أماكن.'],
     ['When is the museum closed?', 'متى يُغلق المتحف؟', 'In winter (1 September – 31 May) the museum is closed on Tuesdays. Check the opening hours page, as hours can change.', 'في الشتاء (1 أيلول – 31 أيار) يُغلق المتحف أيام الثلاثاء. راجع صفحة ساعات العمل لأنها قد تتغيّر.'],
-    ['Do children under one need a ticket?', 'هل يحتاج الأطفال دون السنة إلى تذكرة؟', 'They enter free, but in Smart Queue they still count as a visitor for slot capacity.', 'يدخلون مجانًا، لكنهم يُحتسبون ضمن سعة الفترة في الطابور الذكي.'],
+    ['Do children under one need a ticket?', 'هل يحتاج الأطفال دون السنة إلى تذكرة؟', 'They enter free, but in CMJ Q they still count as a visitor for slot capacity.', 'يدخلون مجانًا، لكنهم يُحتسبون ضمن سعة الفترة في CMJ Q.'],
     ['What happens to my children’s passport points?', 'ماذا يحدث لنقاط جواز أطفالي؟', 'Points keep adding up across visits and are never spent. Rewards unlock automatically when a child reaches each milestone.', 'تتراكم النقاط عبر الزيارات ولا تُصرف أبدًا، وتُمنح المكافآت تلقائيًا عند وصول الطفل إلى كل مرحلة.'],
-    ['Is this the museum’s official booking system?', 'هل هذا نظام الحجز الرسمي للمتحف؟', 'No. Smart Queue is a proposed graduation project. For real tickets, use the museum’s official channels.', 'لا. الطابور الذكي مشروع تخرج مقترح. للتذاكر الحقيقية استخدم القنوات الرسمية للمتحف.'],
+    ['Is this the museum’s official booking system?', 'هل هذا نظام الحجز الرسمي للمتحف؟', 'No. CMJ Q is a proposed graduation project. For real tickets, use the museum’s official channels.', 'لا. CMJ Q مشروع تخرج مقترح. للتذاكر الحقيقية استخدم القنوات الرسمية للمتحف.'],
   ];
 })();

@@ -1,5 +1,5 @@
 /* =========================================================================
-   Smart Queue — landing film (v4): minimal walking families
+   CMJ Q — landing film (v4): minimal walking families
    One pinned stage, one master timeline (p: 0 → 1), scrubbed by scroll
    (GSAP ScrollTrigger; CSS-sticky fallback). Scroll forward = walk forward,
    scroll back = walk back, stop = everyone stops.

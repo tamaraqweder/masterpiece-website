@@ -25,7 +25,7 @@
         </span>
 
         <span style="display:block;color:#66707F;font-size:12px;font-weight:400;">
-            Smart Queue
+            CMJ Q
         </span>
 
     </div>
