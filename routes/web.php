@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\TimeSlotController;
@@ -12,26 +13,56 @@ use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\RewardController;
 use App\Http\Controllers\Admin\CampaignController;
+use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\CampaignLinkController;
-use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Visitor\HomeController as VisitorHomeController;
+use App\Http\Controllers\Staff\DashboardController as StaffDashboardController;
 
 
 // Landing Page
 
 Route::get('/museum', [LandingController::class, 'index'])
     ->name('landing');
+
 Route::get('/', function () {
 
     if (auth()->check()) {
-        return redirect()->route('admin.dashboard');
+
+        if (auth()->user()->role === 'admin') {
+            return redirect()->route('admin.dashboard');
+        }
+
+        if (auth()->user()->role === 'visitor') {
+            return redirect()->route('visitor.home');
+        }
+
+        if (auth()->user()->role === 'staff') {
+            return redirect()->route('staff.dashboard');
+        }
     }
 
-    return redirect()->route('login');
+    return redirect()->route('landing');
 });
 
 
-// Authentication
+// Admin Authentication
+
+Route::middleware('guest')->group(function () {
+
+    Route::get('/admin/login', [AdminAuthController::class, 'showLogin'])
+        ->name('admin.login');
+
+    Route::post('/admin/login', [AdminAuthController::class, 'login'])
+        ->name('admin.login.submit');
+});
+
+Route::post('/admin/logout', [AdminAuthController::class, 'logout'])
+    ->middleware(['auth', 'admin'])
+    ->name('admin.logout');
+
+
+// Visitor and Staff Authentication
 
 Route::middleware('guest')->group(function () {
 
@@ -40,6 +71,12 @@ Route::middleware('guest')->group(function () {
 
     Route::post('/login', [AuthController::class, 'login'])
         ->name('login.submit');
+
+    Route::get('/register', [AuthController::class, 'showRegister'])
+        ->name('register');
+
+    Route::post('/register', [AuthController::class, 'register'])
+        ->name('register.submit');
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])
@@ -160,67 +197,90 @@ Route::middleware(['auth', 'admin'])
             ->name('rewards.destroy');
 
 
+        // AI Campaign Studio
+
+        Route::get('/campaigns', [CampaignController::class, 'index'])
+            ->name('campaigns.index');
+
+        Route::post('/campaigns', [CampaignController::class, 'store'])
+            ->name('campaigns.store');
+
+        Route::get('/campaigns/{id}', [CampaignController::class, 'show'])
+            ->name('campaigns.show');
+
+        Route::put('/campaigns/{id}', [CampaignController::class, 'update'])
+            ->name('campaigns.update');
+
+        Route::delete('/campaigns/{id}', [CampaignController::class, 'destroy'])
+            ->name('campaigns.destroy');
+
+        Route::post('/campaigns/{id}/generate-caption', [CampaignController::class, 'generateCaption'])
+            ->name('campaigns.caption');
+
+        Route::post('/campaigns/{id}/generate-poster', [CampaignController::class, 'generatePoster'])
+            ->name('campaigns.poster');
+
+        Route::post('/campaigns/{id}/generate-plan', [CampaignController::class, 'generatePlan'])
+            ->name('campaigns.plan');
+
+        Route::patch('/campaigns/{id}/generations/{generationId}/approve', [CampaignController::class, 'approveGeneration'])
+            ->name('campaigns.approve');
+
+        Route::patch('/campaigns/{id}/status', [CampaignController::class, 'changeStatus'])
+            ->name('campaigns.status');
+
+        Route::patch('/campaigns/{id}/publish', [CampaignController::class, 'publish'])
+            ->name('campaigns.publish');
+
+        Route::patch('/campaigns/{id}/unpublish', [CampaignController::class, 'unpublish'])
+            ->name('campaigns.unpublish');
 
 
+        // Profile
 
+        Route::get('/profile', [ProfileController::class, 'index'])
+            ->name('profile.index');
 
-            // AI Campaign Studio
+        Route::put('/profile', [ProfileController::class, 'update'])
+            ->name('profile.update');
 
-Route::get('campaigns', [CampaignController::class, 'index'])
-    ->name('campaigns.index');
-
-Route::post('campaigns', [CampaignController::class, 'store'])
-    ->name('campaigns.store');
-
-Route::get('campaigns/{id}', [CampaignController::class, 'show'])
-    ->name('campaigns.show');
-
-Route::put('campaigns/{id}', [CampaignController::class, 'update'])
-    ->name('campaigns.update');
-
-Route::delete('campaigns/{id}', [CampaignController::class, 'destroy'])
-    ->name('campaigns.destroy');
-
-Route::post('campaigns/{id}/generate-caption', [CampaignController::class, 'generateCaption'])
-    ->name('campaigns.caption');
-
-Route::post('campaigns/{id}/generate-poster', [CampaignController::class, 'generatePoster'])
-    ->name('campaigns.poster');
-
-Route::post('campaigns/{id}/generate-plan', [CampaignController::class, 'generatePlan'])
-    ->name('campaigns.plan');
-
-Route::patch('campaigns/{id}/generations/{generationId}/approve', [CampaignController::class, 'approveGeneration'])
-    ->name('campaigns.approve');
-
-Route::patch('campaigns/{id}/status', [CampaignController::class, 'changeStatus'])
-    ->name('campaigns.status');
-
-    Route::patch('campaigns/{id}/publish',
-    [CampaignController::class, 'publish'])
-    ->name('campaigns.publish');
-
-Route::patch('campaigns/{id}/unpublish',
-    [CampaignController::class, 'unpublish'])
-    ->name('campaigns.unpublish');
-
-
-    // Profile
-
-Route::get('/profile', [ProfileController::class, 'index'])
-    ->name('profile.index');
-
-Route::put('/profile', [ProfileController::class, 'update'])
-    ->name('profile.update');
-
-Route::patch('/profile/password', [ProfileController::class, 'updatePassword'])
-    ->name('profile.password');
+        Route::patch('/profile/password', [ProfileController::class, 'updatePassword'])
+            ->name('profile.password');
 
     });
 
 
+// Visitor Routes
+
+Route::middleware(['auth', 'visitor'])
+    ->prefix('visitor')
+    ->name('visitor.')
+    ->group(function () {
+
+        // Home
+
+        Route::get('/home', [VisitorHomeController::class, 'index'])
+            ->name('home');
+
+    });
 
 
-    Route::get('/campaign/{code}',
-    [CampaignLinkController::class, 'show'])
+// Staff Routes
+
+Route::middleware(['auth', 'staff'])
+    ->prefix('staff')
+    ->name('staff.')
+    ->group(function () {
+
+        // Dashboard
+
+        Route::get('/dashboard', [StaffDashboardController::class, 'index'])
+            ->name('dashboard');
+
+    });
+
+
+// Public Campaign Link
+
+Route::get('/campaign/{code}', [CampaignLinkController::class, 'show'])
     ->name('campaign.public');

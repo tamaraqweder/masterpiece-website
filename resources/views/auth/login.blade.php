@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Login | Children's Museum Jordan</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('landing/css/app.css') }}">
-
     <link rel="stylesheet" href="{{ asset('css/auth/login.css') }}">
 </head>
 
@@ -18,7 +19,8 @@
 
 <header class="login-header">
 
-    <a class="brand" href="{{ url('/museum') }}">
+    <a class="brand" href="{{ route('landing') }}">
+
         <span class="brand-mark">
             <i></i><i></i><i></i>
         </span>
@@ -31,11 +33,13 @@
 
             <small>CMJ Q</small>
         </span>
+
     </a>
 
     <div class="header-tools">
+
         <a class="btn ghost"
-           href="{{ url('/museum') }}"
+           href="{{ route('landing') }}"
            data-en="Back to museum"
            data-ar="العودة إلى المتحف">
             Back to museum
@@ -46,6 +50,7 @@
                 id="languageButton">
             العربية
         </button>
+
     </div>
 
 </header>
@@ -57,6 +62,7 @@
         <section class="login-brand">
 
             <div>
+
                 <span class="eyebrow"
                       data-en="THE CHILDREN'S MUSEUM JORDAN"
                       data-ar="متحف الأطفال الأردن">
@@ -72,11 +78,12 @@
                    data-ar="عالم من الفضول والاكتشاف بانتظارك.">
                     A world of curiosity and discovery awaits.
                 </p>
+
             </div>
 
             <img class="museum-photo"
-     src="{{ asset('landing/images/museum.png') }}"
-     alt="The Children's Museum Jordan">
+                 src="{{ asset('landing/images/museum.png') }}"
+                 alt="The Children's Museum Jordan">
 
         </section>
 
@@ -94,19 +101,44 @@
             </h2>
 
             <p class="login-subtitle"
-               data-en="Sign in to your admin account."
-               data-ar="سجّل الدخول إلى حساب الإدارة.">
-                Sign in to your admin account.
+               data-en="Sign in to your visitor or staff account."
+               data-ar="سجّل الدخول إلى حساب الزائر أو الموظف.">
+                Sign in to your visitor or staff account.
             </p>
 
+
+            <!-- Success Message -->
+
+            @if (session('success'))
+
+                <div role="status"
+                     style="color: #166534;
+                            background: #dcfce7;
+                            padding: 12px;
+                            border-radius: 8px;
+                            margin-bottom: 15px;">
+
+                    {{ session('success') }}
+
+                </div>
+
+            @endif
+
+
+            <!-- Error Message -->
+
             @if ($errors->any())
+
                 <div class="error-message" role="alert">
                     {{ $errors->first() }}
                 </div>
+
             @endif
 
-            <form method="POST" action="{{ route('login.submit') }}">
 
+            <!-- Login Form -->
+
+<form method="POST" action="{{ route('admin.login.submit') }}">
                 @csrf
 
                 <div class="form-group">
@@ -153,15 +185,43 @@
                         class="btn primary lg block"
                         data-en="Sign in"
                         data-ar="تسجيل الدخول">
+
                     Sign in
+
                 </button>
 
             </form>
 
+
+            <!-- Register Link -->
+
+            <p style="text-align: center; margin-top: 20px;">
+
+                <span data-en="Don't have an account?"
+                      data-ar="ليس لديك حساب؟">
+
+                    Don't have an account?
+
+                </span>
+
+                <a href="{{ route('register') }}"
+                   style="font-weight: 600;"
+                   data-en="Create account"
+                   data-ar="إنشاء حساب">
+
+                    Create account
+
+                </a>
+
+            </p>
+
+
             <div class="login-footer"
                  data-en="Children's Museum Jordan - CMJ Q"
                  data-ar="متحف الأطفال الأردن - نظام الطابور الذكي">
+
                 Children's Museum Jordan - CMJ Q
+
             </div>
 
         </section>
