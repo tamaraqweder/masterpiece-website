@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Review;
+use App\Services\NotificationService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ReviewController extends Controller
 {
@@ -33,24 +35,66 @@ class ReviewController extends Controller
         ));
     }
 
-    public function approve($id)
-    {
-        $review = Review::findOrFail($id);
 
-        $review->approval_status = 'approved';
-        $review->admin_id = auth()->id();
-        $review->save();
+    // Approve Review
+
+    public function approve($id, NotificationService $notificationService)
+    {
+        DB::transaction(function () use ($id, $notificationService) {
+
+            $review = Review::lockForUpdate()->findOrFail($id);
+
+            if ($review->approval_status === 'approved') {
+                return;
+            }
+
+            $review->approval_status = 'approved';
+            $review->admin_id = auth()->id();
+            $review->save();
+
+            // Send Notification
+
+            $notificationService->send(
+                $review->user_id,
+                'Review Approved',
+                'Your museum review has been approved.',
+                'review',
+                $review->booking_id
+            );
+
+        });
 
         return back()->with('success', 'Review approved successfully.');
     }
 
-    public function reject($id)
-    {
-        $review = Review::findOrFail($id);
 
-        $review->approval_status = 'rejected';
-        $review->admin_id = auth()->id();
-        $review->save();
+    // Reject Review
+
+    public function reject($id, NotificationService $notificationService)
+    {
+        DB::transaction(function () use ($id, $notificationService) {
+
+            $review = Review::lockForUpdate()->findOrFail($id);
+
+            if ($review->approval_status === 'rejected') {
+                return;
+            }
+
+            $review->approval_status = 'rejected';
+            $review->admin_id = auth()->id();
+            $review->save();
+
+            // Send Notification
+
+            $notificationService->send(
+                $review->user_id,
+                'Review Rejected',
+                'Your museum review has been rejected.',
+                'review',
+                $review->booking_id
+            );
+
+        });
 
         return back()->with('success', 'Review rejected successfully.');
     }

@@ -57,13 +57,11 @@
             </a>
 
             <a href="{{ route('visitor.reviews.index') }}"
-   class="{{ request()->routeIs('visitor.reviews.*') ? 'on' : '' }}"
-   data-en="My Reviews"
-   data-ar="تقييماتي">
-
-    My Reviews
-
-</a>
+               class="{{ request()->routeIs('visitor.reviews.*') ? 'on' : '' }}"
+               data-en="My Reviews"
+               data-ar="تقييماتي">
+                My Reviews
+            </a>
 
         </nav>
 
@@ -119,12 +117,14 @@
                         </b>
 
                         <small>
+
                             {{ $unreadNotifications ?? 0 }}
 
                             <span data-en="Unread"
                                   data-ar="غير مقروءة">
                                 Unread
                             </span>
+
                         </small>
 
                     </div>
@@ -159,6 +159,22 @@
                         </div>
 
                     @endforelse
+
+
+                    <!-- View All Notifications -->
+
+                    <div style="padding: 12px; text-align: center;">
+
+                        <a href="{{ route('visitor.notifications.index') }}"
+                           class="btn primary sm"
+                           data-en="View All Notifications"
+                           data-ar="عرض جميع الإشعارات">
+
+                            View All Notifications
+
+                        </a>
+
+                    </div>
 
                 </div>
 

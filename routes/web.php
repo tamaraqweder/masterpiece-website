@@ -26,6 +26,7 @@ use App\Http\Controllers\Visitor\ChallengeController;
 use App\Http\Controllers\Visitor\MyRewardController;
 
 use App\Http\Controllers\Visitor\MyReviewController;
+use App\Http\Controllers\Visitor\NotificationController;
 
 
 // Landing Page
@@ -345,6 +346,17 @@ Route::get('/reviews', [MyReviewController::class, 'index'])
 
 Route::post('/reviews', [MyReviewController::class, 'store'])
     ->name('reviews.store');
+
+    // Notifications
+
+Route::get('/notifications', [NotificationController::class, 'index'])
+    ->name('notifications.index');
+
+Route::patch('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])
+    ->name('notifications.readAll');
+
+Route::patch('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])
+    ->name('notifications.read');
 
     });
 
