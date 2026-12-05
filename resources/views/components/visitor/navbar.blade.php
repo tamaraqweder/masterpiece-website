@@ -35,7 +35,7 @@
                 Home
             </a>
 
-            <a href="{{ route('visitor.home') }}#my-bookings"
+            <a href="{{ route('visitor.my-bookings.index') }}"
                data-en="My Bookings"
                data-ar="حجوزاتي">
                 My Bookings

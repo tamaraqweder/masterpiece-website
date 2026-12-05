@@ -20,6 +20,7 @@ use App\Http\Controllers\Visitor\HomeController as VisitorHomeController;
 use App\Http\Controllers\Visitor\BookingController as VisitorBookingController;
 use App\Http\Controllers\Staff\DashboardController as StaffDashboardController;
 use App\Http\Controllers\StripeWebhookController;
+use App\Http\Controllers\Visitor\MyBookingController;
 
 
 // Landing Page
@@ -286,6 +287,17 @@ Route::middleware(['auth', 'visitor'])
 
         Route::get('/booking/{id}/qr-code', [VisitorBookingController::class, 'generateQrCode'])
             ->name('booking.qr-code');
+
+            // My Bookings
+
+Route::get('/my-bookings', [MyBookingController::class, 'index'])
+    ->name('my-bookings.index');
+
+Route::get('/my-bookings/{id}', [MyBookingController::class, 'show'])
+    ->name('my-bookings.show');
+
+Route::patch('/my-bookings/{id}/cancel', [MyBookingController::class, 'cancel'])
+    ->name('my-bookings.cancel');
 
     });
 
