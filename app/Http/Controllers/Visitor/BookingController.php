@@ -241,9 +241,11 @@ class BookingController extends Controller
 
     // 6. Stripe payment
 
-    public function pay($id)
-    {
-        $booking = DB::transaction(function () use ($id) {
+   public function pay($id)
+{
+    try {
+
+        $session = DB::transaction(function () use ($id) {
 
             $booking = Booking::where('id', $id)
                 ->where('user_id', Auth::id())
@@ -262,26 +264,35 @@ class BookingController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
+
+            // Validate payment expiration
+
             if (
                 $booking->payment_expires_at->lt(now()->addMinutes(31)) ||
                 $booking->payment_expires_at->gt(Carbon::parse($slot->start_at))
             ) {
 
                 throw ValidationException::withMessages([
-                    'payment' => 'Please create a new booking.'
+                    'payment' => 'Please create a new booking.',
                 ]);
             }
+
+
+            // Calculate Stripe amount
 
             $amount = (int) round($booking->total_price * 1000);
 
             if ($amount <= 0 || $amount % 10 !== 0) {
 
                 throw ValidationException::withMessages([
-                    'payment' => 'Invalid payment amount.'
+                    'payment' => 'Invalid payment amount.',
                 ]);
             }
 
-            Payment::firstOrCreate(
+
+            // Create payment record
+
+            $payment = Payment::firstOrCreate(
                 ['booking_id' => $booking->id],
                 [
                     'amount' => $booking->total_price,
@@ -290,61 +301,115 @@ class BookingController extends Controller
                 ]
             );
 
-            return $booking;
-        });
+            if ($payment->status === 'paid') {
 
-        $amount = (int) round($booking->total_price * 1000);
+                throw ValidationException::withMessages([
+                    'payment' => 'Payment already completed.',
+                ]);
+            }
 
-        $stripe = new StripeClient(
-            config('services.stripe.secret')
-        );
+            $previousStatus = $payment->status;
 
-        $session = $stripe->checkout->sessions->create([
+            $payment->update([
+                'status' => 'pending',
+            ]);
 
-            'allowed_payment_method_types' => ['card'],
 
-            'line_items' => [
-                [
-                    'price_data' => [
-                        'currency' => 'jod',
+            // Create Stripe Checkout Session
 
-                        'product_data' => [
-                            'name' => 'CMJ Museum Visit',
+            $stripe = new StripeClient(
+                config('services.stripe.secret')
+            );
+
+            try {
+
+                return $stripe->checkout->sessions->create([
+
+                    'allowed_payment_method_types' => ['card'],
+
+                    'line_items' => [
+                        [
+                            'price_data' => [
+                                'currency' => 'jod',
+
+                                'product_data' => [
+                                    'name' => 'CMJ Museum Visit',
+                                ],
+
+                                'unit_amount' => $amount,
+                            ],
+
+                            'quantity' => 1,
                         ],
-
-                        'unit_amount' => $amount,
                     ],
 
-                    'quantity' => 1,
-                ],
-            ],
+                    'mode' => 'payment',
 
-            'mode' => 'payment',
+                    'expires_at' => $booking
+                        ->payment_expires_at->timestamp,
 
-            'expires_at' => $booking->payment_expires_at->timestamp,
+                    'metadata' => [
+                        'booking_id' => $booking->id,
+                    ],
 
-            'metadata' => [
-                'booking_id' => $booking->id,
-            ],
+                    'success_url' => route(
+                        'visitor.booking.success',
+                        $booking->id
+                    ),
 
-            'success_url' => route(
-                'visitor.booking.success',
-                $booking->id
-            ),
+                    'cancel_url' => route(
+                        'visitor.booking.checkout',
+                        $booking->id
+                    ),
 
-            'cancel_url' => route(
-                'visitor.booking.checkout',
-                $booking->id
-            ),
+                ], [
+                    'idempotency_key' => 'booking-' . $booking->id,
+                ]);
 
-        ], [
-            'idempotency_key' => 'booking-' . $booking->id,
-        ]);
+            } catch (\Stripe\Exception\InvalidRequestException $e) {
+
+                report($e);
+
+                // Only mark a first, explicitly rejected attempt as failed
+
+                if ($payment->wasRecentlyCreated ||
+                    $previousStatus === 'failed') {
+
+                    $payment->update([
+                        'status' => 'failed',
+                    ]);
+                }
+
+                return null;
+
+            } catch (\Stripe\Exception\ApiErrorException $e) {
+
+                report($e);
+
+                // Keep uncertain payment attempts pending
+
+                return null;
+            }
+        });
+
+        if (!$session) {
+
+            return back()->withErrors([
+                'payment' => 'Unable to start payment. Please try again.',
+            ]);
+        }
 
         return redirect()->away($session->url);
+
+    } catch (\Stripe\Exception\ApiErrorException $e) {
+
+        report($e);
+
+        return back()->withErrors([
+            'payment' => 'Payment service is temporarily unavailable.',
+        ]);
     }
-
-
+}
     // 7. Display payment result
 
     public function success($id)

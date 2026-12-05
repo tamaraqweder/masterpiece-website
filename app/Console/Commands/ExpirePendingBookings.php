@@ -34,13 +34,17 @@ class ExpirePendingBookings extends Command
                     $booking = Booking::lockForUpdate()
                         ->findOrFail($booking->id);
 
-                    if ($booking->status !== 'pending' ||
-                        !$booking->payment_expires_at->isPast()) {
-
+                    if (
+                        $booking->status !== 'pending' ||
+                        !$booking->payment_expires_at->isPast()
+                    ) {
                         return;
                     }
 
                     $payment = $booking->payments()->first();
+
+
+                    // 1. No payment attempt
 
                     if (!$payment) {
 
@@ -48,6 +52,21 @@ class ExpirePendingBookings extends Command
 
                         return;
                     }
+
+
+                    // 2. Already paid
+
+                    if ($payment->status === 'paid') {
+
+                        $this->warn(
+                            'Paid booking requires checking: ' . $booking->id
+                        );
+
+                        return;
+                    }
+
+
+                    // 3. Check Stripe sessions
 
                     $stripe = new StripeClient(
                         config('services.stripe.secret')
@@ -65,13 +84,17 @@ class ExpirePendingBookings extends Command
 
                     foreach ($sessions->autoPagingIterator() as $session) {
 
-                        if (($session->metadata->booking_id ?? null)
-                            != $booking->id) {
-
+                        if (
+                            ($session->metadata->booking_id ?? null)
+                            != $booking->id
+                        ) {
                             continue;
                         }
 
                         $found = true;
+
+
+                        // Successful payment
 
                         if ($session->payment_status === 'paid') {
 
@@ -81,15 +104,41 @@ class ExpirePendingBookings extends Command
                             return;
                         }
 
-                        if ($session->status !== 'expired' ||
-                            $session->payment_status !== 'unpaid') {
+
+                        // Check session status
+
+                        if (
+                            $session->status !== 'expired' ||
+                            $session->payment_status !== 'unpaid'
+                        ) {
 
                             $allExpired = false;
                         }
                     }
 
-                    if ($found && $allExpired &&
-                        $payment->status !== 'paid') {
+
+                    // 4. No session found
+
+                   if (!$found) {
+
+    if ($payment->status === 'failed') {
+
+        $this->cancelBooking($booking);
+
+        return;
+    }
+
+    $this->warn(
+        'No Stripe session found. Review payment: '
+        . $booking->id
+    );
+
+    return;
+}
+
+                    // 5. Expired unpaid session
+
+                    if ($allExpired) {
 
                         $payment->update([
                             'status' => 'cancelled',
@@ -97,12 +146,16 @@ class ExpirePendingBookings extends Command
 
                         $this->cancelBooking($booking);
 
-                    } else {
-
-                        $this->warn(
-                            'Payment requires checking: ' . $booking->id
-                        );
+                        return;
                     }
+
+
+                    // 6. Unknown payment state
+
+                    $this->warn(
+                        'Payment requires checking: ' . $booking->id
+                    );
+
                 });
 
             } catch (\Exception $e) {
