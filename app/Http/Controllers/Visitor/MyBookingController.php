@@ -8,6 +8,7 @@ use App\Models\TimeSlot;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Services\NotificationService;
 
 class MyBookingController extends Controller
 {
@@ -97,44 +98,49 @@ class MyBookingController extends Controller
 
     // 3. Cancel Unpaid Booking
 
-    public function cancel($id)
-    {
-        DB::transaction(function () use ($id) {
+   public function cancel($id)
+{
+    DB::transaction(function () use ($id) {
 
-            $booking = Booking::where('id', $id)
-                ->where('user_id', Auth::id())
-                ->firstOrFail();
+        $booking = Booking::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
 
-            TimeSlot::where('id', $booking->time_slot_id)
-                ->lockForUpdate()
-                ->firstOrFail();
+        TimeSlot::where('id', $booking->time_slot_id)
+            ->lockForUpdate()
+            ->firstOrFail();
 
-            $booking = Booking::where('id', $id)
-                ->where('user_id', Auth::id())
-                ->lockForUpdate()
-                ->firstOrFail();
+        $booking = Booking::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->lockForUpdate()
+            ->firstOrFail();
 
-            if ($booking->status !== 'pending') {
+        if ($booking->status !== 'pending') {
+            abort(422, 'This booking cannot be cancelled.');
+        }
 
-                abort(422, 'This booking cannot be cancelled.');
+        if ($booking->payments()->exists()) {
+            abort(422, 'This booking requires payment verification.');
+        }
 
-            }
+        $booking->update([
+            'status' => 'cancelled',
+            'cancellation_time' => now()
+        ]);
 
-            if ($booking->payments()->exists()) {
+        // Send Notification
 
-                abort(422, 'This booking requires payment verification.');
+        app(NotificationService::class)->send(
+            $booking->user_id,
+            'Booking Cancelled',
+            'You have cancelled your booking: ' . $booking->booking_number,
+            'booking',
+            $booking->id
+        );
+    });
 
-            }
-
-            $booking->update([
-                'status' => 'cancelled',
-                'cancellation_time' => now()
-            ]);
-
-        });
-
-        return redirect()
-            ->route('visitor.my-bookings.index')
-            ->with('success', 'Booking cancelled successfully.');
-    }
+    return redirect()
+        ->route('visitor.my-bookings.index')
+        ->with('success', 'Booking cancelled successfully.');
+}
 }
