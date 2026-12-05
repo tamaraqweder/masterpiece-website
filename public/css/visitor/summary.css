@@ -1,0 +1,441 @@
+
+/* =========================================
+   CMJ Q - Booking Summary
+========================================= */
+
+.summary-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 25px 50px;
+}
+
+/* Heading */
+
+.summary-heading {
+    margin-bottom: 25px;
+}
+
+.summary-heading .eyebrow {
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.summary-heading h1 {
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.summary-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Booking Steps */
+
+.summary-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--line);
+}
+
+.summary-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+}
+
+.summary-step b {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 27px;
+    height: 27px;
+    background: var(--line);
+    border-radius: 50%;
+    font-size: 11px;
+}
+
+.summary-step.done {
+    color: var(--ink);
+}
+
+.summary-step.done b {
+    background: var(--ink);
+    color: white;
+}
+
+.summary-step.current {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+}
+
+.summary-step.current b {
+    background: var(--sky);
+}
+
+/* Layout */
+
+.summary-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    gap: 30px;
+}
+
+.summary-main {
+    min-width: 0;
+}
+
+/* Panels */
+
+.summary-panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.summary-panel-heading {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.summary-panel-heading h2 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* Visit Details */
+
+.summary-visit {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.summary-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 76px;
+    min-height: 85px;
+    padding: 10px;
+    background: var(--sky-2);
+    border-radius: 9px;
+}
+
+.summary-date small {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.summary-date b {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.summary-date > span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.summary-visit-info {
+    min-width: 0;
+}
+
+.summary-visit-info h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.summary-visit-info p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.summary-visitors {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    margin-top: 10px;
+    background: var(--sun-2);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Tickets Table */
+
+.summary-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.summary-table th {
+    padding: 13px 16px;
+    background: var(--cream);
+    color: var(--muted);
+    text-align: start;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.summary-table td {
+    padding: 18px 16px;
+    border-bottom: 1px solid var(--line);
+    text-align: start;
+}
+
+.summary-table td:not(:first-child) {
+    white-space: nowrap;
+}
+
+.summary-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.summary-table td:first-child {
+    font-weight: 600;
+}
+
+.summary-table th:last-child,
+.summary-table td:last-child {
+    text-align: end;
+}
+
+/* Back Link */
+
+.summary-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.summary-back:hover {
+    color: var(--sky-ink);
+}
+
+/* Order Summary */
+
+.summary-sidebar {
+    position: sticky;
+    top: calc(var(--nav-h) + 20px);
+    min-width: 0;
+}
+
+.summary-order {
+    padding: 20px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.summary-order h2 {
+    font-size: 20px;
+    font-weight: 800;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+}
+
+.summary-order-items {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.summary-order-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+.summary-order-row:last-child {
+    margin-bottom: 0;
+}
+
+.summary-order-row > span {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.summary-order-row strong {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.summary-count {
+    margin: 16px 0;
+}
+
+/* Total Amount */
+
+.summary-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 12px;
+    background: var(--sun-2);
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.summary-total > span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.summary-total > div {
+    white-space: nowrap;
+}
+
+.summary-total b {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.summary-total small {
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* Free Booking Note */
+
+.summary-note {
+    padding: 10px 12px;
+    background: var(--sky-2);
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+/* Confirm Button */
+
+.summary-confirm {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 42px;
+    padding: 12px 15px;
+    background: var(--ink);
+    color: white;
+    border: 0;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.summary-confirm:hover {
+    background: var(--ink-2);
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+
+    .summary-layout {
+        grid-template-columns: minmax(0, 1fr) 290px;
+        gap: 20px;
+    }
+
+    .summary-table th,
+    .summary-table td {
+        padding-inline: 12px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 800px) {
+
+    .summary-page {
+        margin-top: 25px;
+        padding: 0 18px 35px;
+    }
+
+    .summary-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-sidebar {
+        position: static;
+        width: 100%;
+        max-width: 500px;
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .summary-heading h1 {
+        font-size: 28px;
+    }
+
+    .summary-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .summary-step {
+        font-size: 11px;
+    }
+
+    .summary-visit {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .summary-date {
+        width: 60px;
+    }
+
+    .summary-visit-info h3 {
+        font-size: 14px;
+    }
+
+    .summary-table {
+        min-width: 430px;
+    }
+
+    .summary-order {
+        padding: 16px;
+    }
+}

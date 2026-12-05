@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use Illuminate\Http\Request;
+use App\Models\TimeSlot;
+use App\Services\NotificationService;
+use Illuminate\Support\Facades\DB;
 
 class BookingController extends Controller
 {
@@ -50,18 +53,45 @@ class BookingController extends Controller
     }
 
     public function cancel($id)
-    {
-        $updated = Booking::whereKey($id)
-            ->whereIn('status', ['confirmed', 'waiting'])
-            ->update([
-                'status' => 'cancelled',
-                'cancellation_time' => now(),
-            ]);
+{
+    $updated = DB::transaction(function () use ($id) {
 
-        if (!$updated) {
-            return back()->with('error', 'This booking cannot be cancelled.');
+        $booking = Booking::findOrFail($id);
+
+        TimeSlot::where('id', $booking->time_slot_id)
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        $booking = Booking::lockForUpdate()
+            ->findOrFail($id);
+
+        if (!in_array($booking->status, ['confirmed', 'waiting'])) {
+            return false;
         }
 
-        return back()->with('success', 'Booking cancelled successfully.');
+        $booking->update([
+            'status' => 'cancelled',
+            'cancellation_time' => now(),
+        ]);
+
+        // Send Notification
+
+        app(NotificationService::class)->send(
+            $booking->user_id,
+            'Booking Cancelled',
+            'Your booking has been cancelled by the museum administration. Booking number: '
+            . $booking->booking_number,
+            'booking',
+            $booking->id
+        );
+
+        return true;
+    });
+
+    if (!$updated) {
+        return back()->with('error', 'This booking cannot be cancelled.');
     }
+
+    return back()->with('success', 'Booking cancelled successfully.');
+}
 }

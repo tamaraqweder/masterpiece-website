@@ -1,127 +1,545 @@
+
 @extends('layouts.visitor')
 
 @section('title', 'Book a Visit')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/visitor/booking.css') }}">
+@endpush
+
 @section('content')
 
-<div class="booking-container">
+<div class="booking-container booking-page">
 
-    <h1>Book a Visit</h1>
+    {{-- Page Heading --}}
 
-    <p>Select your preferred time and tickets.</p>
+    <div class="booking-heading">
+
+        <span class="eyebrow"
+              data-en="BOOK A VISIT"
+              data-ar="احجز زيارة">
+            BOOK A VISIT
+        </span>
+
+        <h1 data-en="Let's plan your visit."
+            data-ar="لنخطط لزيارتك.">
+            Let's plan your visit.
+        </h1>
+
+        <p data-en="Pick a time, choose your tickets and get ready to explore."
+           data-ar="اختر موعدك وتذاكرك واستعد للاستكشاف.">
+            Pick a time, choose your tickets and get ready to explore.
+        </p>
+
+    </div>
+
+    {{-- Booking Steps --}}
+
+    <div class="booking-steps">
+
+        <div class="step current">
+
+            <b>01</b>
+
+            <span data-en="Book a Visit"
+                  data-ar="احجز زيارة">
+                Book a Visit
+            </span>
+
+        </div>
+
+        <div class="step">
+
+            <b>02</b>
+
+            <span data-en="Booking Summary"
+                  data-ar="ملخص الحجز">
+                Booking Summary
+            </span>
+
+        </div>
+
+        <div class="step">
+
+            <b>03</b>
+
+            <span data-en="Payment"
+                  data-ar="الدفع">
+                Payment
+            </span>
+
+        </div>
+
+        <div class="step">
+
+            <b>04</b>
+
+            <span data-en="Your Ticket"
+                  data-ar="تذكرتك">
+                Your Ticket
+            </span>
+
+        </div>
+
+    </div>
 
     {{-- Error Messages --}}
 
     @if(session('error'))
+
         <div class="error-message">
             {{ session('error') }}
         </div>
+
     @endif
 
     @if($errors->any())
+
         <div class="error-message">
+
             @foreach($errors->all() as $error)
+
                 <p>{{ $error }}</p>
+
             @endforeach
+
         </div>
+
     @endif
 
+    {{-- Booking Form --}}
 
     <form action="{{ route('visitor.booking.summary') }}"
-          method="POST">
+          method="POST"
+          id="booking-form">
 
         @csrf
 
-        {{-- Select Time Slot --}}
+        <div class="booking-layout">
 
-        <h2>1. Select Time Slot</h2>
+            <div class="booking-main">
 
-        <div class="slots-grid">
+                {{-- Select Time Slot --}}
 
-            @forelse($timeSlots as $slot)
+                <section class="booking-section">
 
-                <label class="slot-card">
+                    <div class="booking-section-heading">
 
-                    <input type="radio"
-                           name="time_slot_id"
-                           value="{{ $slot->id }}"
-                           @checked(old('time_slot_id', request('time_slot_id')) == $slot->id)
-                           required>
+                        <span class="section-number">01</span>
 
-                    <h3>
-                        {{ \Carbon\Carbon::parse($slot->start_at)->format('D, d M Y') }}
-                    </h3>
+                        <div>
 
-                    <p>
-                        {{ \Carbon\Carbon::parse($slot->start_at)->format('h:i A') }}
-                        -
-                        {{ \Carbon\Carbon::parse($slot->end_at)->format('h:i A') }}
-                    </p>
+                            <h2 data-en="When are we going?"
+                                data-ar="متى ترغب بالزيارة؟">
+                                When are we going?
+                            </h2>
 
-                    <span>
-                        {{ $slot->remaining_capacity }} places available
-                    </span>
+                            <p data-en="Choose an available visit."
+                               data-ar="اختر أحد المواعيد المتاحة.">
+                                Choose an available visit.
+                            </p>
 
-                </label>
+                        </div>
 
-            @empty
+                    </div>
 
-                <p>No available time slots.</p>
+                    <div class="slots-grid">
 
-            @endforelse
+                        @forelse($timeSlots as $slot)
 
-        </div>
+                            @php
+                                $start = \Carbon\Carbon::parse($slot->start_at);
+                                $end = \Carbon\Carbon::parse($slot->end_at);
+                            @endphp
 
+                            <label class="slot-card">
 
-        {{-- Select Tickets --}}
+                                <input type="radio"
+                                       name="time_slot_id"
+                                       value="{{ $slot->id }}"
+                                       data-capacity="{{ $slot->remaining_capacity }}"
+                                       data-date="{{ $start->format('D, d M Y') }}"
+                                       data-time="{{ $start->format('h:i A') }} - {{ $end->format('h:i A') }}"
+                                       @checked(old('time_slot_id', request('time_slot_id')) == $slot->id)
+                                       required>
 
-        <h2>2. Select Tickets</h2>
+                                <div class="slot-calendar">
 
-        <div class="tickets-grid">
+                                    <span class="slot-month"
+                                          data-en="{{ $start->format('M Y') }}"
+                                          data-ar="{{ $start->copy()->locale('ar')->translatedFormat('M Y') }}">
 
-            @forelse($ticketTypes as $ticket)
+                                        {{ $start->format('M Y') }}
 
-                <div class="ticket-card">
+                                    </span>
 
-                    <h3>{{ $ticket->name }}</h3>
+                                    <b class="slot-day">
+                                        {{ $start->format('d') }}
+                                    </b>
 
-                    <p>{{ $ticket->description }}</p>
+                                    <span class="slot-weekday"
+                                          data-en="{{ $start->format('l') }}"
+                                          data-ar="{{ $start->copy()->locale('ar')->translatedFormat('l') }}">
 
-                    <strong>
-                        {{ number_format($ticket->price, 3) }} JOD
-                    </strong>
+                                        {{ $start->format('l') }}
 
-                    <label>Quantity</label>
+                                    </span>
 
-                    <input type="number"
-                           name="tickets[{{ $ticket->id }}]"
-                           value="{{ old('tickets.' . $ticket->id, 0) }}"
-                           min="0"
-                           required>
+                                </div>
+
+                                <div class="slot-information">
+
+                                    <strong dir="ltr">
+
+                                        {{ $start->format('h:i A') }}
+                                        -
+                                        {{ $end->format('h:i A') }}
+
+                                    </strong>
+
+                                    <div class="slot-capacity">
+
+                                        <i></i>
+
+                                        {{ $slot->remaining_capacity }}
+
+                                        <span data-en="places left"
+                                              data-ar="أماكن متبقية">
+                                            places left
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                                <span class="slot-check">
+                                    &#10003;
+                                </span>
+
+                            </label>
+
+                        @empty
+
+                            <div class="empty-state">
+
+                                <p data-en="No available time slots."
+                                   data-ar="لا توجد مواعيد متاحة حالياً.">
+                                    No available time slots.
+                                </p>
+
+                            </div>
+
+                        @endforelse
+
+                    </div>
+
+                </section>
+
+                {{-- Select Tickets --}}
+
+                <section class="booking-section">
+
+                    <div class="booking-section-heading">
+
+                        <span class="section-number yellow">
+                            02
+                        </span>
+
+                        <div>
+
+                            <h2 data-en="Who's coming?"
+                                data-ar="من سيشارك في الزيارة؟">
+                                Who's coming?
+                            </h2>
+
+                            <p data-en="Choose your tickets and quantities."
+                               data-ar="اختر أنواع التذاكر وعددها.">
+                                Choose your tickets and quantities.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="tickets-grid">
+
+                        @forelse($ticketTypes as $ticket)
+
+                            <article class="ticket-card">
+
+                                <div class="ticket-decoration">
+
+                                    <span>CMJ</span>
+
+                                    <b>Q</b>
+
+                                    <small>ADMIT</small>
+
+                                </div>
+
+                                <div class="ticket-information">
+
+                                    <h3>{{ $ticket->name }}</h3>
+
+                                    <p>{{ $ticket->description }}</p>
+
+                                    <strong class="ticket-price">
+
+                                        {{ number_format($ticket->price, 3) }}
+
+                                        <small data-en="JOD"
+                                               data-ar="د.أ">
+                                            JOD
+                                        </small>
+
+                                    </strong>
+
+                                </div>
+
+                                <div class="ticket-quantity">
+
+                                    <label for="ticket-{{ $ticket->id }}"
+                                           data-en="Quantity"
+                                           data-ar="العدد">
+
+                                        Quantity
+
+                                    </label>
+
+                                    <div class="quantity-control">
+
+                                        <button type="button"
+                                                class="qty-btn minus"
+                                                aria-label="Decrease quantity">
+
+                                            &#8722;
+
+                                        </button>
+
+                                        <input type="number"
+                                               id="ticket-{{ $ticket->id }}"
+                                               class="ticket-input"
+                                               name="tickets[{{ $ticket->id }}]"
+                                               value="{{ old('tickets.' . $ticket->id, 0) }}"
+                                               data-price="{{ $ticket->price }}"
+                                               data-name="{{ $ticket->name }}"
+                                               min="0"
+                                               step="1"
+                                               required>
+
+                                        <button type="button"
+                                                class="qty-btn plus"
+                                                aria-label="Increase quantity">
+
+                                            +
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                        @empty
+
+                            <div class="empty-state">
+
+                                <p data-en="No available ticket types."
+                                   data-ar="لا توجد أنواع تذاكر متاحة حالياً.">
+
+                                    No available ticket types.
+
+                                </p>
+
+                            </div>
+
+                        @endforelse
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            {{-- Booking Summary Sidebar --}}
+
+            <aside class="booking-sidebar">
+
+                <div class="boarding-pass">
+
+                    <div class="boarding-header">
+
+                        <small>CMJ Q</small>
+
+                        <h2 data-en="Your visit pass"
+                            data-ar="بطاقة زيارتك">
+
+                            Your visit pass
+
+                        </h2>
+
+                        <span data-en="Children's Museum Jordan"
+                              data-ar="متحف الأطفال الأردن">
+
+                            Children's Museum Jordan
+
+                        </span>
+
+                    </div>
+
+                    <div class="boarding-body">
+
+                        {{-- Visit Date --}}
+
+                        <div class="boarding-field">
+
+                            <small data-en="VISIT DATE"
+                                   data-ar="تاريخ الزيارة">
+
+                                VISIT DATE
+
+                            </small>
+
+                            <b id="selected-date">
+                                &mdash;
+                            </b>
+
+                        </div>
+
+                        {{-- Visit Time --}}
+
+                        <div class="boarding-field">
+
+                            <small data-en="TIME"
+                                   data-ar="وقت الزيارة">
+
+                                TIME
+
+                            </small>
+
+                            <b id="selected-time" dir="ltr">
+                                &mdash;
+                            </b>
+
+                        </div>
+
+                        {{-- Visitors --}}
+
+                        <div class="boarding-field">
+
+                            <small data-en="TOTAL VISITORS"
+                                   data-ar="إجمالي الزوار">
+
+                                TOTAL VISITORS
+
+                            </small>
+
+                            <b id="total-visitors">0</b>
+
+                        </div>
+
+                        {{-- Selected Tickets --}}
+
+                        <div class="selected-tickets"
+                             id="selected-tickets">
+
+                        </div>
+
+                        {{-- Capacity Warning --}}
+
+                        <div class="capacity-warning"
+                             id="capacity-warning"
+                             hidden>
+
+                            <span data-en="The number of visitors exceeds the available capacity."
+                                  data-ar="عدد الزوار يتجاوز السعة المتاحة.">
+
+                                The number of visitors exceeds the available capacity.
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    {{-- Estimated Total --}}
+
+                    <div class="boarding-total">
+
+                        <span data-en="Estimated total"
+                              data-ar="الإجمالي المتوقع">
+
+                            Estimated total
+
+                        </span>
+
+                        <div>
+
+                            <b id="booking-total">0.000</b>
+
+                            <small data-en="JOD"
+                                   data-ar="د.أ">
+
+                                JOD
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    {{-- Continue Button --}}
+
+                    <div class="boarding-actions">
+
+                        <button type="submit"
+                                id="continue-booking"
+                                class="booking-btn"
+                                @disabled($timeSlots->isEmpty() || $ticketTypes->isEmpty())>
+
+                            <span data-en="Continue to Summary"
+                                  data-ar="المتابعة إلى ملخص الحجز">
+
+                                Continue to Summary
+
+                            </span>
+
+                            <span class="flip-rtl">
+                                &rarr;
+                            </span>
+
+                        </button>
+
+                    </div>
 
                 </div>
 
-            @empty
+                <div class="booking-tip">
 
-                <p>No available ticket types.</p>
+                    <span>&#10022;</span>
 
-            @endforelse
+                    <p data-en="One booking, one adventure together."
+                       data-ar="حجز واحد ومغامرة مشتركة.">
+
+                        One booking, one adventure together.
+
+                    </p>
+
+                </div>
+
+            </aside>
 
         </div>
-
-
-        {{-- Continue Button --}}
-
-        <button type="submit"
-                class="booking-btn"
-                @disabled($timeSlots->isEmpty() || $ticketTypes->isEmpty())>
-
-            Continue to Summary
-
-        </button>
 
     </form>
 
 </div>
 
 @endsection
+
+@push('scripts')
+
+    <script src="{{ asset('js/visitor/booking.js') }}"></script>
+
+@endpush

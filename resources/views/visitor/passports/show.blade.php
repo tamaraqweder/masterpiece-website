@@ -1,17 +1,20 @@
+﻿
 @extends('layouts.visitor')
 
 @section('title', 'Passport Details')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/visitor/remaining-base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/visitor/passport.css') }}">
+@endpush
+
 @section('content')
 
-<div class="booking-container">
+<div class="booking-container visitor-page passport-page">
 
     <h1>{{ $passport->name }}'s Adventure Passport</h1>
 
     <p>Learn, explore and earn rewards!</p>
-
-
-    {{-- Messages --}}
 
     @if(session('success'))
         <div class="alert alert-success">
@@ -27,18 +30,15 @@
 
     @if($errors->any())
         <div class="alert alert-danger">
-
             @foreach($errors->all() as $error)
                 <p>{{ $error }}</p>
             @endforeach
-
         </div>
     @endif
 
+    {{-- Passport Statistics --}}
 
-    {{-- Passport Information --}}
-
-    <div class="tickets-grid">
+    <div class="tickets-grid metric-grid">
 
         <div class="ticket-card">
             <h3>Age</h3>
@@ -62,7 +62,6 @@
 
     </div>
 
-
     {{-- Generate AI Challenge --}}
 
     <div class="booking-details">
@@ -79,25 +78,19 @@
             <label>Challenge Language</label>
 
             <select name="language" required>
-
                 <option value="en">English</option>
-
                 <option value="ar">Arabic</option>
-
             </select>
 
             <button type="submit" class="btn primary">
-
                 Generate New Challenge
-
             </button>
 
         </form>
 
     </div>
 
-
-    {{-- Display Challenges --}}
+    {{-- Learning Challenges --}}
 
     <h2>Learning Challenges</h2>
 
@@ -120,16 +113,12 @@
 
             @endphp
 
-
-            {{-- Unanswered Challenge --}}
-
             @if($challenge->child_answer === null)
 
                 <form action="{{ route('visitor.challenges.answer', [
                     $passport->id,
                     $challenge->id
-                ]) }}"
-                      method="POST">
+                ]) }}" method="POST">
 
                     @csrf
 
@@ -153,21 +142,18 @@
                     @endforeach
 
                     <button type="submit" class="btn primary">
-
                         Submit Answer
-
                     </button>
 
                 </form>
-
-
-            {{-- Answered Challenge --}}
 
             @else
 
                 @if($challenge->is_correct)
 
-                    <h3>Correct Answer!</h3>
+                    <h3 class="status-text">
+                        Correct Answer!
+                    </h3>
 
                 @else
 
@@ -176,22 +162,22 @@
                 @endif
 
                 <p>
-                    Your Answer:
+                    <strong>Your Answer:</strong>
                     {{ $options[$challenge->child_answer] }}
                 </p>
 
                 <p>
-                    Correct Answer:
+                    <strong>Correct Answer:</strong>
                     {{ $options[$challenge->correct_answer] }}
                 </p>
 
                 <p>
-                    Explanation:
+                    <strong>Explanation:</strong>
                     {{ $challenge->explanation }}
                 </p>
 
                 <p>
-                    Earned Points:
+                    <strong>Earned Points:</strong>
                     {{ $challenge->earned_points }}
                 </p>
 
@@ -205,13 +191,9 @@
 
     @endforelse
 
-
     <div class="pagination-container">
-
-        {{ $challenges->links() }}
-
+        {{ $challenges->links('components.pagination.visitor') }}
     </div>
-
 
     {{-- Earned Rewards --}}
 
@@ -269,14 +251,12 @@
 
     </div>
 
-
     <a href="{{ route('visitor.passports.index') }}"
-       class="btn primary">
-
-        Back to Passports
-
+       class="booking-back">
+        â† Back to Passports
     </a>
 
 </div>
 
 @endsection
+

@@ -1,0 +1,57 @@
+.visitor-body .ticket-page {
+    max-width: 720px;
+}
+
+.ticket-page .result-card {
+    text-align: center;
+    padding: 30px;
+}
+
+.ticket-page .result-card h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.ticket-page .result-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: var(--sky-2);
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.ticket-page .pending-icon {
+    background: var(--sun-2);
+}
+
+.ticket-page .result-details {
+    text-align: start;
+    margin: 24px 0;
+    padding: 18px;
+    background: var(--cream);
+    border-radius: 10px;
+}
+
+.ticket-page .result-details p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.visitor-page .qr-container {
+    padding: 20px;
+    text-align: center;
+    border-top: 1px dashed var(--line-2);
+    margin: 16px 0;
+}
+
+.visitor-page .qr-container img {
+    width: 200px;
+    height: auto;
+    margin: 15px auto;
+    background: white;
+    padding: 10px;
+}

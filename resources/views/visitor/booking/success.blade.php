@@ -1,18 +1,21 @@
 @extends('layouts.visitor')
 
-@section('title', 'Booking Result')
+@section('title', 'Your Ticket')
+
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/visitor/remaining-base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/visitor/ticket.css') }}">
+@endpush
 
 @section('content')
 
-<div class="booking-container">
+<div class="booking-container visitor-page ticket-page">
 
     <div class="booking-details result-card">
 
         @if($booking->status === 'confirmed')
 
-            <div class="result-icon success-icon">
-                ✓
-            </div>
+            <div class="result-icon success-icon">✓</div>
 
             <h1>Booking Confirmed!</h1>
 
@@ -30,9 +33,7 @@
 
         @elseif($booking->status === 'pending')
 
-            <div class="result-icon pending-icon">
-                ...
-            </div>
+            <div class="result-icon pending-icon">...</div>
 
             <h1>Payment Processing</h1>
 
@@ -40,9 +41,7 @@
 
             <a href="{{ route('visitor.booking.success', $booking->id) }}"
                class="booking-back">
-
                 Refresh Status
-
             </a>
 
         @elseif($booking->status === 'cancelled')
@@ -58,7 +57,6 @@
             <h1>Booking Details</h1>
 
         @endif
-
 
         <div class="result-details">
 
@@ -94,7 +92,6 @@
 
         </div>
 
-
         @if(in_array($booking->status, ['confirmed', 'waiting', 'inside'])
             && $booking->qr_code_token)
 
@@ -111,12 +108,9 @@
 
         @endif
 
-
         <a href="{{ route('visitor.home') }}"
-           class="booking-back">
-
+           class="booking-btn">
             Back to Home
-
         </a>
 
     </div>

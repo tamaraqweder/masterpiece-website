@@ -15,26 +15,25 @@
 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Visitor CSS -->
+    <!-- Shared Design System -->
 
-    <link rel="stylesheet" href="{{ asset('css/visitor/home.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/visitor/base.css') }}">
+
+    <link rel="stylesheet" href="{{ asset('css/visitor/layout.css') }}">
+
+    <link rel="stylesheet" href="{{ asset('css/visitor/components.css') }}">
+
+    <!-- Page Specific CSS -->
 
     @stack('styles')
-
-    <link rel="stylesheet" href="{{ asset('css/visitor/booking.css') }}">
 
 </head>
 
 <body class="visitor-body">
 
-    <!-- Navbar -->
-
     @include('components.visitor.navbar')
-
-
-    <!-- Page Content -->
 
     <main class="vh" id="top">
 
@@ -42,15 +41,13 @@
 
     </main>
 
-
-    <!-- Footer -->
-
     @include('components.visitor.footer')
 
-
-    <!-- Visitor JavaScript -->
+    <!-- Shared JavaScript -->
 
     <script src="{{ asset('js/visitor/layout.js') }}"></script>
+
+    <!-- Page Specific JavaScript -->
 
     @stack('scripts')
 

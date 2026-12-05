@@ -16,6 +16,7 @@ use Stripe\StripeClient;
 use Endroid\QrCode\QrCode;
 use Endroid\QrCode\Writer\SvgWriter;
 use Carbon\Carbon;
+use App\Services\NotificationService;
 
 class BookingController extends Controller
 {
@@ -136,107 +137,118 @@ class BookingController extends Controller
 
 
     // 4. Create pending booking
+public function store(Request $request)
+{
+    $request->validate([
+        'time_slot_id' => 'required|integer',
+        'tickets' => 'required|array|min:1',
+        'tickets.*' => 'required|integer|min:0',
+    ]);
 
-    public function store(Request $request)
-    {
-        $request->validate([
-            'time_slot_id' => 'required|integer',
-            'tickets' => 'required|array|min:1',
-            'tickets.*' => 'required|integer|min:0',
+    $booking = DB::transaction(function () use ($request) {
+
+        $slot = TimeSlot::where('id', $request->time_slot_id)
+            ->where('status', 'available')
+            ->where('start_at', '>=', now()->addMinutes(45))
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        $visitorCount = array_sum($request->tickets);
+
+        if (
+            $visitorCount == 0 ||
+            $visitorCount > $this->getRemainingCapacity($slot)
+        ) {
+            throw ValidationException::withMessages([
+                'tickets' => 'Invalid number of tickets.'
+            ]);
+        }
+
+        $expiresAt = now()->addMinutes(45);
+
+        if ($expiresAt->gt(Carbon::parse($slot->start_at))) {
+
+            throw ValidationException::withMessages([
+                'time_slot_id' => 'Please select a later time slot.'
+            ]);
+        }
+
+        $booking = Booking::create([
+            'user_id' => Auth::id(),
+            'time_slot_id' => $slot->id,
+            'booking_number' => 'CMJ-' . Str::uuid(),
+            'visitor_count' => $visitorCount,
+            'total_price' => 0,
+            'status' => 'pending',
+            'payment_expires_at' => $expiresAt,
         ]);
 
-        $booking = DB::transaction(function () use ($request) {
+        $totalPrice = 0;
 
-            $slot = TimeSlot::where('id', $request->time_slot_id)
-                ->where('status', 'available')
-                ->where('start_at', '>=', now()->addMinutes(45))
-                ->lockForUpdate()
-                ->firstOrFail();
+        foreach ($request->tickets as $id => $quantity) {
 
-            $visitorCount = array_sum($request->tickets);
-
-            if (
-                $visitorCount == 0 ||
-                $visitorCount > $this->getRemainingCapacity($slot)
-            ) {
-
-                throw ValidationException::withMessages([
-                    'tickets' => 'Invalid number of tickets.'
-                ]);
+            if ($quantity == 0) {
+                continue;
             }
 
-            $expiresAt = now()->addMinutes(45);
+            $ticket = TicketType::where('is_active', true)
+                ->findOrFail($id);
 
-            if ($expiresAt->gt(Carbon::parse($slot->start_at))) {
+            $subtotal = round($ticket->price * $quantity, 3);
 
-                throw ValidationException::withMessages([
-                    'time_slot_id' => 'Please select a later time slot.'
-                ]);
-            }
-
-            $booking = Booking::create([
-                'user_id' => Auth::id(),
-                'time_slot_id' => $slot->id,
-                'booking_number' => 'CMJ-' . Str::uuid(),
-                'visitor_count' => $visitorCount,
-                'total_price' => 0,
-                'status' => 'pending',
-                'payment_expires_at' => $expiresAt,
+            $booking->bookingTickets()->create([
+                'ticket_type_id' => $ticket->id,
+                'quantity' => $quantity,
+                'unit_price' => $ticket->price,
+                'subtotal' => $subtotal,
             ]);
 
-            $totalPrice = 0;
+            $totalPrice += $subtotal;
+        }
 
-            foreach ($request->tickets as $id => $quantity) {
+        $booking->update([
+            'total_price' => round($totalPrice, 3)
+        ]);
 
-                if ($quantity == 0) {
-                    continue;
-                }
 
-                $ticket = TicketType::where('is_active', true)
-                    ->findOrFail($id);
+        // Free Booking
 
-                $subtotal = round($ticket->price * $quantity, 3);
+        if ($booking->total_price == 0) {
 
-                $booking->bookingTickets()->create([
-                    'ticket_type_id' => $ticket->id,
-                    'quantity' => $quantity,
-                    'unit_price' => $ticket->price,
-                    'subtotal' => $subtotal,
-                ]);
+            $booking->update([
+                'status' => 'confirmed',
+                'qr_code_token' => Str::random(64),
+                'payment_expires_at' => null,
+            ]);
 
-                $totalPrice += $subtotal;
-            }
-$booking->update([
-    'total_price' => round($totalPrice, 3)
-]);
 
-// Free booking
+            // Send Booking Notification
 
-if ($booking->total_price == 0) {
+            app(NotificationService::class)->send(
+                $booking->user_id,
+                'Booking Confirmed',
+                'Your museum booking has been confirmed. Booking number: ' . $booking->booking_number,
+                'booking',
+                $booking->id
+            );
+        }
 
-    $booking->update([
-        'status' => 'confirmed',
-        'qr_code_token' => Str::random(64),
-        'payment_expires_at' => null,
-    ]);
-}
+        return $booking;
+    });
 
-return $booking;
-        });
+    if ($booking->status === 'confirmed') {
 
-      if ($booking->status === 'confirmed') {
+        return redirect()->route(
+            'visitor.booking.success',
+            $booking->id
+        );
+    }
 
     return redirect()->route(
-        'visitor.booking.success',
+        'visitor.booking.checkout',
         $booking->id
     );
 }
-
-return redirect()->route(
-    'visitor.booking.checkout',
-    $booking->id
-);
-    }
 
 
     // 5. Display checkout page

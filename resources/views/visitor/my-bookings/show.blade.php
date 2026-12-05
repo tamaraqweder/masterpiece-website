@@ -1,12 +1,23 @@
+
 @extends('layouts.visitor')
 
 @section('title', 'Booking Details')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/visitor/remaining-base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/visitor/my-bookings.css') }}">
+@endpush
+
 @section('content')
 
-<div class="booking-container">
+<div class="booking-container visitor-page my-bookings-page">
 
     <h1>Booking Details</h1>
+    <p>All the information about your museum visit.</p>
+
+    @if(session('error'))
+        <div class="error-message">{{ session('error') }}</div>
+    @endif
 
     <div class="booking-details">
 
@@ -31,18 +42,13 @@
 
             <p>
                 <strong>Visit Time:</strong>
-
                 {{ \Carbon\Carbon::parse($booking->timeSlot->start_at)->format('h:i A') }}
-
                 -
-
                 {{ \Carbon\Carbon::parse($booking->timeSlot->end_at)->format('h:i A') }}
             </p>
 
         @else
-
             <p>Visit time is unavailable.</p>
-
         @endif
 
         <p>
@@ -57,58 +63,43 @@
 
     </div>
 
-
-    {{-- Booking Tickets --}}
-
     <div class="booking-details">
 
         <h2>Tickets</h2>
 
-        <table class="booking-table">
+        <div class="table-scroll">
 
-            <thead>
+            <table class="booking-table">
 
-                <tr>
-                    <th>Ticket Type</th>
-                    <th>Quantity</th>
-                    <th>Unit Price</th>
-                    <th>Subtotal</th>
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-                @foreach($booking->bookingTickets as $ticket)
-
+                <thead>
                     <tr>
-
-                        <td>
-                            {{ $ticket->ticketType?->name ?? 'Unavailable Ticket' }}
-                        </td>
-
-                        <td>{{ $ticket->quantity }}</td>
-
-                        <td>
-                            {{ number_format($ticket->unit_price, 3) }} JOD
-                        </td>
-
-                        <td>
-                            {{ number_format($ticket->subtotal, 3) }} JOD
-                        </td>
-
+                        <th>Ticket Type</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Subtotal</th>
                     </tr>
+                </thead>
 
-                @endforeach
+                <tbody>
 
-            </tbody>
+                    @foreach($booking->bookingTickets as $ticket)
 
-        </table>
+                        <tr>
+                            <td>{{ $ticket->ticketType?->name ?? 'Unavailable Ticket' }}</td>
+                            <td>{{ $ticket->quantity }}</td>
+                            <td>{{ number_format($ticket->unit_price, 3) }} JOD</td>
+                            <td>{{ number_format($ticket->subtotal, 3) }} JOD</td>
+                        </tr>
+
+                    @endforeach
+
+                </tbody>
+
+            </table>
+
+        </div>
 
     </div>
-
-
-    {{-- Payment Details --}}
 
     <div class="booking-details">
 
@@ -152,9 +143,6 @@
 
     </div>
 
-
-    {{-- QR Code --}}
-
     @if(in_array($booking->status, ['confirmed', 'waiting', 'inside'])
         && $booking->qr_code_token)
 
@@ -175,27 +163,18 @@
 
     @endif
 
-
-    {{-- Continue Payment --}}
-
     @if($booking->status === 'pending'
         && $booking->payment_expires_at
         && $booking->payment_expires_at->gte(now()->addMinutes(31)))
 
         <a href="{{ route('visitor.booking.checkout', $booking->id) }}"
-           class="booking-back">
-
+           class="booking-btn">
             Continue Payment
-
         </a>
 
     @endif
 
-
-    {{-- Cancel Booking --}}
-
-    @if($booking->status === 'pending'
-        && $booking->payments->isEmpty())
+    @if($booking->status === 'pending' && $booking->payments->isEmpty())
 
         <form method="POST"
               action="{{ route('visitor.my-bookings.cancel', $booking->id) }}"
@@ -204,7 +183,7 @@
             @csrf
             @method('PATCH')
 
-            <button type="submit" class="booking-btn">
+            <button type="submit" class="btn danger">
                 Cancel Booking
             </button>
 
@@ -212,14 +191,8 @@
 
     @endif
 
-
-    {{-- Back Button --}}
-
-    <a href="{{ route('visitor.my-bookings.index') }}"
-       class="booking-back">
-
-        Back to My Bookings
-
+    <a href="{{ route('visitor.my-bookings.index') }}" class="booking-back">
+        ← Back to My Bookings
     </a>
 
 </div>

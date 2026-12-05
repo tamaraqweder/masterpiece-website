@@ -1,81 +1,98 @@
-@extends('layouts.visitor')
+﻿@extends('layouts.visitor')
 
 @section('title', 'My Reviews')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/visitor/remaining-base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/visitor/reviews.css') }}">
+@endpush
+
 @section('content')
 
-<div class="booking-container">
+<div class="booking-container visitor-page reviews-page">
 
-    <h1>My Reviews</h1>
+    <h1 data-en="My Reviews" data-ar="تقييماتي">
+        My Reviews
+    </h1>
 
-    <p>Share your museum experience with us.</p>
-
-
-    {{-- Messages --}}
+    <p data-en="Share your museum experience with us."
+       data-ar="شاركنا تجربتك في المتحف.">
+        Share your museum experience with us.
+    </p>
 
     @if(session('success'))
-
         <div class="alert alert-success">
             {{ session('success') }}
         </div>
-
     @endif
 
     @if(session('error'))
-
         <div class="alert alert-danger">
             {{ session('error') }}
         </div>
-
     @endif
 
     @if($errors->any())
-
         <div class="alert alert-danger">
-
             @foreach($errors->all() as $error)
-
                 <p>{{ $error }}</p>
-
             @endforeach
-
         </div>
-
     @endif
-
 
     {{-- Statistics --}}
 
-    <div class="tickets-grid">
+    <div class="tickets-grid metric-grid">
 
         <div class="booking-card">
-            <h3>Total Reviews</h3>
+
+            <h3 data-en="Total Reviews" data-ar="إجمالي التقييمات">
+                Total Reviews
+            </h3>
+
             <h2>{{ $totalReviews }}</h2>
+
         </div>
 
         <div class="booking-card">
-            <h3>Pending</h3>
+
+            <h3 data-en="Pending" data-ar="قيد المراجعة">
+                Pending
+            </h3>
+
             <h2>{{ $pendingReviews }}</h2>
+
         </div>
 
         <div class="booking-card">
-            <h3>Approved</h3>
+
+            <h3 data-en="Approved" data-ar="المقبولة">
+                Approved
+            </h3>
+
             <h2>{{ $approvedReviews }}</h2>
+
         </div>
 
         <div class="booking-card">
-            <h3>Rejected</h3>
+
+            <h3 data-en="Rejected" data-ar="المرفوضة">
+                Rejected
+            </h3>
+
             <h2>{{ $rejectedReviews }}</h2>
+
         </div>
 
     </div>
-
 
     {{-- Add Review --}}
 
     <div class="booking-card">
 
-        <h2>Write a Review</h2>
+        <h2 data-en="Write a Review" data-ar="إضافة تقييم">
+            Write a Review
+        </h2>
 
         @if($availableBookings->isNotEmpty())
 
@@ -84,21 +101,27 @@
 
                 @csrf
 
-                <label>Select Booking</label>
+                <label for="booking_id"
+                       data-en="Select Booking"
+                       data-ar="اختر الحجز">
+                    Select Booking
+                </label>
 
-                <select name="booking_id" required>
+                <select name="booking_id" id="booking_id" required>
 
-                    <option value="">Select your visit</option>
+                    <option value=""
+                            data-en="Select your visit"
+                            data-ar="اختر زيارتك">
+                        Select your visit
+                    </option>
 
                     @foreach($availableBookings as $booking)
 
                         <option value="{{ $booking->id }}"
-                            @selected(old('booking_id') == $booking->id)>
+                                @selected(old('booking_id') == $booking->id)>
 
                             {{ $booking->booking_number }}
-
                             -
-
                             {{ $booking->timeSlot?->start_at }}
 
                         </option>
@@ -107,17 +130,24 @@
 
                 </select>
 
+                <label for="rating"
+                       data-en="Rating"
+                       data-ar="التقييم">
+                    Rating
+                </label>
 
-                <label>Rating</label>
+                <select name="rating" id="rating" required>
 
-                <select name="rating" required>
-
-                    <option value="">Select Rating</option>
+                    <option value=""
+                            data-en="Select Rating"
+                            data-ar="اختر التقييم">
+                        Select Rating
+                    </option>
 
                     @for($i = 5; $i >= 1; $i--)
 
                         <option value="{{ $i }}"
-                            @selected(old('rating') == $i)>
+                                @selected(old('rating') == $i)>
 
                             {{ $i }} / 5
 
@@ -127,18 +157,21 @@
 
                 </select>
 
+                <label for="review_comment"
+                       data-en="Comment"
+                       data-ar="التعليق">
+                    Comment
+                </label>
 
-                <label>Comment</label>
+                <textarea name="review_comment"
+                          id="review_comment"
+                          rows="5"
+                          maxlength="2000">{{ old('review_comment') }}</textarea>
 
-                <textarea
-                    name="review_comment"
-                    rows="5"
-                    maxlength="2000"
-                    placeholder="Tell us about your experience..."
-                >{{ old('review_comment') }}</textarea>
-
-
-                <button type="submit" class="btn primary">
+                <button type="submit"
+                        class="btn primary"
+                        data-en="Submit Review"
+                        data-ar="إرسال التقييم">
 
                     Submit Review
 
@@ -148,10 +181,17 @@
 
         @else
 
-            <p>No completed bookings available for review.</p>
+            <p data-en="No completed bookings available for review."
+               data-ar="لا توجد حجوزات مكتملة متاحة للتقييم.">
+
+                No completed bookings available for review.
+
+            </p>
 
             <a href="{{ route('visitor.my-bookings.index') }}"
-               class="btn primary">
+               class="btn primary"
+               data-en="My Bookings"
+               data-ar="حجوزاتي">
 
                 My Bookings
 
@@ -161,10 +201,11 @@
 
     </div>
 
+    {{-- Review History --}}
 
-    {{-- My Reviews --}}
-
-    <h2>Review History</h2>
+    <h2 data-en="Review History" data-ar="سجل التقييمات">
+        Review History
+    </h2>
 
     <div class="tickets-grid">
 
@@ -172,43 +213,83 @@
 
             <div class="booking-card">
 
-                <h3>
+                <h3 dir="ltr">
+
                     {{ $review->booking?->booking_number ?? 'Booking' }}
+
                 </h3>
 
-                <p style="color: #eab308; font-size: 22px;">
+                {{-- Rating Stars --}}
 
-                    {{ str_repeat('★', (int) $review->rating) }}
-                    {{ str_repeat('☆', 5 - (int) $review->rating) }}
+                <div class="review-stars" dir="ltr">
+
+                    @for($i = 1; $i <= 5; $i++)
+
+                        @if($i <= $review->rating)
+
+                            <span>&#9733;</span>
+
+                        @else
+
+                            <span>&#9734;</span>
+
+                        @endif
+
+                    @endfor
+
+                </div>
+
+                <p>
+
+                    <span data-en="Rating:" data-ar="التقييم:">
+                        Rating:
+                    </span>
+
+                    {{ $review->rating }} / 5
 
                 </p>
-
-                <p>Rating: {{ $review->rating }} / 5</p>
 
                 <p>{{ $review->review_comment }}</p>
 
                 <p>
-                    Date:
+
+                    <span data-en="Date:" data-ar="التاريخ:">
+                        Date:
+                    </span>
+
                     {{ $review->review_date?->format('d M Y') }}
+
                 </p>
 
                 @if($review->approval_status === 'pending')
 
-                    <strong style="color: #d97706;">
+                    <span class="review-status pending"
+                          data-en="Pending Approval"
+                          data-ar="قيد المراجعة">
+
                         Pending Approval
-                    </strong>
+
+                    </span>
 
                 @elseif($review->approval_status === 'approved')
 
-                    <strong style="color: green;">
+                    <span class="review-status approved"
+                          data-en="Approved"
+                          data-ar="مقبول">
+
                         Approved
-                    </strong>
+
+                    </span>
 
                 @elseif($review->approval_status === 'rejected')
 
-                    <strong style="color: red;">
+                    <span class="review-status rejected"
+                          data-en="Rejected"
+                          data-ar="مرفوض">
+
                         Rejected
-                    </strong>
+
+                    </span>
 
                 @endif
 
@@ -216,13 +297,22 @@
 
         @empty
 
-            <p>You have not submitted any reviews yet.</p>
+            <p data-en="You have not submitted any reviews yet."
+               data-ar="لم تقم بإضافة أي تقييمات بعد.">
+
+                You have not submitted any reviews yet.
+
+            </p>
 
         @endforelse
 
     </div>
 
-    {{ $reviews->links() }}
+    <div class="pagination-container">
+
+        {{ $reviews->links('components.pagination.visitor') }}
+
+    </div>
 
 </div>
 

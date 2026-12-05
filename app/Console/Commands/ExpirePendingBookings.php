@@ -8,7 +8,7 @@ use App\Models\TimeSlot;
 use App\Http\Controllers\StripeWebhookController;
 use Illuminate\Support\Facades\DB;
 use Stripe\StripeClient;
-
+use App\Services\NotificationService;
 class ExpirePendingBookings extends Command
 {
     protected $signature = 'app:expire-pending-bookings';
@@ -176,15 +176,26 @@ class ExpirePendingBookings extends Command
 
     // Cancel unpaid booking
 
-    private function cancelBooking($booking)
-    {
-        $booking->update([
-            'status' => 'cancelled',
-            'cancellation_time' => now(),
-        ]);
+   private function cancelBooking($booking)
+{
+    $booking->update([
+        'status' => 'cancelled',
+        'cancellation_time' => now(),
+    ]);
 
-        $this->info(
-            'Booking cancelled: ' . $booking->id
-        );
-    }
+    // Send Notification
+
+    app(NotificationService::class)->send(
+        $booking->user_id,
+        'Booking Cancelled',
+        'Your booking has been cancelled because the payment time expired. Booking number: '
+        . $booking->booking_number,
+        'booking',
+        $booking->id
+    );
+
+    $this->info(
+        'Booking cancelled: ' . $booking->id
+    );
+}
 }

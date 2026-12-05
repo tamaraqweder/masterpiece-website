@@ -1,0 +1,11 @@
+.rewards-page .tickets-grid:not(.metric-grid) > .booking-card {
+    border-top: 3px solid var(--sun);
+}
+
+.rewards-page .booking-card img {
+    margin: 0 auto 14px;
+}
+
+.rewards-page .booking-card h4 {
+    margin: 16px 0 6px;
+}

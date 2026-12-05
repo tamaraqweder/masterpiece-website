@@ -1,13 +1,18 @@
+﻿
 @extends('layouts.visitor')
 
 @section('title', 'Adventure Passports')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/visitor/remaining-base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/visitor/passport.css') }}">
+@endpush
+
 @section('content')
 
-<div class="booking-container">
+<div class="booking-container visitor-page passport-page">
 
     <h1>Adventure Passports</h1>
-
     <p>Create a passport for your child and start learning adventures.</p>
 
     @if(session('success'))
@@ -24,15 +29,13 @@
         </div>
     @endif
 
-
     {{-- Create Passport --}}
 
     <div class="booking-details">
 
         <h2>Create Child Passport</h2>
 
-        <form action="{{ route('visitor.passports.store') }}"
-              method="POST">
+        <form action="{{ route('visitor.passports.store') }}" method="POST">
 
             @csrf
 
@@ -63,7 +66,6 @@
 
     </div>
 
-
     {{-- Display Passports --}}
 
     <h2>My Children</h2>
@@ -88,11 +90,8 @@
 
                 <a href="{{ route('visitor.passports.show', $passport->id) }}"
                    class="btn primary">
-
                     View Passport
-
                 </a>
-
 
                 {{-- Update Passport --}}
 
@@ -129,7 +128,6 @@
 
                 </details>
 
-
                 {{-- Delete Passport --}}
 
                 <form action="{{ route('visitor.passports.destroy', $passport->id) }}"
@@ -139,7 +137,7 @@
                     @csrf
                     @method('DELETE')
 
-                    <button type="submit" class="btn">
+                    <button type="submit" class="btn danger">
                         Delete Passport
                     </button>
 
@@ -156,9 +154,10 @@
     </div>
 
     <div class="pagination-container">
-        {{ $passports->links() }}
+        {{ $passports->links('components.pagination.visitor') }}
     </div>
 
 </div>
 
 @endsection
+

@@ -1,21 +1,32 @@
+﻿
 @extends('layouts.visitor')
 
 @section('title', 'Notifications')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/visitor/remaining-base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/visitor/notifications.css') }}">
+@endpush
+
 @section('content')
 
-<div class="booking-container">
+<div class="booking-container visitor-page notifications-page">
 
     <h1>Notifications</h1>
+
     <p>Stay updated with your museum visits and activities.</p>
 
     @if(session('success'))
+
         <div class="alert alert-success">
             {{ session('success') }}
         </div>
+
     @endif
 
-    <div class="stats-grid">
+    {{-- Statistics --}}
+
+    <div class="stats-grid metric-grid">
 
         <div class="stat-card">
             <h3>Total Notifications</h3>
@@ -34,6 +45,8 @@
 
     </div>
 
+    {{-- Mark All as Read --}}
+
     @if($unreadNotifications > 0)
 
         <form method="POST"
@@ -42,7 +55,7 @@
             @csrf
             @method('PATCH')
 
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn primary">
                 Mark All as Read
             </button>
 
@@ -70,7 +83,7 @@
 
             @else
 
-                <span>Unread</span>
+                <span class="status-text">Unread</span>
 
                 <form method="POST"
                       action="{{ route('visitor.notifications.read', $notification->id) }}">
@@ -78,7 +91,7 @@
                     @csrf
                     @method('PATCH')
 
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn primary">
                         Mark as Read
                     </button>
 
@@ -90,12 +103,17 @@
 
     @empty
 
-        <p>You have no notifications yet.</p>
+        <div class="booking-card">
+            <p>You have no notifications yet.</p>
+        </div>
 
     @endforelse
 
-    {{ $notifications->links() }}
+    <div class="pagination-container">
+        {{ $notifications->links('components.pagination.visitor') }}
+    </div>
 
 </div>
 
 @endsection
+

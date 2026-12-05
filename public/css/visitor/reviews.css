@@ -1,0 +1,50 @@
+.reviews-page > .booking-card {
+    max-width: 760px;
+}
+
+.reviews-page .tickets-grid:not(.metric-grid) > .booking-card {
+    border-top: 3px solid var(--sky);
+}
+
+.reviews-page .review-stars {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    color: #d9a321;
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.reviews-page .review-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    margin-top: 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.reviews-page .review-status.pending {
+    background: var(--sun-2);
+    color: var(--sun-ink);
+}
+
+.reviews-page .review-status.approved {
+    background: var(--sky-2);
+    color: var(--sky-ink);
+}
+
+.reviews-page .review-status.rejected {
+    background: var(--coral-2);
+    color: var(--coral-ink);
+}
+
+.reviews-page .booking-card p {
+    margin: 8px 0;
+}
+
+.reviews-page .booking-card h3 {
+    overflow-wrap: anywhere;
+}

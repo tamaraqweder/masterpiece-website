@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login | Children's Museum Jordan</title>
+    <title>Admin Login | Children's Museum Jordan</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,22 +91,21 @@
         <section class="login-form">
 
             <span class="eyebrow"
-                  data-en="CMJ Q"
-                  data-ar="نظام الطابور الذكي">
-                CMJ Q
+                  data-en="CMJ Q - ADMIN PORTAL"
+                  data-ar="نظام الطابور الذكي - بوابة الإدارة">
+                CMJ Q - ADMIN PORTAL
             </span>
 
-            <h2 data-en="Welcome back!"
-                data-ar="أهلاً بعودتك!">
-                Welcome back!
+            <h2 data-en="Admin Login"
+                data-ar="تسجيل دخول الإدارة">
+                Admin Login
             </h2>
 
             <p class="login-subtitle"
-               data-en="Sign in to your visitor or staff account."
-               data-ar="سجّل الدخول إلى حساب الزائر أو الموظف.">
-                Sign in to your visitor or staff account.
+               data-en="Sign in to your administrator account."
+               data-ar="سجّل الدخول إلى حساب الإدارة.">
+                Sign in to your administrator account.
             </p>
-
 
             <!-- Success Message -->
 
@@ -124,7 +124,6 @@
 
             @endif
 
-
             <!-- Error Message -->
 
             @if ($errors->any())
@@ -135,10 +134,10 @@
 
             @endif
 
+            <!-- Admin Login Form -->
 
-            <!-- Login Form -->
+            <form method="POST" action="{{ route('admin.login.submit') }}">
 
-<form method="POST" action="{{ route('admin.login.submit') }}">
                 @csrf
 
                 <div class="form-group">
@@ -192,29 +191,20 @@
 
             </form>
 
-
-            <!-- Register Link -->
+            <!-- Back to Public Login -->
 
             <p style="text-align: center; margin-top: 20px;">
 
-                <span data-en="Don't have an account?"
-                      data-ar="ليس لديك حساب؟">
-
-                    Don't have an account?
-
-                </span>
-
-                <a href="{{ route('register') }}"
+                <a href="{{ url('/login') }}"
                    style="font-weight: 600;"
-                   data-en="Create account"
-                   data-ar="إنشاء حساب">
+                   data-en="Back to Visitor & Staff Login"
+                   data-ar="العودة إلى تسجيل دخول الزوار والموظفين">
 
-                    Create account
+                    Back to Visitor & Staff Login
 
                 </a>
 
             </p>
-
 
             <div class="login-footer"
                  data-en="Children's Museum Jordan - CMJ Q"

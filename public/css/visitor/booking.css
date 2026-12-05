@@ -1,291 +1,682 @@
-.booking-container {
-    max-width: 1100px;
-    margin: 40px auto;
-    padding: 25px;
+
+/* =========================================
+   CMJ Q - Booking Page
+========================================= */
+
+.booking-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 25px 50px;
 }
 
-.booking-container h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
+/* Heading */
+
+.booking-heading {
+    margin-bottom: 25px;
 }
 
-.booking-container h2 {
-    font-size: 22px;
-    margin: 30px 0 20px;
-}
-
-.slots-grid,
-.tickets-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-}
-
-.slot-card,
-.ticket-card {
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 24px;
-}
-
-.slot-card {
-    cursor: pointer;
-}
-
-.slot-card:has(input:checked) {
-    border-color: #16a34a;
-    background: #f0fdf4;
-}
-
-.slot-card h3,
-.ticket-card h3 {
-    margin: 12px 0;
-    font-size: 18px;
-}
-
-.slot-card p,
-.ticket-card p {
-    color: #64748b;
-    margin: 10px 0;
-}
-
-.slot-card span {
-    color: #16a34a;
-    font-size: 14px;
-}
-
-.ticket-card strong {
-    display: block;
-    margin: 15px 0;
-    font-size: 20px;
-}
-
-.ticket-card label {
-    display: block;
+.booking-heading .eyebrow {
+    font-size: 11px;
     margin-bottom: 8px;
 }
 
-.ticket-card input {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #cbd5e1;
+.booking-heading h1 {
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.booking-heading p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Booking Steps */
+
+.booking-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 30px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+}
+
+.step b {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--line);
+    font-size: 11px;
+}
+
+.step.current {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+}
+
+.step.current b {
+    background: var(--sky);
+}
+
+/* Main Layout */
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    gap: 30px;
+}
+
+.booking-main {
+    min-width: 0;
+}
+
+.booking-section {
+    margin-bottom: 28px;
+}
+
+/* Section Heading */
+
+.booking-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.section-number {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    background: var(--sky-2);
     border-radius: 8px;
-    box-sizing: border-box;
+    font-size: 13px;
+    font-weight: 800;
 }
 
-.booking-btn {
-    display: block;
-    margin-top: 30px;
-    margin-left: auto;
-    background: #15803d;
-    color: white;
-    padding: 14px 28px;
-    border: none;
-    border-radius: 10px;
-    font-size: 16px;
+.section-number.yellow {
+    background: var(--sun-2);
+}
+
+.booking-section-heading h2 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.booking-section-heading p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+/* Available Time Slots */
+
+.slots-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.slot-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 16px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
     cursor: pointer;
+    transition: background .2s, border-color .2s;
 }
 
-.booking-btn:hover {
-    background: #166534;
+.slot-card:hover {
+    border-color: var(--sky-ink);
 }
 
-.booking-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+.slot-card:has(input:checked) {
+    background: var(--paper);
+    border-color: var(--sky-ink);
 }
 
-.error-message {
-    background: #fef2f2;
-    color: #b91c1c;
-    padding: 15px;
-    border-radius: 10px;
-    margin: 15px 0;
-}
-/* Booking Details */
-
-.booking-details {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 30px;
-    margin-top: 25px;
+.slot-card:focus-within {
+    outline: 2px solid var(--sky-ink);
+    outline-offset: 3px;
 }
 
-.booking-details p {
-    margin: 15px 0;
-    line-height: 1.7;
+.slot-card input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+}
+
+/* Small Date Block */
+
+.slot-calendar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 72px;
+    min-height: 76px;
+    padding: 8px;
+    background: var(--sky-2);
+    border-radius: 8px;
+}
+
+.slot-month {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.slot-day {
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.slot-weekday {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.slot-card:has(input:checked) .slot-calendar {
+    background: var(--sky);
+}
+
+/* Slot Information */
+
+.slot-information {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 15px;
+    min-width: 0;
+}
+
+.slot-information strong {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.slot-capacity {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.slot-capacity i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sky-ink);
+}
+
+.slot-check {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+    border: 1px solid var(--line-2);
+    border-radius: 50%;
+    color: transparent;
+    font-size: 10px;
+}
+
+.slot-card:has(input:checked) .slot-check {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: white;
+}
+
+/* Ticket List */
+
+.tickets-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.ticket-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.ticket-card:last-child {
+    border-bottom: 0;
+}
+
+/* Remove Decorative Ticket Block */
+
+.ticket-decoration {
+    display: none;
+}
+
+.ticket-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.ticket-information h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.ticket-information p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 7px;
     overflow-wrap: anywhere;
 }
 
-
-/* Booking Table */
-
-.booking-table-wrapper {
-    width: 100%;
-    overflow-x: auto;
+.ticket-price {
+    font-size: 15px;
+    font-weight: 800;
 }
 
-.booking-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
+.ticket-price small {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
 }
 
-.booking-table th,
-.booking-table td {
-    padding: 16px;
-    text-align: left;
-    border-bottom: 1px solid #e2e8f0;
+/* Quantity Controls */
+
+.ticket-quantity {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 0;
 }
 
-.booking-table th {
-    background: #f8fafc;
+.ticket-quantity label {
+    display: none;
 }
 
-.booking-total {
-    text-align: right;
-    font-size: 24px;
-    font-weight: bold;
-    margin-top: 25px;
-    color: #15803d;
-}
-
-
-/* Buttons */
-
-.booking-actions {
+.quantity-control {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-top: 25px;
-}
-
-.booking-actions .booking-btn {
-    margin-top: 0;
-}
-
-.booking-back {
-    display: inline-block;
-    padding: 12px 24px;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    text-decoration: none;
-    color: #334155;
-}
-
-.booking-back:hover {
-    background: #f1f5f9;
-}
-
-
-/* Booking Notice */
-
-.booking-notice {
-    background: #fffbeb;
-    color: #92400e;
-    padding: 20px;
-    border: 1px solid #fde68a;
-    border-radius: 12px;
-    margin-top: 25px;
-}
-
-.booking-notice p {
-    margin-top: 10px;
-}
-
-
-/* Booking Status */
-
-.booking-status {
-    display: inline-block;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 14px;
-}
-
-.booking-status.pending {
-    background: #fef3c7;
-    color: #92400e;
-}
-
-
-/* Payment Result */
-
-.result-card {
-    max-width: 700px;
-    margin: 30px auto;
-    text-align: center;
-}
-
-.result-icon {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    display: flex;
     justify-content: center;
-    align-items: center;
-    font-size: 40px;
-    margin: 0 auto 25px;
+    width: 108px;
+    height: 34px;
+    background: var(--cream);
+    border: 1px solid var(--line-2);
+    border-radius: 20px;
+    overflow: hidden;
 }
 
-.success-icon {
-    background: #dcfce7;
-    color: #15803d;
+.quantity-control .qty-btn {
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
 }
 
-.pending-icon {
-    background: #fef3c7;
-    color: #92400e;
+.quantity-control .qty-btn:hover {
+    background: var(--sky-2);
 }
 
-.result-details {
-    background: #f8fafc;
-    border-radius: 12px;
+.booking-page .quantity-control input.ticket-input {
+    flex: 0 0 42px;
+    width: 42px;
+    min-width: 0;
+    max-width: 42px;
+    height: 30px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.ticket-input::-webkit-inner-spin-button,
+.ticket-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Booking Summary */
+
+.booking-sidebar {
+    position: sticky;
+    top: calc(var(--nav-h) + 20px);
+    min-width: 0;
+}
+
+.boarding-pass {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* Summary Header */
+
+.boarding-header {
     padding: 20px;
-    margin: 25px 0;
-    text-align: left;
+    background: var(--paper);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
 }
 
-
-/* QR Code */
-
-.qr-container {
-    margin: 30px 0;
+.boarding-header > small {
+    display: none;
 }
 
-.qr-container img {
-    width: 220px;
-    max-width: 100%;
-    padding: 15px;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    background: #ffffff;
+.boarding-header h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 4px;
 }
 
+.boarding-header > span {
+    font-size: 11px;
+    color: var(--muted);
+}
 
-/* Responsive */
+/* Summary Details */
 
-@media (max-width: 600px) {
+.boarding-body {
+    padding: 20px;
+}
 
-    .booking-container {
-        padding: 15px;
-        margin: 20px auto;
+.boarding-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.boarding-field small {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.boarding-field b {
+    font-size: 12px;
+    font-weight: 700;
+    text-align: end;
+}
+
+.selected-tickets:not(:empty) {
+    border-top: 1px solid var(--line);
+    padding-top: 15px;
+}
+
+.selected-ticket-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 11px;
+}
+
+.selected-ticket-row:last-child {
+    margin-bottom: 0;
+}
+
+.selected-ticket-row span:first-child {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.selected-ticket-row span:last-child {
+    flex-shrink: 0;
+    font-weight: 700;
+}
+
+/* Total Price */
+
+.boarding-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 16px 16px;
+    padding: 15px 12px;
+    background: var(--sun-2);
+    border-radius: 8px;
+}
+
+.boarding-total > span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.boarding-total > div {
+    white-space: nowrap;
+}
+
+.boarding-total b {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.boarding-total small {
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* Continue Button */
+
+.boarding-actions {
+    padding: 0 16px 16px;
+}
+
+.boarding-actions .booking-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 42px;
+    padding: 12px 15px;
+    border: 0;
+    border-radius: 25px;
+    background: var(--ink);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.boarding-actions .booking-btn:hover:not(:disabled) {
+    background: var(--ink-2);
+}
+
+.boarding-actions .booking-btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* Remove Unnecessary Decoration */
+
+.booking-tip {
+    display: none;
+}
+
+/* Capacity Warning */
+
+.capacity-warning {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--coral-2);
+    color: var(--coral-ink);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Empty State */
+
+.booking-page .empty-state {
+    padding: 25px 15px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+
+    .booking-layout {
+        grid-template-columns: minmax(0, 1fr) 290px;
+        gap: 20px;
     }
 
-    .booking-details {
-        padding: 18px;
+    .slot-information {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
-    .booking-table th,
-    .booking-table td {
+    .boarding-field {
+        flex-wrap: wrap;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 800px) {
+
+    .booking-page {
+        padding: 0 18px 35px;
+        margin-top: 25px;
+    }
+
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-sidebar {
+        position: static;
+        width: 100%;
+        max-width: 500px;
+        margin-inline: auto;
+    }
+
+    .slot-information {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .booking-heading h1 {
+        font-size: 28px;
+    }
+
+    .booking-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .step {
+        font-size: 11px;
+    }
+
+    .booking-section-heading h2 {
+        font-size: 17px;
+    }
+
+    .slot-card {
         padding: 10px;
+        gap: 10px;
     }
 
-    .booking-total {
-        font-size: 20px;
+    .slot-calendar {
+        width: 60px;
+    }
+
+    .slot-information {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ticket-card {
+        padding: 14px 12px;
+        gap: 10px;
+    }
+
+    .ticket-information h3 {
+        font-size: 13px;
+    }
+
+    .ticket-information p {
+        font-size: 11px;
+    }
+
+    .quantity-control {
+        width: 90px;
+    }
+
+    .quantity-control .qty-btn {
+        flex-basis: 28px;
+        width: 28px;
+    }
+
+    .booking-page .quantity-control input.ticket-input {
+        flex-basis: 32px;
+        width: 32px;
+        max-width: 32px;
     }
 }

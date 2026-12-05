@@ -1,0 +1,13 @@
+.notifications-page > .booking-card {
+    border-inline-start: 3px solid var(--line-2);
+}
+
+.notifications-page > .booking-card:has(form) {
+    border-inline-start-color: var(--sky-ink);
+    background: var(--sky-2);
+}
+
+.notifications-page > .booking-card > span {
+    font-size: 12px;
+    font-weight: 700;
+}

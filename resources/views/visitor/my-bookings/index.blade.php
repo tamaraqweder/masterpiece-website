@@ -1,27 +1,29 @@
+﻿
 @extends('layouts.visitor')
 
 @section('title', 'My Bookings')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/visitor/remaining-base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/visitor/my-bookings.css') }}">
+@endpush
+
 @section('content')
 
-<div class="booking-container">
+<div class="booking-container visitor-page my-bookings-page">
 
     <h1>My Bookings</h1>
-
     <p>Manage and track your museum visits.</p>
 
     @if(session('success'))
-
-        <div class="success-message">
-            {{ session('success') }}
-        </div>
-
+        <div class="success-message">{{ session('success') }}</div>
     @endif
 
+    @if(session('error'))
+        <div class="error-message">{{ session('error') }}</div>
+    @endif
 
-    {{-- Booking Statistics --}}
-
-    <div class="tickets-grid">
+    <div class="tickets-grid metric-grid">
 
         <div class="ticket-card">
             <h3>Total Bookings</h3>
@@ -50,33 +52,16 @@
 
     </div>
 
-
-    {{-- Status Filter --}}
-
-    <form method="GET"
-          action="{{ route('visitor.my-bookings.index') }}">
+    <form method="GET" action="{{ route('visitor.my-bookings.index') }}">
 
         <label for="status">Filter by Status</label>
 
-        <select name="status" id="status"
-                onchange="this.form.submit()">
+        <select name="status" id="status" onchange="this.form.submit()">
 
-            @foreach([
-                'all',
-                'pending',
-                'confirmed',
-                'waiting',
-                'inside',
-                'completed',
-                'cancelled',
-                'absent'
-            ] as $item)
+            @foreach(['all', 'pending', 'confirmed', 'waiting', 'inside', 'completed', 'cancelled', 'absent'] as $item)
 
-                <option value="{{ $item }}"
-                        @selected($status === $item)>
-
+                <option value="{{ $item }}" @selected($status === $item)>
                     {{ ucfirst($item) }}
-
                 </option>
 
             @endforeach
@@ -84,9 +69,6 @@
         </select>
 
     </form>
-
-
-    {{-- Bookings List --}}
 
     @forelse($bookings as $booking)
 
@@ -103,13 +85,9 @@
                 <strong>Visit Date:</strong>
 
                 @if($booking->timeSlot)
-
                     {{ \Carbon\Carbon::parse($booking->timeSlot->start_at)->format('d M Y') }}
-
                 @else
-
                     Unavailable
-
                 @endif
             </p>
 
@@ -123,37 +101,23 @@
                 {{ number_format($booking->total_price, 3) }} JOD
             </p>
 
-
-            {{-- View Details --}}
-
             <a href="{{ route('visitor.my-bookings.show', $booking->id) }}"
                class="booking-back">
-
                 View Details
-
             </a>
-
-
-            {{-- Continue Payment --}}
 
             @if($booking->status === 'pending'
                 && $booking->payment_expires_at
                 && $booking->payment_expires_at->gte(now()->addMinutes(31)))
 
                 <a href="{{ route('visitor.booking.checkout', $booking->id) }}"
-                   class="booking-back">
-
+                   class="booking-btn">
                     Continue Payment
-
                 </a>
 
             @endif
 
-
-            {{-- Cancel Booking --}}
-
-            @if($booking->status === 'pending'
-                && $booking->payments->isEmpty())
+            @if($booking->status === 'pending' && $booking->payments->isEmpty())
 
                 <form method="POST"
                       action="{{ route('visitor.my-bookings.cancel', $booking->id) }}"
@@ -162,7 +126,7 @@
                     @csrf
                     @method('PATCH')
 
-                    <button type="submit" class="booking-btn">
+                    <button type="submit" class="btn danger">
                         Cancel Booking
                     </button>
 
@@ -178,26 +142,19 @@
 
             <p>No bookings found.</p>
 
-            <a href="{{ route('visitor.booking.index') }}"
-               class="booking-back">
-
+            <a href="{{ route('visitor.booking.index') }}" class="booking-btn">
                 Book a Visit
-
             </a>
 
         </div>
 
     @endforelse
 
-
-    {{-- Pagination --}}
-
     <div class="pagination-container">
-
-        {{ $bookings->links() }}
-
+        {{ $bookings->links('components.pagination.visitor') }}
     </div>
 
 </div>
 
 @endsection
+

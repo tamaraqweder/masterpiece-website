@@ -2,6 +2,10 @@
 
 @section('title', 'Home')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/visitor/home.css') }}">
+@endpush
+
 @section('content')
 
 <!-- Hero -->
@@ -10,34 +14,55 @@
 
     <div class="hero-copy">
 
+        <span class="eyebrow"
+              data-en="Your adventure starts here"
+              data-ar="مغامرتك تبدأ هنا">
+            Your adventure starts here
+        </span>
+
         <h1>
+
             <span data-en="Hi" data-ar="مرحبًا">Hi</span>
+
             {{ ucfirst($user->name) }},
 
             <span class="hero-title"
-                  data-en="a world of discovery is waiting for you."
+                  data-en="A world of discovery awaits."
                   data-ar="عالم من الاكتشافات بانتظارك.">
-                a world of discovery is waiting for you.
+
+                A world of discovery awaits.
+
             </span>
+
         </h1>
 
-        <p data-en="Play, learn and explore together. Pick a time, plan your visit and let the little ones collect stamps along the way."
-           data-ar="العب وتعلم واستكشف معنا. اختر موعد زيارتك ودع أطفالك يجمعون الأختام خلال مغامراتهم.">
-            Play, learn and explore together. Pick a time,
-            plan your visit and let the little ones collect
-            stamps along the way.
+        <p data-en="Play, learn and explore together. Plan your museum visit and discover new adventures with your little explorers."
+           data-ar="العب وتعلم واستكشف معنا. خطط لزيارتك واكتشف مغامرات جديدة مع مستكشفيك الصغار.">
+
+            Play, learn and explore together.
+            Plan your museum visit and discover new
+            adventures with your little explorers.
+
         </p>
 
         <div class="hero-actions">
 
-            <a href="{{ route('visitor.booking.index') }}" class="btn primary"
-               data-en="Book your visit" data-ar="احجز زيارتك">
+            <a href="{{ route('visitor.booking.index') }}"
+               class="btn primary"
+               data-en="Book your visit"
+               data-ar="احجز زيارتك">
+
                 Book your visit
+
             </a>
 
-            <a href="#passports" class="btn ghost"
-               data-en="Open the passport" data-ar="افتح الجواز">
-                Open the passport
+            <a href="{{ route('visitor.passports.index') }}"
+               class="btn ghost"
+               data-en="Adventure Passport"
+               data-ar="جواز المغامرات">
+
+                Adventure Passport
+
             </a>
 
         </div>
@@ -51,14 +76,12 @@
         <img src="{{ asset('landing/images/museum.png') }}"
              alt="Children's Museum Jordan">
 
-      
-
     </div>
 
 </section>
 
 
-<!-- Booking Section -->
+<!-- Your Next Visit -->
 
 <section class="visit wrap" id="my-bookings">
 
@@ -66,14 +89,19 @@
 
         <div class="tk-side">
 
-            <h2 class="section-title">
+            <span class="eyebrow"
+                  data-en="Your ticket"
+                  data-ar="تذكرتك">
 
-                <span class="section-icon">🎟️</span>
+                Your ticket
 
-                <span data-en="Your next visit"
-                      data-ar="زيارتك القادمة">
-                    Your next visit
-                </span>
+            </span>
+
+            <h2 class="section-title"
+                data-en="Your next visit"
+                data-ar="زيارتك القادمة">
+
+                Your next visit
 
             </h2>
 
@@ -83,19 +111,42 @@
 
                     <div class="tk-main">
 
+                        <small data-en="Booking number"
+                               data-ar="رقم الحجز">
+
+                            Booking number
+
+                        </small>
+
                         <b class="tk-no">
+
                             {{ $upcomingBooking->booking_number }}
+
                         </b>
 
                         <p>
+
                             {{ \Carbon\Carbon::parse($upcomingBooking->start_at)->format('D, d M Y') }}
+
                         </p>
 
                         <p>
+
                             {{ \Carbon\Carbon::parse($upcomingBooking->start_at)->format('h:i A') }}
+
                             -
+
                             {{ \Carbon\Carbon::parse($upcomingBooking->end_at)->format('h:i A') }}
+
                         </p>
+
+                        <span class="booking-status confirmed"
+                              data-en="Confirmed"
+                              data-ar="مؤكد">
+
+                            Confirmed
+
+                        </span>
 
                     </div>
 
@@ -103,11 +154,27 @@
 
                         <b>{{ $upcomingBooking->visitor_count }}</b>
 
-                        <small data-en="Visitors" data-ar="الزوار">
+                        <small data-en="Visitors"
+                               data-ar="الزوار">
+
                             Visitors
+
                         </small>
 
                     </div>
+
+                </div>
+
+                <div class="hero-actions">
+
+                    <a href="{{ route('visitor.my-bookings.index') }}"
+                       class="btn primary sm"
+                       data-en="View my bookings"
+                       data-ar="عرض حجوزاتي">
+
+                        View my bookings
+
+                    </a>
 
                 </div>
 
@@ -117,18 +184,24 @@
 
                     <b data-en="No upcoming visit"
                        data-ar="لا توجد زيارة قادمة">
+
                         No upcoming visit
+
                     </b>
 
                     <p data-en="Your next adventure starts here."
                        data-ar="مغامرتك القادمة تبدأ هنا.">
+
                         Your next adventure starts here.
+
                     </p>
 
                     <a href="{{ route('visitor.booking.index') }}"
-                       data-en="Plan your visit"
-                       data-ar="خطط لزيارتك">
+                       data-en="Plan your visit →"
+                       data-ar="خطط لزيارتك ←">
+
                         Plan your visit →
+
                     </a>
 
                 </div>
@@ -138,20 +211,17 @@
         </div>
 
 
-        <!-- Available Slots -->
+        <!-- Available Time Slots -->
 
         <div class="sl-side" id="available-slots">
 
             <div class="sl-top">
 
-                <h2 class="section-title">
+                <h2 class="section-title"
+                    data-en="Choose a time"
+                    data-ar="اختر موعدك">
 
-                    <span class="section-icon">📅</span>
-
-                    <span data-en="Choose a time"
-                          data-ar="اختر موعدك">
-                        Choose a time
-                    </span>
+                    Choose a time
 
                 </h2>
 
@@ -161,7 +231,9 @@
 
                     <span data-en="Open visits"
                           data-ar="مواعيد متاحة">
+
                         Open visits
+
                     </span>
 
                 </small>
@@ -182,15 +254,21 @@
                                     aria-pressed="{{ $loop->first ? 'true' : 'false' }}">
 
                                 <small>
+
                                     {{ \Carbon\Carbon::parse($slot->start_at)->format('D') }}
+
                                 </small>
 
                                 <b>
+
                                     {{ \Carbon\Carbon::parse($slot->start_at)->format('d') }}
+
                                 </b>
 
                                 <span>
+
                                     {{ \Carbon\Carbon::parse($slot->start_at)->format('M') }}
+
                                 </span>
 
                             </button>
@@ -208,13 +286,19 @@
                                  @if(!$loop->first) hidden @endif>
 
                                 <b>
-                                    {{ \Carbon\Carbon::parse($slot->start_at)->format('D, d M') }}
+
+                                    {{ \Carbon\Carbon::parse($slot->start_at)->format('D, d M Y') }}
+
                                 </b>
 
                                 <p>
+
                                     {{ \Carbon\Carbon::parse($slot->start_at)->format('h:i A') }}
+
                                     -
+
                                     {{ \Carbon\Carbon::parse($slot->end_at)->format('h:i A') }}
+
                                 </p>
 
                                 <p class="places">
@@ -223,7 +307,9 @@
 
                                     <span data-en="Places left"
                                           data-ar="أماكن متبقية">
+
                                         Places left
+
                                     </span>
 
                                 </p>
@@ -232,7 +318,9 @@
                                    class="btn primary"
                                    data-en="Book this visit"
                                    data-ar="احجز هذه الزيارة">
+
                                     Book this visit
+
                                 </a>
 
                             </div>
@@ -248,7 +336,9 @@
                 <div class="empty-state"
                      data-en="No available visits right now."
                      data-ar="لا توجد مواعيد متاحة حاليًا.">
+
                     No available visits right now.
+
                 </div>
 
             @endif
@@ -260,26 +350,33 @@
 </section>
 
 
-<!-- Campaigns -->
+<!-- Museum Campaigns -->
 
 <section class="campaigns wrap" id="campaigns">
 
     <div class="sec-h">
 
-        <h2 class="section-title">
+        <span class="eyebrow"
+              data-en="Discover something new"
+              data-ar="اكتشف شيئًا جديدًا">
 
-            <span class="section-icon">📣</span>
+            Discover something new
 
-            <span data-en="What's happening at the museum"
-                  data-ar="فعاليات المتحف">
-                What's happening at the museum
-            </span>
+        </span>
+
+        <h2 class="t-2"
+            data-en="What's happening at the museum?"
+            data-ar="ماذا يحدث في المتحف؟">
+
+            What's happening at the museum?
 
         </h2>
 
         <p data-en="Workshops, special events and new adventures."
            data-ar="ورش عمل وفعاليات خاصة ومغامرات جديدة.">
+
             Workshops, special events and new adventures.
+
         </p>
 
     </div>
@@ -292,10 +389,11 @@
 
                 <div class="campaign-poster">
 
-    <img src="{{ asset('storage/' . $campaign->poster_image) }}"
-         alt="{{ $campaign->title }}">
+                    <img src="{{ asset('storage/' . $campaign->poster_image) }}"
+                         alt="{{ $campaign->title }}"
+                         loading="lazy">
 
-</div>
+                </div>
 
                 <div class="campaign-content">
 
@@ -325,10 +423,15 @@
 
         @empty
 
-            <div class="empty-state"
-                 data-en="New adventures are coming soon."
-                 data-ar="مغامرات جديدة قريبًا.">
-                New adventures are coming soon.
+            <div class="empty-state">
+
+                <h3 data-en="New adventures are coming soon."
+                    data-ar="مغامرات جديدة قريبًا.">
+
+                    New adventures are coming soon.
+
+                </h3>
+
             </div>
 
         @endforelse
@@ -350,29 +453,50 @@
 
                 <b>CMJ Q</b>
 
-                <svg viewBox="0 0 64 64" fill="none"
-                     stroke="currentColor" stroke-width="2">
+                <svg viewBox="0 0 64 64"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2">
 
                     <circle cx="32" cy="32" r="25"/>
+
                     <ellipse cx="32" cy="32" rx="12" ry="25"/>
+
                     <path d="M7 32H57M12 18H52M12 46H52"/>
 
                 </svg>
 
-                <strong>Adventure Passport</strong>
+                <strong data-en="Adventure Passport"
+                        data-ar="جواز المغامرات">
+
+                    Adventure Passport
+
+                </strong>
 
             </div>
 
             <div class="passport-copy">
 
+                <span class="eyebrow"
+                      data-en="Little explorers"
+                      data-ar="المستكشفون الصغار">
+
+                    Little explorers
+
+                </span>
+
                 <h2 data-en="The Adventure Passport"
                     data-ar="جواز المغامرات">
+
                     The Adventure Passport
+
                 </h2>
 
                 <p data-en="Little explorers, big achievements."
                    data-ar="مستكشفون صغار، إنجازات كبيرة.">
+
                     Little explorers, big achievements.
+
                 </p>
 
                 <div class="passport-rule">
@@ -381,7 +505,9 @@
 
                     <small data-en="Points accumulate and are never spent."
                            data-ar="النقاط تتراكم ولا يتم خصمها.">
+
                         Points accumulate and are never spent.
+
                     </small>
 
                 </div>
@@ -392,8 +518,23 @@
 
                     <small data-en="Rewards are earned automatically."
                            data-ar="يتم اكتساب المكافآت تلقائيًا.">
+
                         Rewards are earned automatically.
+
                     </small>
+
+                </div>
+
+                <div class="hero-actions">
+
+                    <a href="{{ route('visitor.passports.index') }}"
+                       class="btn primary sm"
+                       data-en="Open passport"
+                       data-ar="افتح الجواز">
+
+                        Open passport
+
+                    </a>
 
                 </div>
 
@@ -402,7 +543,7 @@
         </div>
 
 
-        <!-- Open Passport -->
+        <!-- Passport Book -->
 
         <div class="passport-book" id="rewards">
 
@@ -410,19 +551,26 @@
 
                 <h3 data-en="Explorer family"
                     data-ar="عائلة المستكشفين">
+
                     Explorer family
+
                 </h3>
 
                 <div class="passport-holder">
 
                     <span class="parent-avatar">
+
                         {{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}
+
                     </span>
 
                     <div>
 
-                        <small data-en="Parent" data-ar="ولي الأمر">
+                        <small data-en="Parent"
+                               data-ar="ولي الأمر">
+
                             Parent
+
                         </small>
 
                         <b>{{ $user->name }}</b>
@@ -437,7 +585,9 @@
 
                         <span class="child-avatar"
                               title="{{ $child->name }}">
+
                             {{ mb_substr($child->name, 0, 1) }}
+
                         </span>
 
                     @endforeach
@@ -446,8 +596,11 @@
 
                         {{ $totalChildren }}
 
-                        <span data-en="Children" data-ar="الأطفال">
+                        <span data-en="Children"
+                              data-ar="الأطفال">
+
                             Children
+
                         </span>
 
                     </small>
@@ -464,7 +617,9 @@
 
                         <small data-en="Total points"
                                data-ar="مجموع النقاط">
+
                             Total points
+
                         </small>
 
                     </div>
@@ -473,17 +628,24 @@
 
             </div>
 
+
+            <!-- Reward Stamps -->
+
             <div class="passport-page rewards-page">
 
                 <h3>
 
                     <span data-en="Reward stamps"
                           data-ar="أختام المكافآت">
+
                         Reward stamps
+
                     </span>
 
                     <span class="reward-count">
+
                         {{ $totalRewards }}
+
                     </span>
 
                 </h3>
@@ -495,8 +657,11 @@
                         @if($i < $totalRewards)
 
                             <div class="stamp earned">
+
                                 <span>★</span>
+
                                 <small>CMJ Q</small>
+
                             </div>
 
                         @else
@@ -517,7 +682,9 @@
 
                         <small data-en="Ready to collect"
                                data-ar="جاهزة للاستلام">
+
                             Ready to collect
+
                         </small>
 
                     </div>
@@ -528,10 +695,25 @@
 
                         <small data-en="Collected"
                                data-ar="تم استلامها">
+
                             Collected
+
                         </small>
 
                     </div>
+
+                </div>
+
+                <div class="hero-actions">
+
+                    <a href="{{ route('visitor.rewards.index') }}"
+                       class="btn ghost sm"
+                       data-en="My rewards"
+                       data-ar="مكافآتي">
+
+                        My rewards
+
+                    </a>
 
                 </div>
 

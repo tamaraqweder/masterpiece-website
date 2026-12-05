@@ -1,10 +1,16 @@
+﻿
 @extends('layouts.visitor')
 
 @section('title', 'My Rewards')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/visitor/remaining-base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/visitor/rewards.css') }}">
+@endpush
+
 @section('content')
 
-<div class="booking-container">
+<div class="booking-container visitor-page rewards-page">
 
     <h1>My Rewards</h1>
 
@@ -15,7 +21,7 @@
 
     {{-- Statistics --}}
 
-    <div class="tickets-grid">
+    <div class="tickets-grid metric-grid">
 
         <div class="booking-card">
             <h3>Total Points</h3>
@@ -38,7 +44,6 @@
         </div>
 
     </div>
-
 
     {{-- Children's Progress --}}
 
@@ -105,7 +110,6 @@
 
     </div>
 
-
     {{-- Earned Rewards --}}
 
     <h2>My Rewards Collection</h2>
@@ -118,11 +122,9 @@
 
                 @if($childReward->reward?->image)
 
-                    <img
-                        src="{{ asset('storage/' . $childReward->reward->image) }}"
-                        alt="{{ $childReward->reward->name }}"
-                        style="width: 120px; height: 120px; object-fit: contain;"
-                    >
+                    <img src="{{ asset('storage/' . $childReward->reward->image) }}"
+                         alt="{{ $childReward->reward->name }}"
+                         style="width: 120px; height: 120px; object-fit: contain;">
 
                 @endif
 
@@ -130,9 +132,7 @@
                     {{ $childReward->reward?->name ?? 'Reward' }}
                 </h3>
 
-                <p>
-                    {{ $childReward->reward?->description }}
-                </p>
+                <p>{{ $childReward->reward?->description }}</p>
 
                 <p>
                     Child: {{ $childReward->childPassport?->name }}
@@ -152,13 +152,13 @@
 
                 @if($childReward->status === 'earned')
 
-                    <strong style="color: #d97706;">
+                    <strong style="color: var(--sun-ink);">
                         Earned
                     </strong>
 
                 @elseif($childReward->status === 'received')
 
-                    <strong style="color: green;">
+                    <strong class="status-text">
                         Received
                     </strong>
 
@@ -174,8 +174,11 @@
 
     </div>
 
-    {{ $childRewards->links() }}
+    <div class="pagination-container">
+        {{ $childRewards->links('components.pagination.visitor') }}
+    </div>
 
 </div>
 
 @endsection
+
