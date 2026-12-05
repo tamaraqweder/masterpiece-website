@@ -27,7 +27,7 @@ use App\Http\Controllers\Visitor\MyRewardController;
 
 use App\Http\Controllers\Visitor\MyReviewController;
 use App\Http\Controllers\Visitor\NotificationController;
-
+use App\Http\Controllers\Visitor\ProfileController as VisitorProfileController;
 
 // Landing Page
 
@@ -357,6 +357,16 @@ Route::patch('/notifications/read-all', [NotificationController::class, 'markAll
 
 Route::patch('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])
     ->name('notifications.read');
+    // Visitor Profile
+
+Route::get('/profile', [VisitorProfileController::class, 'index'])
+    ->name('profile.index');
+
+Route::put('/profile', [VisitorProfileController::class, 'update'])
+    ->name('profile.update');
+
+Route::put('/profile/password', [VisitorProfileController::class, 'updatePassword'])
+    ->name('profile.password');
 
     });
 
