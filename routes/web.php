@@ -17,7 +17,9 @@ use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\CampaignLinkController;
 use App\Http\Controllers\Visitor\HomeController as VisitorHomeController;
+use App\Http\Controllers\Visitor\BookingController as VisitorBookingController;
 use App\Http\Controllers\Staff\DashboardController as StaffDashboardController;
+use App\Http\Controllers\StripeWebhookController;
 
 
 // Landing Page
@@ -90,7 +92,6 @@ Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
-
 
         // Dashboard
 
@@ -262,6 +263,30 @@ Route::middleware(['auth', 'visitor'])
         Route::get('/home', [VisitorHomeController::class, 'index'])
             ->name('home');
 
+
+        // Book a Visit
+
+        Route::get('/booking', [VisitorBookingController::class, 'index'])
+            ->name('booking.index');
+
+        Route::post('/booking/summary', [VisitorBookingController::class, 'summary'])
+            ->name('booking.summary');
+
+        Route::post('/booking', [VisitorBookingController::class, 'store'])
+            ->name('booking.store');
+
+        Route::get('/booking/{id}/checkout', [VisitorBookingController::class, 'checkout'])
+            ->name('booking.checkout');
+
+        Route::post('/booking/{id}/pay', [VisitorBookingController::class, 'pay'])
+            ->name('booking.pay');
+
+        Route::get('/booking/{id}/success', [VisitorBookingController::class, 'success'])
+            ->name('booking.success');
+
+        Route::get('/booking/{id}/qr-code', [VisitorBookingController::class, 'generateQrCode'])
+            ->name('booking.qr-code');
+
     });
 
 
@@ -284,3 +309,9 @@ Route::middleware(['auth', 'staff'])
 
 Route::get('/campaign/{code}', [CampaignLinkController::class, 'show'])
     ->name('campaign.public');
+
+
+// Stripe Webhook
+
+Route::post('/stripe/webhook', [StripeWebhookController::class, 'webhook'])
+    ->name('stripe.webhook');

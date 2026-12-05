@@ -28,6 +28,13 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
 
+        // Stripe Webhook CSRF Exception
+
+        $middleware->validateCsrfTokens([
+            'stripe/webhook',
+        ]);
+
+
         // Unauthenticated Users
 
         $middleware->redirectGuestsTo(function (Request $request) {

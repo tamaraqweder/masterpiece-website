@@ -1,0 +1,137 @@
+<?php
+
+namespace App\Console\Commands;
+
+use Illuminate\Console\Command;
+use App\Models\Booking;
+use App\Models\TimeSlot;
+use App\Http\Controllers\StripeWebhookController;
+use Illuminate\Support\Facades\DB;
+use Stripe\StripeClient;
+
+class ExpirePendingBookings extends Command
+{
+    protected $signature = 'app:expire-pending-bookings';
+
+    protected $description = 'Cancel expired unpaid bookings';
+
+    public function handle()
+    {
+        $bookings = Booking::where('status', 'pending')
+            ->wherePast('payment_expires_at')
+            ->get();
+
+        foreach ($bookings as $booking) {
+
+            try {
+
+                DB::transaction(function () use ($booking) {
+
+                    TimeSlot::where('id', $booking->time_slot_id)
+                        ->lockForUpdate()
+                        ->firstOrFail();
+
+                    $booking = Booking::lockForUpdate()
+                        ->findOrFail($booking->id);
+
+                    if ($booking->status !== 'pending' ||
+                        !$booking->payment_expires_at->isPast()) {
+
+                        return;
+                    }
+
+                    $payment = $booking->payments()->first();
+
+                    if (!$payment) {
+
+                        $this->cancelBooking($booking);
+
+                        return;
+                    }
+
+                    $stripe = new StripeClient(
+                        config('services.stripe.secret')
+                    );
+
+                    $sessions = $stripe->checkout->sessions->all([
+                        'created' => [
+                            'gte' => $booking->created_at->timestamp,
+                        ],
+                        'limit' => 100,
+                    ]);
+
+                    $found = false;
+                    $allExpired = true;
+
+                    foreach ($sessions->autoPagingIterator() as $session) {
+
+                        if (($session->metadata->booking_id ?? null)
+                            != $booking->id) {
+
+                            continue;
+                        }
+
+                        $found = true;
+
+                        if ($session->payment_status === 'paid') {
+
+                            app(StripeWebhookController::class)
+                                ->confirmPayment($session);
+
+                            return;
+                        }
+
+                        if ($session->status !== 'expired' ||
+                            $session->payment_status !== 'unpaid') {
+
+                            $allExpired = false;
+                        }
+                    }
+
+                    if ($found && $allExpired &&
+                        $payment->status !== 'paid') {
+
+                        $payment->update([
+                            'status' => 'cancelled',
+                        ]);
+
+                        $this->cancelBooking($booking);
+
+                    } else {
+
+                        $this->warn(
+                            'Payment requires checking: ' . $booking->id
+                        );
+                    }
+                });
+
+            } catch (\Exception $e) {
+
+                report($e);
+
+                $this->error(
+                    'Could not check booking: ' . $booking->id
+                );
+            }
+        }
+
+        $this->info('Expired bookings checked.');
+
+        return self::SUCCESS;
+    }
+
+
+    // Cancel unpaid booking
+
+    private function cancelBooking($booking)
+    {
+        $booking->update([
+            'status' => 'cancelled',
+            'cancellation_time' => now(),
+        ]);
+
+        $this->info(
+            'Booking cancelled: ' . $booking->id
+        );
+    }
+}

@@ -1,0 +1,291 @@
+.booking-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+.booking-container h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.booking-container h2 {
+    font-size: 22px;
+    margin: 30px 0 20px;
+}
+
+.slots-grid,
+.tickets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.slot-card,
+.ticket-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.slot-card {
+    cursor: pointer;
+}
+
+.slot-card:has(input:checked) {
+    border-color: #16a34a;
+    background: #f0fdf4;
+}
+
+.slot-card h3,
+.ticket-card h3 {
+    margin: 12px 0;
+    font-size: 18px;
+}
+
+.slot-card p,
+.ticket-card p {
+    color: #64748b;
+    margin: 10px 0;
+}
+
+.slot-card span {
+    color: #16a34a;
+    font-size: 14px;
+}
+
+.ticket-card strong {
+    display: block;
+    margin: 15px 0;
+    font-size: 20px;
+}
+
+.ticket-card label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.ticket-card input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.booking-btn {
+    display: block;
+    margin-top: 30px;
+    margin-left: auto;
+    background: #15803d;
+    color: white;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.booking-btn:hover {
+    background: #166534;
+}
+
+.booking-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.error-message {
+    background: #fef2f2;
+    color: #b91c1c;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+/* Booking Details */
+
+.booking-details {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 30px;
+    margin-top: 25px;
+}
+
+.booking-details p {
+    margin: 15px 0;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* Booking Table */
+
+.booking-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.booking-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.booking-table th,
+.booking-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.booking-table th {
+    background: #f8fafc;
+}
+
+.booking-total {
+    text-align: right;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 25px;
+    color: #15803d;
+}
+
+
+/* Buttons */
+
+.booking-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.booking-actions .booking-btn {
+    margin-top: 0;
+}
+
+.booking-back {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #334155;
+}
+
+.booking-back:hover {
+    background: #f1f5f9;
+}
+
+
+/* Booking Notice */
+
+.booking-notice {
+    background: #fffbeb;
+    color: #92400e;
+    padding: 20px;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.booking-notice p {
+    margin-top: 10px;
+}
+
+
+/* Booking Status */
+
+.booking-status {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.booking-status.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+
+/* Payment Result */
+
+.result-card {
+    max-width: 700px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.result-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    margin: 0 auto 25px;
+}
+
+.success-icon {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.pending-icon {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.result-details {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 25px 0;
+    text-align: left;
+}
+
+
+/* QR Code */
+
+.qr-container {
+    margin: 30px 0;
+}
+
+.qr-container img {
+    width: 220px;
+    max-width: 100%;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .booking-container {
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    .booking-details {
+        padding: 18px;
+    }
+
+    .booking-table th,
+    .booking-table td {
+        padding: 10px;
+    }
+
+    .booking-total {
+        font-size: 20px;
+    }
+}

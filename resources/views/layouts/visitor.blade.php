@@ -23,6 +23,8 @@
 
     @stack('styles')
 
+    <link rel="stylesheet" href="{{ asset('css/visitor/booking.css') }}">
+
 </head>
 
 <body class="visitor-body">

@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Stripe\StripeClient;
+use Endroid\QrCode\QrCode;
+use Endroid\QrCode\Writer\SvgWriter;
 
 class BookingController extends Controller
 {
@@ -50,22 +52,13 @@ class BookingController extends Controller
     private function getRemainingCapacity($slot)
     {
         $bookedVisitors = Booking::where('time_slot_id', $slot->id)
-            ->where(function ($query) {
-
-                $query->whereIn('status', [
-                    'confirmed',
-                    'waiting',
-                    'inside',
-                    'completed'
-                ])
-                ->orWhere(function ($query) {
-
-                    $query->where('status', 'pending')
-                        ->whereFuture('payment_expires_at');
-
-                });
-
-            })
+            ->whereIn('status', [
+                'pending',
+                'confirmed',
+                'waiting',
+                'inside',
+                'completed'
+            ])
             ->sum('visitor_count');
 
         return max(0, $slot->capacity - $bookedVisitors);
@@ -233,77 +226,41 @@ class BookingController extends Controller
 
     // 6. Stripe payment
 
-    public function pay($id)
-    {
+    // 6. Stripe payment
+
+public function pay($id)
+{
+    $booking = DB::transaction(function () use ($id) {
+
         $booking = Booking::where('id', $id)
             ->where('user_id', Auth::id())
+            ->firstOrFail();
+
+        TimeSlot::where('id', $booking->time_slot_id)
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        $booking = Booking::where('id', $id)
             ->where('status', 'pending')
             ->whereFuture('payment_expires_at')
+            ->lockForUpdate()
             ->firstOrFail();
 
         if ($booking->payment_expires_at->lt(now()->addMinutes(31))) {
 
-            return back()->with(
-                'error',
-                'Please create a new booking.'
-            );
+            throw ValidationException::withMessages([
+                'payment' => 'Please create a new booking.'
+            ]);
         }
 
         $amount = (int) round($booking->total_price * 1000);
 
         if ($amount <= 0 || $amount % 10 !== 0) {
 
-            return back()->with(
-                'error',
-                'Invalid payment amount.'
-            );
+            throw ValidationException::withMessages([
+                'payment' => 'Invalid payment amount.'
+            ]);
         }
-
-        $stripe = new StripeClient(
-            config('services.stripe.secret')
-        );
-
-        $session = $stripe->checkout->sessions->create([
-
-            'payment_method_types' => ['card'],
-
-            'line_items' => [
-                [
-                    'price_data' => [
-                        'currency' => 'jod',
-
-                        'product_data' => [
-                            'name' => 'CMJ Museum Visit',
-                        ],
-
-                        'unit_amount' => $amount,
-                    ],
-
-                    'quantity' => 1,
-                ],
-            ],
-
-            'mode' => 'payment',
-
-            'expires_at' => $booking->payment_expires_at->timestamp,
-
-            'metadata' => [
-                'booking_id' => $booking->id,
-            ],
-
-            'success_url' => route(
-                'visitor.booking.success',
-                $booking->id
-            ),
-
-            'cancel_url' => route(
-                'visitor.booking.checkout',
-                $booking->id
-            ),
-
-        ], [
-            'idempotency_key' => 'booking-' . $booking->id,
-        ]);
 
         Payment::firstOrCreate(
             ['booking_id' => $booking->id],
@@ -314,15 +271,100 @@ class BookingController extends Controller
             ]
         );
 
-        return redirect()->away($session->url);
-    }
-      public function success($id)
-{
-    $booking = Booking::where('id', $id)
-        ->where('user_id', Auth::id())
-        ->with(['timeSlot', 'bookingTickets.ticketType', 'payments'])
-        ->firstOrFail();
+        return $booking;
+    });
 
-    return view('visitor.booking.success', compact('booking'));
+    $amount = (int) round($booking->total_price * 1000);
+
+    $stripe = new StripeClient(
+        config('services.stripe.secret')
+    );
+
+    $session = $stripe->checkout->sessions->create([
+
+'allowed_payment_method_types' => ['card'],
+        'line_items' => [
+            [
+                'price_data' => [
+                    'currency' => 'jod',
+
+                    'product_data' => [
+                        'name' => 'CMJ Museum Visit',
+                    ],
+
+                    'unit_amount' => $amount,
+                ],
+
+                'quantity' => 1,
+            ],
+        ],
+
+        'mode' => 'payment',
+
+        'expires_at' => $booking->payment_expires_at->timestamp,
+
+        'metadata' => [
+            'booking_id' => $booking->id,
+        ],
+
+        'success_url' => route(
+            'visitor.booking.success',
+            $booking->id
+        ),
+
+        'cancel_url' => route(
+            'visitor.booking.checkout',
+            $booking->id
+        ),
+
+    ], [
+        'idempotency_key' => 'booking-' . $booking->id,
+    ]);
+
+    return redirect()->away($session->url);
 }
+
+    // 7. Display payment result
+
+    public function success($id)
+    {
+        $booking = Booking::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->with([
+                'timeSlot',
+                'bookingTickets.ticketType',
+                'payments'
+            ])
+            ->firstOrFail();
+
+        return view('visitor.booking.success', compact('booking'));
+    }
+
+
+    // 8. Generate QR Code
+
+    public function generateQrCode($id)
+    {
+        $booking = Booking::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->whereIn('status', [
+                'confirmed',
+                'waiting',
+                'inside'
+            ])
+            ->whereNotNull('qr_code_token')
+            ->firstOrFail();
+
+        $qrCode = new QrCode(
+            data: $booking->qr_code_token
+        );
+
+        $writer = new SvgWriter();
+
+        $result = $writer->write($qrCode);
+
+        return response($result->getString())
+            ->header('Content-Type', 'image/svg+xml')
+            ->header('Cache-Control', 'private, no-store');
+    }
 }
