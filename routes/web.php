@@ -25,6 +25,8 @@ use App\Http\Controllers\Visitor\PassportController;
 use App\Http\Controllers\Visitor\ChallengeController;
 use App\Http\Controllers\Visitor\MyRewardController;
 
+use App\Http\Controllers\Visitor\MyReviewController;
+
 
 // Landing Page
 
@@ -335,6 +337,14 @@ Route::middleware(['auth', 'visitor'])
 
         Route::get('/rewards', [MyRewardController::class, 'index'])
             ->name('rewards.index');
+
+            // My Reviews
+
+Route::get('/reviews', [MyReviewController::class, 'index'])
+    ->name('reviews.index');
+
+Route::post('/reviews', [MyReviewController::class, 'store'])
+    ->name('reviews.store');
 
     });
 

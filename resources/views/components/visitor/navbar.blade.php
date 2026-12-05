@@ -56,6 +56,15 @@
                 My Rewards
             </a>
 
+            <a href="{{ route('visitor.reviews.index') }}"
+   class="{{ request()->routeIs('visitor.reviews.*') ? 'on' : '' }}"
+   data-en="My Reviews"
+   data-ar="تقييماتي">
+
+    My Reviews
+
+</a>
+
         </nav>
 
 
