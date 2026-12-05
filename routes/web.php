@@ -21,6 +21,8 @@ use App\Http\Controllers\Visitor\BookingController as VisitorBookingController;
 use App\Http\Controllers\Staff\DashboardController as StaffDashboardController;
 use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\Visitor\MyBookingController;
+use App\Http\Controllers\Visitor\PassportController;
+use App\Http\Controllers\Visitor\ChallengeController;
 
 
 // Landing Page
@@ -298,6 +300,32 @@ Route::get('/my-bookings/{id}', [MyBookingController::class, 'show'])
 
 Route::patch('/my-bookings/{id}/cancel', [MyBookingController::class, 'cancel'])
     ->name('my-bookings.cancel');
+
+    // Adventure Passport
+
+Route::get('/passports', [PassportController::class, 'index'])
+    ->name('passports.index');
+
+Route::post('/passports', [PassportController::class, 'store'])
+    ->name('passports.store');
+
+Route::get('/passports/{id}', [PassportController::class, 'show'])
+    ->name('passports.show');
+
+Route::put('/passports/{id}', [PassportController::class, 'update'])
+    ->name('passports.update');
+
+Route::delete('/passports/{id}', [PassportController::class, 'destroy'])
+    ->name('passports.destroy');
+
+
+// AI Challenges
+
+Route::post('/passports/{id}/challenges', [ChallengeController::class, 'generate'])
+    ->name('challenges.generate');
+
+Route::post('/passports/{id}/challenges/{challengeId}/answer', [ChallengeController::class, 'answer'])
+    ->name('challenges.answer');
 
     });
 

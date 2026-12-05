@@ -30,7 +30,7 @@
 
         <nav>
 
-            <a href="{{ route('visitor.home') }}#my-bookings"
+            <a href="{{ route('visitor.my-bookings.index') }}"
                data-en="My Bookings"
                data-ar="حجوزاتي">
 
@@ -38,7 +38,7 @@
 
             </a>
 
-            <a href="{{ route('visitor.home') }}#passports"
+            <a href="{{ route('visitor.passports.index') }}"
                data-en="Adventure Passport"
                data-ar="جواز المغامرات">
 

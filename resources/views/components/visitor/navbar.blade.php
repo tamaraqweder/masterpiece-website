@@ -29,19 +29,21 @@
         <nav class="nav-links" id="nav-links">
 
             <a href="{{ route('visitor.home') }}"
-               class="on"
+               class="{{ request()->routeIs('visitor.home') ? 'on' : '' }}"
                data-en="Home"
                data-ar="الرئيسية">
                 Home
             </a>
 
             <a href="{{ route('visitor.my-bookings.index') }}"
+               class="{{ request()->routeIs('visitor.my-bookings.*') ? 'on' : '' }}"
                data-en="My Bookings"
                data-ar="حجوزاتي">
                 My Bookings
             </a>
 
-            <a href="{{ route('visitor.home') }}#passports"
+            <a href="{{ route('visitor.passports.index') }}"
+               class="{{ request()->routeIs('visitor.passports.*') ? 'on' : '' }}"
                data-en="Adventure Passport"
                data-ar="جواز المغامرات">
                 Adventure Passport
