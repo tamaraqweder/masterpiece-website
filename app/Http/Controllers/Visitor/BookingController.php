@@ -1,0 +1,319 @@
+<?php
+
+namespace App\Http\Controllers\Visitor;
+
+use App\Http\Controllers\Controller;
+use App\Models\Booking;
+use App\Models\TimeSlot;
+use App\Models\TicketType;
+use App\Models\Payment;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+use Stripe\StripeClient;
+
+class BookingController extends Controller
+{
+    // 1. Display available time slots and tickets
+
+    public function index()
+    {
+        $timeSlots = TimeSlot::where('status', 'available')
+            ->whereFuture('start_at')
+            ->orderBy('start_at')
+            ->get();
+
+        foreach ($timeSlots as $slot) {
+
+            $slot->remaining_capacity =
+                $this->getRemainingCapacity($slot);
+        }
+
+        $timeSlots = $timeSlots
+            ->where('remaining_capacity', '>', 0)
+            ->values();
+
+        $ticketTypes = TicketType::where('is_active', true)
+            ->get();
+
+        return view('visitor.booking.index', compact(
+            'timeSlots',
+            'ticketTypes'
+        ));
+    }
+
+
+    // 2. Calculate remaining capacity
+
+    private function getRemainingCapacity($slot)
+    {
+        $bookedVisitors = Booking::where('time_slot_id', $slot->id)
+            ->where(function ($query) {
+
+                $query->whereIn('status', [
+                    'confirmed',
+                    'waiting',
+                    'inside',
+                    'completed'
+                ])
+                ->orWhere(function ($query) {
+
+                    $query->where('status', 'pending')
+                        ->whereFuture('payment_expires_at');
+
+                });
+
+            })
+            ->sum('visitor_count');
+
+        return max(0, $slot->capacity - $bookedVisitors);
+    }
+
+
+    // 3. Display booking summary
+
+    public function summary(Request $request)
+    {
+        $request->validate([
+            'time_slot_id' => 'required|integer',
+            'tickets' => 'required|array|min:1',
+            'tickets.*' => 'required|integer|min:0',
+        ]);
+
+        $slot = TimeSlot::where('id', $request->time_slot_id)
+            ->where('status', 'available')
+            ->whereFuture('start_at')
+            ->firstOrFail();
+
+        $visitorCount = array_sum($request->tickets);
+
+        if ($visitorCount == 0) {
+
+            return back()->with(
+                'error',
+                'Please select at least one ticket.'
+            );
+        }
+
+        if ($visitorCount > $this->getRemainingCapacity($slot)) {
+
+            return back()->with(
+                'error',
+                'Not enough available places.'
+            );
+        }
+
+        $totalPrice = 0;
+        $bookingTickets = [];
+
+        foreach ($request->tickets as $id => $quantity) {
+
+            if ($quantity == 0) {
+                continue;
+            }
+
+            $ticket = TicketType::where('is_active', true)
+                ->findOrFail($id);
+
+            $subtotal = round($ticket->price * $quantity, 3);
+
+            $totalPrice += $subtotal;
+
+            $bookingTickets[] = [
+                'ticket_type_id' => $ticket->id,
+                'name' => $ticket->name,
+                'quantity' => $quantity,
+                'unit_price' => $ticket->price,
+                'subtotal' => $subtotal,
+            ];
+        }
+
+        $totalPrice = round($totalPrice, 3);
+
+        return view('visitor.booking.summary', compact(
+            'slot',
+            'visitorCount',
+            'totalPrice',
+            'bookingTickets'
+        ));
+    }
+
+
+    // 4. Create pending booking
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'time_slot_id' => 'required|integer',
+            'tickets' => 'required|array|min:1',
+            'tickets.*' => 'required|integer|min:0',
+        ]);
+
+        $booking = DB::transaction(function () use ($request) {
+
+            $slot = TimeSlot::where('id', $request->time_slot_id)
+                ->where('status', 'available')
+                ->whereFuture('start_at')
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $visitorCount = array_sum($request->tickets);
+
+            if ($visitorCount == 0 ||
+                $visitorCount > $this->getRemainingCapacity($slot)) {
+
+                throw ValidationException::withMessages([
+                    'tickets' => 'Invalid number of tickets.'
+                ]);
+            }
+
+            $booking = Booking::create([
+                'user_id' => Auth::id(),
+                'time_slot_id' => $slot->id,
+                'booking_number' => 'CMJ-' . Str::uuid(),
+                'visitor_count' => $visitorCount,
+                'total_price' => 0,
+                'status' => 'pending',
+                'payment_expires_at' => now()->addMinutes(45),
+            ]);
+
+            $totalPrice = 0;
+
+            foreach ($request->tickets as $id => $quantity) {
+
+                if ($quantity == 0) {
+                    continue;
+                }
+
+                $ticket = TicketType::where('is_active', true)
+                    ->findOrFail($id);
+
+                $subtotal = round($ticket->price * $quantity, 3);
+
+                $booking->bookingTickets()->create([
+                    'ticket_type_id' => $ticket->id,
+                    'quantity' => $quantity,
+                    'unit_price' => $ticket->price,
+                    'subtotal' => $subtotal,
+                ]);
+
+                $totalPrice += $subtotal;
+            }
+
+            $booking->update([
+                'total_price' => round($totalPrice, 3)
+            ]);
+
+            return $booking;
+        });
+
+        return redirect()->route(
+            'visitor.booking.checkout',
+            $booking->id
+        );
+    }
+
+
+    // 5. Display checkout page
+
+    public function checkout($id)
+    {
+        $booking = Booking::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->where('status', 'pending')
+            ->whereFuture('payment_expires_at')
+            ->with(['timeSlot', 'bookingTickets.ticketType'])
+            ->firstOrFail();
+
+        return view('visitor.booking.checkout', compact('booking'));
+    }
+
+
+    // 6. Stripe payment
+
+    public function pay($id)
+    {
+        $booking = Booking::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->where('status', 'pending')
+            ->whereFuture('payment_expires_at')
+            ->firstOrFail();
+
+        if ($booking->payment_expires_at->lt(now()->addMinutes(31))) {
+
+            return back()->with(
+                'error',
+                'Please create a new booking.'
+            );
+        }
+
+        $amount = (int) round($booking->total_price * 1000);
+
+        if ($amount <= 0 || $amount % 10 !== 0) {
+
+            return back()->with(
+                'error',
+                'Invalid payment amount.'
+            );
+        }
+
+        $stripe = new StripeClient(
+            config('services.stripe.secret')
+        );
+
+        $session = $stripe->checkout->sessions->create([
+
+            'payment_method_types' => ['card'],
+
+            'line_items' => [
+                [
+                    'price_data' => [
+                        'currency' => 'jod',
+
+                        'product_data' => [
+                            'name' => 'CMJ Museum Visit',
+                        ],
+
+                        'unit_amount' => $amount,
+                    ],
+
+                    'quantity' => 1,
+                ],
+            ],
+
+            'mode' => 'payment',
+
+            'expires_at' => $booking->payment_expires_at->timestamp,
+
+            'metadata' => [
+                'booking_id' => $booking->id,
+            ],
+
+            'success_url' => route(
+                'visitor.booking.success',
+                $booking->id
+            ),
+
+            'cancel_url' => route(
+                'visitor.booking.checkout',
+                $booking->id
+            ),
+
+        ], [
+            'idempotency_key' => 'booking-' . $booking->id,
+        ]);
+
+        Payment::firstOrCreate(
+            ['booking_id' => $booking->id],
+            [
+                'amount' => $booking->total_price,
+                'currency' => 'JOD',
+                'status' => 'pending',
+            ]
+        );
+
+        return redirect()->away($session->url);
+    }
+}

@@ -18,6 +18,7 @@ class Booking extends Model
         'visitor_count',
         'total_price',
         'status',
+        'payment_expires_at',
         'check_in_time',
         'entry_time',
         'completion_time',
@@ -25,6 +26,7 @@ class Booking extends Model
     ];
 
     protected $casts = [
+        'payment_expires_at' => 'datetime',
         'check_in_time' => 'datetime',
         'entry_time' => 'datetime',
         'completion_time' => 'datetime',
