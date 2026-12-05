@@ -206,18 +206,36 @@ class BookingController extends Controller
 
                 $totalPrice += $subtotal;
             }
+$booking->update([
+    'total_price' => round($totalPrice, 3)
+]);
 
-            $booking->update([
-                'total_price' => round($totalPrice, 3)
-            ]);
+// Free booking
 
-            return $booking;
+if ($booking->total_price == 0) {
+
+    $booking->update([
+        'status' => 'confirmed',
+        'qr_code_token' => Str::random(64),
+        'payment_expires_at' => null,
+    ]);
+}
+
+return $booking;
         });
 
-        return redirect()->route(
-            'visitor.booking.checkout',
-            $booking->id
-        );
+      if ($booking->status === 'confirmed') {
+
+    return redirect()->route(
+        'visitor.booking.success',
+        $booking->id
+    );
+}
+
+return redirect()->route(
+    'visitor.booking.checkout',
+    $booking->id
+);
     }
 
 

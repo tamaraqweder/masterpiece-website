@@ -16,7 +16,15 @@
 
             <h1>Booking Confirmed!</h1>
 
-            <p>Your payment was completed successfully.</p>
+            @if($booking->total_price == 0)
+
+                <p>Your free booking has been confirmed successfully.</p>
+
+            @else
+
+                <p>Your payment was completed successfully.</p>
+
+            @endif
 
             <p>We look forward to welcoming you!</p>
 
