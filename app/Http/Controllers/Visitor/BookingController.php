@@ -316,4 +316,13 @@ class BookingController extends Controller
 
         return redirect()->away($session->url);
     }
+      public function success($id)
+{
+    $booking = Booking::where('id', $id)
+        ->where('user_id', Auth::id())
+        ->with(['timeSlot', 'bookingTickets.ticketType', 'payments'])
+        ->firstOrFail();
+
+    return view('visitor.booking.success', compact('booking'));
+}
 }
