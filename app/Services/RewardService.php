@@ -48,6 +48,16 @@ class RewardService
             ) {
                 $reward->decrement('quantity');
             }
+
+            // Send Reward Notification
+
+            app(NotificationService::class)->send(
+                $passport->parent_id,
+                'Reward Earned',
+                $passport->name . ' has earned a new reward: '
+                . $reward->name,
+                'reward'
+            );
         }
 
         $highestLevel = $passport->childRewards()

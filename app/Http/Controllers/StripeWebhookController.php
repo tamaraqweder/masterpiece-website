@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Booking;
 use App\Models\Payment;
 use App\Models\TimeSlot;
+use App\Services\NotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -100,6 +101,18 @@ class StripeWebhookController extends Controller
                     'status' => 'paid',
                     'paid_at' => now(),
                 ]);
+
+
+                // Payment Notification
+
+                app(NotificationService::class)->send(
+                    $booking->user_id,
+                    'Payment Successful',
+                    'Your payment of ' . $booking->total_price .
+                    ' JOD has been received successfully.',
+                    'payment',
+                    $booking->id
+                );
             }
 
             if ($booking->status === 'pending') {
@@ -108,6 +121,18 @@ class StripeWebhookController extends Controller
                     'status' => 'confirmed',
                     'qr_code_token' => Str::random(64),
                 ]);
+
+
+                // Booking Notification
+
+                app(NotificationService::class)->send(
+                    $booking->user_id,
+                    'Booking Confirmed',
+                    'Your museum booking has been confirmed. Booking number: '
+                    . $booking->booking_number,
+                    'booking',
+                    $booking->id
+                );
 
             } elseif ($booking->status === 'cancelled') {
 
