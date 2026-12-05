@@ -28,7 +28,32 @@ document.addEventListener('DOMContentLoaded', function () {
     const continueButton = document.getElementById('continue-booking');
 
 
+    // Current Website Language
+
+    function getLanguage() {
+
+        if (window.visitorLanguage) {
+
+            return window.visitorLanguage.get();
+
+        }
+
+        return document.documentElement.lang === 'ar'
+            ? 'ar'
+            : 'en';
+
+    }
+
+
+    // Update Booking Summary
+
     function updateSummary() {
+
+        const language = getLanguage();
+
+        const isArabic = language === 'ar';
+
+        const currency = isArabic ? 'د.أ' : 'JOD';
 
         let visitors = 0;
 
@@ -47,9 +72,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (selectedSlot) {
 
-            selectedDate.textContent = selectedSlot.dataset.date;
+            selectedDate.textContent = isArabic
+                ? selectedSlot.dataset.dateAr || selectedSlot.dataset.date
+                : selectedSlot.dataset.date;
 
-            selectedTime.textContent = selectedSlot.dataset.time;
+            selectedTime.textContent = isArabic
+                ? selectedSlot.dataset.timeAr || selectedSlot.dataset.time
+                : selectedSlot.dataset.time;
 
         } else {
 
@@ -93,6 +122,13 @@ document.addEventListener('DOMContentLoaded', function () {
             total += subtotal;
 
 
+            // Translate Ticket Name
+
+            const ticketName = isArabic
+                ? ticket.dataset.nameAr || ticket.dataset.name
+                : ticket.dataset.name;
+
+
             // Create Summary Row
 
             const row = document.createElement('div');
@@ -101,11 +137,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const name = document.createElement('span');
 
-            name.textContent = quantity + ' × ' + ticket.dataset.name;
+            name.textContent = quantity + ' × ' + ticketName;
 
             const amount = document.createElement('span');
 
-            amount.textContent = subtotal.toFixed(3) + ' JOD';
+            amount.textContent = subtotal.toFixed(3) + ' ' + currency;
 
             row.appendChild(name);
 
@@ -201,6 +237,14 @@ document.addEventListener('DOMContentLoaded', function () {
         slot.addEventListener('change', updateSummary);
 
     });
+
+
+    // Change Website Language
+
+    document.addEventListener(
+        'visitorLanguageChanged',
+        updateSummary
+    );
 
 
     // Initial Summary

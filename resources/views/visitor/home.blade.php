@@ -1,3 +1,4 @@
+
 @extends('layouts.visitor')
 
 @section('title', 'Home')
@@ -8,6 +9,30 @@
 
 @section('content')
 
+@php
+
+    $arabicDate = function ($date, $format = 'l، d F Y') {
+
+        return \Carbon\Carbon::parse($date)
+            ->locale('ar')
+            ->translatedFormat($format);
+
+    };
+
+    $arabicTime = function ($date) {
+
+        $time = \Carbon\Carbon::parse($date);
+
+        return $time->format('h:i')
+            . ($time->format('A') === 'AM'
+                ? ' صباحاً'
+                : ' مساءً');
+
+    };
+
+@endphp
+
+
 <!-- Hero -->
 
 <section class="hero wrap">
@@ -17,14 +42,19 @@
         <span class="eyebrow"
               data-en="Your adventure starts here"
               data-ar="مغامرتك تبدأ هنا">
+
             Your adventure starts here
+
         </span>
 
         <h1>
 
-            <span data-en="Hi" data-ar="مرحبًا">Hi</span>
+            <span data-en="Hi"
+                  data-ar="مرحبًا">
+                Hi
+            </span>
 
-            {{ ucfirst($user->name) }},
+            <bdi>{{ ucfirst($user->name) }}</bdi>,
 
             <span class="hero-title"
                   data-en="A world of discovery awaits."
@@ -74,7 +104,9 @@
         <span class="hero-sun"></span>
 
         <img src="{{ asset('landing/images/museum.png') }}"
-             alt="Children's Museum Jordan">
+             alt="Children's Museum Jordan"
+             data-label-en="Children's Museum Jordan"
+             data-label-ar="متحف الأطفال الأردن">
 
     </div>
 
@@ -107,6 +139,18 @@
 
             @if($upcomingBooking)
 
+                @php
+
+                    $bookingStart = \Carbon\Carbon::parse(
+                        $upcomingBooking->start_at
+                    );
+
+                    $bookingEnd = \Carbon\Carbon::parse(
+                        $upcomingBooking->end_at
+                    );
+
+                @endphp
+
                 <div class="tk">
 
                     <div class="tk-main">
@@ -118,25 +162,25 @@
 
                         </small>
 
-                        <b class="tk-no">
+                        <b class="tk-no" dir="ltr">
 
                             {{ $upcomingBooking->booking_number }}
 
                         </b>
 
-                        <p>
+                        <p data-en="{{ $bookingStart->format('D, d M Y') }}"
+                           data-ar="{{ $arabicDate($bookingStart) }}">
 
-                            {{ \Carbon\Carbon::parse($upcomingBooking->start_at)->format('D, d M Y') }}
+                            {{ $bookingStart->format('D, d M Y') }}
 
                         </p>
 
-                        <p>
+                        <p data-en="{{ $bookingStart->format('h:i A') }} - {{ $bookingEnd->format('h:i A') }}"
+                           data-ar="{{ $arabicTime($bookingStart) }} - {{ $arabicTime($bookingEnd) }}">
 
-                            {{ \Carbon\Carbon::parse($upcomingBooking->start_at)->format('h:i A') }}
-
+                            {{ $bookingStart->format('h:i A') }}
                             -
-
-                            {{ \Carbon\Carbon::parse($upcomingBooking->end_at)->format('h:i A') }}
+                            {{ $bookingEnd->format('h:i A') }}
 
                         </p>
 
@@ -248,26 +292,36 @@
 
                         @foreach($availableSlots as $slot)
 
+                            @php
+
+                                $slotStart = \Carbon\Carbon::parse(
+                                    $slot->start_at
+                                );
+
+                            @endphp
+
                             <button type="button"
                                     class="day"
                                     data-slot="{{ $slot->id }}"
                                     aria-pressed="{{ $loop->first ? 'true' : 'false' }}">
 
-                                <small>
+                                <small data-en="{{ $slotStart->format('D') }}"
+                                       data-ar="{{ $arabicDate($slotStart, 'D') }}">
 
-                                    {{ \Carbon\Carbon::parse($slot->start_at)->format('D') }}
+                                    {{ $slotStart->format('D') }}
 
                                 </small>
 
                                 <b>
 
-                                    {{ \Carbon\Carbon::parse($slot->start_at)->format('d') }}
+                                    {{ $slotStart->format('d') }}
 
                                 </b>
 
-                                <span>
+                                <span data-en="{{ $slotStart->format('M') }}"
+                                      data-ar="{{ $arabicDate($slotStart, 'M') }}">
 
-                                    {{ \Carbon\Carbon::parse($slot->start_at)->format('M') }}
+                                    {{ $slotStart->format('M') }}
 
                                 </span>
 
@@ -281,23 +335,35 @@
 
                         @foreach($availableSlots as $slot)
 
+                            @php
+
+                                $slotStart = \Carbon\Carbon::parse(
+                                    $slot->start_at
+                                );
+
+                                $slotEnd = \Carbon\Carbon::parse(
+                                    $slot->end_at
+                                );
+
+                            @endphp
+
                             <div class="sl-detail"
                                  id="slot-{{ $slot->id }}"
                                  @if(!$loop->first) hidden @endif>
 
-                                <b>
+                                <b data-en="{{ $slotStart->format('D, d M Y') }}"
+                                   data-ar="{{ $arabicDate($slotStart) }}">
 
-                                    {{ \Carbon\Carbon::parse($slot->start_at)->format('D, d M Y') }}
+                                    {{ $slotStart->format('D, d M Y') }}
 
                                 </b>
 
-                                <p>
+                                <p data-en="{{ $slotStart->format('h:i A') }} - {{ $slotEnd->format('h:i A') }}"
+                                   data-ar="{{ $arabicTime($slotStart) }} - {{ $arabicTime($slotEnd) }}">
 
-                                    {{ \Carbon\Carbon::parse($slot->start_at)->format('h:i A') }}
-
+                                    {{ $slotStart->format('h:i A') }}
                                     -
-
-                                    {{ \Carbon\Carbon::parse($slot->end_at)->format('h:i A') }}
+                                    {{ $slotEnd->format('h:i A') }}
 
                                 </p>
 
@@ -397,21 +463,37 @@
 
                 <div class="campaign-content">
 
-                    <h3>{{ $campaign->title }}</h3>
+                    <h3 dir="auto">
+                        {{ $campaign->title }}
+                    </h3>
 
-                    <p>{{ $campaign->description }}</p>
+                    <p dir="auto">
+                        {{ $campaign->description }}
+                    </p>
 
                     <small>
 
                         @if($campaign->start_date)
 
-                            {{ \Carbon\Carbon::parse($campaign->start_date)->format('d M Y') }}
+                            <span data-en="{{ \Carbon\Carbon::parse($campaign->start_date)->format('d M Y') }}"
+                                  data-ar="{{ $arabicDate($campaign->start_date, 'd F Y') }}">
+
+                                {{ \Carbon\Carbon::parse($campaign->start_date)->format('d M Y') }}
+
+                            </span>
 
                         @endif
 
                         @if($campaign->end_date)
 
-                            — {{ \Carbon\Carbon::parse($campaign->end_date)->format('d M Y') }}
+                            —
+
+                            <span data-en="{{ \Carbon\Carbon::parse($campaign->end_date)->format('d M Y') }}"
+                                  data-ar="{{ $arabicDate($campaign->end_date, 'd F Y') }}">
+
+                                {{ \Carbon\Carbon::parse($campaign->end_date)->format('d M Y') }}
+
+                            </span>
 
                         @endif
 
@@ -501,7 +583,7 @@
 
                 <div class="passport-rule">
 
-                    <span>✓</span>
+                    <span>&#10003;</span>
 
                     <small data-en="Points accumulate and are never spent."
                            data-ar="النقاط تتراكم ولا يتم خصمها.">
@@ -514,7 +596,7 @@
 
                 <div class="passport-rule">
 
-                    <span>✓</span>
+                    <span>&#10003;</span>
 
                     <small data-en="Rewards are earned automatically."
                            data-ar="يتم اكتساب المكافآت تلقائيًا.">
@@ -573,7 +655,9 @@
 
                         </small>
 
-                        <b>{{ $user->name }}</b>
+                        <b dir="auto">
+                            {{ $user->name }}
+                        </b>
 
                     </div>
 
@@ -609,7 +693,7 @@
 
                 <div class="points">
 
-                    <span>★</span>
+                    <span>&#9733;</span>
 
                     <div>
 
@@ -658,7 +742,7 @@
 
                             <div class="stamp earned">
 
-                                <span>★</span>
+                                <span>&#9733;</span>
 
                                 <small>CMJ Q</small>
 

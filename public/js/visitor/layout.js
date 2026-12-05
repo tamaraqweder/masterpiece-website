@@ -1,6 +1,9 @@
+
 document.addEventListener('DOMContentLoaded', function () {
 
+    // =====================================
     // Language
+    // =====================================
 
     const languageButton = document.getElementById('visitor-language');
 
@@ -10,10 +13,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function applyLanguage() {
 
+        // Page Language
+
         document.documentElement.lang = language;
 
         document.documentElement.dir =
             language === 'ar' ? 'rtl' : 'ltr';
+
+
+        // Translate Text
 
         document.querySelectorAll('[data-en][data-ar]').forEach(function (element) {
 
@@ -21,13 +29,95 @@ document.addEventListener('DOMContentLoaded', function () {
 
         });
 
+
+        // Translate Placeholders
+
+        document.querySelectorAll(
+            '[data-placeholder-en][data-placeholder-ar]'
+        ).forEach(function (element) {
+
+            element.placeholder = language === 'ar'
+                ? element.dataset.placeholderAr
+                : element.dataset.placeholderEn;
+
+        });
+
+
+        // Translate Titles
+
+        document.querySelectorAll(
+            '[data-title-en][data-title-ar]'
+        ).forEach(function (element) {
+
+            element.title = language === 'ar'
+                ? element.dataset.titleAr
+                : element.dataset.titleEn;
+
+        });
+
+
+        // Translate Accessibility Labels
+
+        document.querySelectorAll(
+            '[data-label-en][data-label-ar]'
+        ).forEach(function (element) {
+
+            element.setAttribute(
+                'aria-label',
+                language === 'ar'
+                    ? element.dataset.labelAr
+                    : element.dataset.labelEn
+            );
+
+        });
+
+
+        // Translate Page Title
+
+        const pageTitle = document.querySelector(
+            'title[data-en][data-ar]'
+        );
+
+        if (pageTitle) {
+
+            document.title = pageTitle.dataset[language];
+
+        }
+
+
+        // Language Button
+
         if (languageButton) {
 
             languageButton.textContent =
                 language === 'ar' ? 'English' : 'العربية';
 
+            languageButton.setAttribute(
+                'aria-label',
+                language === 'ar'
+                    ? 'Switch to English'
+                    : 'التبديل إلى العربية'
+            );
+
         }
+
+
+        // Notify Other JavaScript Files
+
+        document.dispatchEvent(
+            new CustomEvent('visitorLanguageChanged', {
+
+                detail: {
+                    language: language
+                }
+
+            })
+        );
+
     }
+
+
+    // Change Language
 
     if (languageButton) {
 
@@ -40,12 +130,70 @@ document.addEventListener('DOMContentLoaded', function () {
             applyLanguage();
 
         });
+
     }
+
+
+    // Shared Language Functions
+
+    window.visitorLanguage = {
+
+        get: function () {
+
+            return language;
+
+        },
+
+        translate: function (english, arabic) {
+
+            return language === 'ar' ? arabic : english;
+
+        },
+
+        refresh: function () {
+
+            applyLanguage();
+
+        }
+
+    };
+
 
     applyLanguage();
 
 
+    // =====================================
+    // Confirmation Messages
+    // =====================================
+
+    document.addEventListener('submit', function (event) {
+
+        const form = event.target;
+
+        if (!form.matches(
+            '[data-confirm-en][data-confirm-ar]'
+        )) {
+
+            return;
+
+        }
+
+        const message = language === 'ar'
+            ? form.dataset.confirmAr
+            : form.dataset.confirmEn;
+
+        if (!window.confirm(message)) {
+
+            event.preventDefault();
+
+        }
+
+    });
+
+
+    // =====================================
     // Dropdown Menus
+    // =====================================
 
     const menus = [
         ['bell-btn', 'bell-pop'],
@@ -74,6 +222,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
         });
+
     }
 
     menus.forEach(function ([buttonId, menuId]) {
@@ -105,7 +254,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
+    // =====================================
     // Close Menus
+    // =====================================
 
     document.addEventListener('click', function (event) {
 
@@ -134,7 +285,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
+    // =====================================
     // Time Slot Selection
+    // =====================================
 
     const slotButtons = document.querySelectorAll('.day[data-slot]');
 
@@ -173,7 +326,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
+    // =====================================
     // Navbar Scroll
+    // =====================================
 
     const navbar = document.getElementById('visitor-nav');
 

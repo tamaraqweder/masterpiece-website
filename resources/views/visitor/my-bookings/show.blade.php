@@ -10,85 +10,292 @@
 
 @section('content')
 
+@php
+
+    $statusTranslations = [
+        'pending' => 'قيد الانتظار',
+        'confirmed' => 'مؤكد',
+        'waiting' => 'في قائمة الانتظار',
+        'inside' => 'داخل المتحف',
+        'completed' => 'مكتمل',
+        'cancelled' => 'ملغى',
+        'absent' => 'لم يحضر',
+    ];
+
+    $paymentTranslations = [
+        'pending' => 'قيد الانتظار',
+        'paid' => 'تم الدفع',
+        'failed' => 'فشل الدفع',
+        'cancelled' => 'ملغى',
+    ];
+
+    $ticketTranslations = [
+        'Resident Families' => 'العائلات المقيمة',
+        'Non-Resident' => 'غير المقيمين',
+        'Children Under 1 Year' => 'الأطفال دون عمر السنة',
+        'Organized Groups' => 'المجموعات المنظمة',
+        'Unavailable Ticket' => 'تذكرة غير متاحة',
+    ];
+
+    $formatArabicDate = function ($date) {
+        return \Carbon\Carbon::parse($date)
+            ->locale('ar')
+            ->translatedFormat('d F Y');
+    };
+
+    $formatArabicTime = function ($date) {
+
+        $time = \Carbon\Carbon::parse($date);
+
+        return $time->format('h:i') .
+            ($time->format('A') === 'AM' ? ' صباحاً' : ' مساءً');
+
+    };
+
+@endphp
+
 <div class="booking-container visitor-page my-bookings-page">
 
-    <h1>Booking Details</h1>
-    <p>All the information about your museum visit.</p>
+    <h1 data-en="Booking Details"
+        data-ar="تفاصيل الحجز">
+        Booking Details
+    </h1>
+
+    <p data-en="All the information about your museum visit."
+       data-ar="جميع المعلومات المتعلقة بزيارتك للمتحف.">
+        All the information about your museum visit.
+    </p>
 
     @if(session('error'))
-        <div class="error-message">{{ session('error') }}</div>
+
+        <div class="error-message">
+            {{ session('error') }}
+        </div>
+
     @endif
+
+
+    <!-- Booking Information -->
 
     <div class="booking-details">
 
-        <h2>{{ $booking->booking_number }}</h2>
+        <h2 dir="ltr"
+            style="overflow-wrap: anywhere;">
+            {{ $booking->booking_number }}
+        </h2>
 
         <p>
-            <strong>Status:</strong>
-            {{ ucfirst($booking->status) }}
+
+            <strong data-en="Status:"
+                    data-ar="الحالة:">
+                Status:
+            </strong>
+
+            <span data-en="{{ ucfirst($booking->status) }}"
+                  data-ar="{{ $statusTranslations[$booking->status] ?? $booking->status }}">
+
+                {{ ucfirst($booking->status) }}
+
+            </span>
+
         </p>
 
         <p>
-            <strong>Booking Date:</strong>
-            {{ $booking->created_at->format('d M Y') }}
+
+            <strong data-en="Booking Date:"
+                    data-ar="تاريخ الحجز:">
+                Booking Date:
+            </strong>
+
+            <span data-en="{{ $booking->created_at->format('d M Y') }}"
+                  data-ar="{{ $formatArabicDate($booking->created_at) }}">
+
+                {{ $booking->created_at->format('d M Y') }}
+
+            </span>
+
         </p>
 
         @if($booking->timeSlot)
 
+            @php
+
+                $startTime = \Carbon\Carbon::parse(
+                    $booking->timeSlot->start_at
+                );
+
+                $endTime = \Carbon\Carbon::parse(
+                    $booking->timeSlot->end_at
+                );
+
+            @endphp
+
             <p>
-                <strong>Visit Date:</strong>
-                {{ \Carbon\Carbon::parse($booking->timeSlot->start_at)->format('d M Y') }}
+
+                <strong data-en="Visit Date:"
+                        data-ar="تاريخ الزيارة:">
+                    Visit Date:
+                </strong>
+
+                <span data-en="{{ $startTime->format('d M Y') }}"
+                      data-ar="{{ $formatArabicDate($startTime) }}">
+
+                    {{ $startTime->format('d M Y') }}
+
+                </span>
+
             </p>
 
             <p>
-                <strong>Visit Time:</strong>
-                {{ \Carbon\Carbon::parse($booking->timeSlot->start_at)->format('h:i A') }}
-                -
-                {{ \Carbon\Carbon::parse($booking->timeSlot->end_at)->format('h:i A') }}
+
+                <strong data-en="Visit Time:"
+                        data-ar="وقت الزيارة:">
+                    Visit Time:
+                </strong>
+
+                <span data-en="{{ $startTime->format('h:i A') }} - {{ $endTime->format('h:i A') }}"
+                      data-ar="{{ $formatArabicTime($startTime) }} - {{ $formatArabicTime($endTime) }}">
+
+                    {{ $startTime->format('h:i A') }}
+                    -
+                    {{ $endTime->format('h:i A') }}
+
+                </span>
+
             </p>
 
         @else
-            <p>Visit time is unavailable.</p>
+
+            <p data-en="Visit time is unavailable."
+               data-ar="وقت الزيارة غير متاح.">
+
+                Visit time is unavailable.
+
+            </p>
+
         @endif
 
         <p>
-            <strong>Visitors:</strong>
+
+            <strong data-en="Visitors:"
+                    data-ar="عدد الزوار:">
+                Visitors:
+            </strong>
+
             {{ $booking->visitor_count }}
+
         </p>
 
         <p>
-            <strong>Total:</strong>
-            {{ number_format($booking->total_price, 3) }} JOD
+
+            <strong data-en="Total:"
+                    data-ar="المبلغ الإجمالي:">
+                Total:
+            </strong>
+
+            {{ number_format($booking->total_price, 3) }}
+
+            <span data-en="JOD"
+                  data-ar="د.أ">
+                JOD
+            </span>
+
         </p>
 
     </div>
 
+
+    <!-- Tickets -->
+
     <div class="booking-details">
 
-        <h2>Tickets</h2>
+        <h2 data-en="Tickets"
+            data-ar="التذاكر">
+            Tickets
+        </h2>
 
         <div class="table-scroll">
 
             <table class="booking-table">
 
                 <thead>
+
                     <tr>
-                        <th>Ticket Type</th>
-                        <th>Quantity</th>
-                        <th>Unit Price</th>
-                        <th>Subtotal</th>
+
+                        <th data-en="Ticket Type"
+                            data-ar="نوع التذكرة">
+                            Ticket Type
+                        </th>
+
+                        <th data-en="Quantity"
+                            data-ar="العدد">
+                            Quantity
+                        </th>
+
+                        <th data-en="Unit Price"
+                            data-ar="سعر التذكرة">
+                            Unit Price
+                        </th>
+
+                        <th data-en="Subtotal"
+                            data-ar="المجموع الفرعي">
+                            Subtotal
+                        </th>
+
                     </tr>
+
                 </thead>
 
                 <tbody>
 
                     @foreach($booking->bookingTickets as $ticket)
 
+                        @php
+
+                            $ticketName = $ticket->ticketType?->name
+                                ?? 'Unavailable Ticket';
+
+                        @endphp
+
                         <tr>
-                            <td>{{ $ticket->ticketType?->name ?? 'Unavailable Ticket' }}</td>
-                            <td>{{ $ticket->quantity }}</td>
-                            <td>{{ number_format($ticket->unit_price, 3) }} JOD</td>
-                            <td>{{ number_format($ticket->subtotal, 3) }} JOD</td>
+
+                            <td>
+
+                                <span data-en="{{ $ticketName }}"
+                                      data-ar="{{ $ticketTranslations[$ticketName] ?? $ticketName }}">
+
+                                    {{ $ticketName }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+                                {{ $ticket->quantity }}
+                            </td>
+
+                            <td>
+
+                                {{ number_format($ticket->unit_price, 3) }}
+
+                                <span data-en="JOD"
+                                      data-ar="د.أ">
+                                    JOD
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                {{ number_format($ticket->subtotal, 3) }}
+
+                                <span data-en="JOD"
+                                      data-ar="د.أ">
+                                    JOD
+                                </span>
+
+                            </td>
+
                         </tr>
 
                     @endforeach
@@ -101,47 +308,100 @@
 
     </div>
 
+
+    <!-- Payment Details -->
+
     <div class="booking-details">
 
-        <h2>Payment Details</h2>
+        <h2 data-en="Payment Details"
+            data-ar="تفاصيل الدفع">
+            Payment Details
+        </h2>
 
         @if($booking->total_price == 0)
 
-            <p>Free Booking — No payment required.</p>
+            <p data-en="Free Booking — No payment required."
+               data-ar="حجز مجاني — لا يتطلب الدفع.">
+
+                Free Booking — No payment required.
+
+            </p>
 
         @else
 
             @forelse($booking->payments as $payment)
 
                 <p>
-                    <strong>Amount:</strong>
+
+                    <strong data-en="Amount:"
+                            data-ar="المبلغ:">
+                        Amount:
+                    </strong>
+
                     {{ number_format($payment->amount, 3) }}
-                    {{ $payment->currency }}
+
+                    <span data-en="{{ $payment->currency }}"
+                          data-ar="{{ strtoupper($payment->currency) === 'JOD' ? 'د.أ' : $payment->currency }}">
+
+                        {{ $payment->currency }}
+
+                    </span>
+
                 </p>
 
                 <p>
-                    <strong>Payment Status:</strong>
-                    {{ ucfirst($payment->status) }}
+
+                    <strong data-en="Payment Status:"
+                            data-ar="حالة الدفع:">
+                        Payment Status:
+                    </strong>
+
+                    <span data-en="{{ ucfirst($payment->status) }}"
+                          data-ar="{{ $paymentTranslations[$payment->status] ?? $payment->status }}">
+
+                        {{ ucfirst($payment->status) }}
+
+                    </span>
+
                 </p>
 
                 @if($payment->paid_at)
 
                     <p>
-                        <strong>Paid At:</strong>
-                        {{ $payment->paid_at->format('d M Y, h:i A') }}
+
+                        <strong data-en="Paid At:"
+                                data-ar="تاريخ ووقت الدفع:">
+                            Paid At:
+                        </strong>
+
+                        <span data-en="{{ $payment->paid_at->format('d M Y, h:i A') }}"
+                              data-ar="{{ $formatArabicDate($payment->paid_at) }}، {{ $formatArabicTime($payment->paid_at) }}">
+
+                            {{ $payment->paid_at->format('d M Y, h:i A') }}
+
+                        </span>
+
                     </p>
 
                 @endif
 
             @empty
 
-                <p>No payment recorded.</p>
+                <p data-en="No payment recorded."
+                   data-ar="لا توجد عملية دفع مسجلة.">
+
+                    No payment recorded.
+
+                </p>
 
             @endforelse
 
         @endif
 
     </div>
+
+
+    <!-- QR Code -->
 
     @if(in_array($booking->status, ['confirmed', 'waiting', 'inside'])
         && $booking->qr_code_token)
@@ -150,12 +410,22 @@
 
             <div class="qr-container">
 
-                <h2>Your QR Code</h2>
+                <h2 data-en="Your QR Code"
+                    data-ar="رمز الدخول الخاص بك">
+                    Your QR Code
+                </h2>
 
                 <img src="{{ route('visitor.booking.qr-code', $booking->id) }}"
-                     alt="Booking QR Code">
+                     alt="Booking QR Code"
+                     data-label-en="Booking QR Code"
+                     data-label-ar="رمز الاستجابة السريعة للحجز">
 
-                <p>Present this QR Code at the museum entrance.</p>
+                <p data-en="Present this QR Code at the museum entrance."
+                   data-ar="يرجى إبراز رمز الدخول عند مدخل المتحف.">
+
+                    Present this QR Code at the museum entrance.
+
+                </p>
 
             </div>
 
@@ -163,36 +433,60 @@
 
     @endif
 
+
+    <!-- Continue Payment -->
+
     @if($booking->status === 'pending'
         && $booking->payment_expires_at
         && $booking->payment_expires_at->gte(now()->addMinutes(31)))
 
         <a href="{{ route('visitor.booking.checkout', $booking->id) }}"
-           class="booking-btn">
+           class="booking-btn"
+           data-en="Continue Payment"
+           data-ar="متابعة الدفع">
+
             Continue Payment
+
         </a>
 
     @endif
+
+
+    <!-- Cancel Booking -->
 
     @if($booking->status === 'pending' && $booking->payments->isEmpty())
 
         <form method="POST"
               action="{{ route('visitor.my-bookings.cancel', $booking->id) }}"
-              onsubmit="return confirm('Are you sure you want to cancel this booking?')">
+              data-confirm-en="Are you sure you want to cancel this booking?"
+              data-confirm-ar="هل أنت متأكد من رغبتك في إلغاء هذا الحجز؟">
 
             @csrf
             @method('PATCH')
 
-            <button type="submit" class="btn danger">
+            <button type="submit"
+                    class="btn danger"
+                    data-en="Cancel Booking"
+                    data-ar="إلغاء الحجز">
+
                 Cancel Booking
+
             </button>
 
         </form>
 
     @endif
 
-    <a href="{{ route('visitor.my-bookings.index') }}" class="booking-back">
+
+    <!-- Back Button -->
+
+    <a href="{{ route('visitor.my-bookings.index') }}"
+       class="booking-back"
+       data-en="← Back to My Bookings"
+       data-ar="العودة إلى حجوزاتي →">
+
         ← Back to My Bookings
+
     </a>
 
 </div>

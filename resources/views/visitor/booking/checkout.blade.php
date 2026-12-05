@@ -9,55 +9,136 @@
 
 @section('content')
 
+@php
+
+    $ticketNames = [
+        'Resident Families' => 'العائلات المقيمة',
+        'Non-Resident' => 'غير المقيمين',
+        'Children Under 1 Year' => 'الأطفال دون عمر السنة',
+        'Organized Groups' => 'المجموعات المنظمة',
+        'Ticket' => 'تذكرة',
+    ];
+
+    $start = \Carbon\Carbon::parse(
+        $booking->timeSlot->start_at
+    );
+
+    $end = \Carbon\Carbon::parse(
+        $booking->timeSlot->end_at
+    );
+
+    $expiresAt = $booking->payment_expires_at;
+
+    $arabicDate = function ($date) {
+
+        return $date->copy()
+            ->locale('ar')
+            ->translatedFormat('d F Y');
+
+    };
+
+    $arabicTime = function ($date) {
+
+        return $date->format('h:i')
+            . ($date->format('A') === 'AM'
+                ? ' صباحاً'
+                : ' مساءً');
+
+    };
+
+    $timeEn = $start->format('h:i A')
+        . ' - '
+        . $end->format('h:i A');
+
+    $timeAr = $arabicTime($start)
+        . ' - '
+        . $arabicTime($end);
+
+@endphp
+
 <div class="checkout-page">
+
+    {{-- Page Heading --}}
 
     <div class="checkout-heading">
 
         <h1 data-en="Complete your payment"
             data-ar="أكمل عملية الدفع">
+
             Complete your payment
+
         </h1>
 
         <p data-en="One last step to confirm your museum visit."
            data-ar="خطوة أخيرة لتأكيد زيارتك للمتحف.">
+
             One last step to confirm your museum visit.
+
         </p>
 
     </div>
 
-    <!-- Booking Steps -->
+
+    {{-- Booking Steps --}}
 
     <div class="checkout-steps">
 
         <div class="checkout-step done">
-            <b>✓</b>
-            <span data-en="Book a Visit" data-ar="احجز زيارة">
+
+            <b>&#10003;</b>
+
+            <span data-en="Book a Visit"
+                  data-ar="احجز زيارة">
+
                 Book a Visit
+
             </span>
+
         </div>
 
         <div class="checkout-step done">
-            <b>✓</b>
-            <span data-en="Booking Summary" data-ar="ملخص الحجز">
+
+            <b>&#10003;</b>
+
+            <span data-en="Booking Summary"
+                  data-ar="ملخص الحجز">
+
                 Booking Summary
+
             </span>
+
         </div>
 
         <div class="checkout-step current">
+
             <b>03</b>
-            <span data-en="Payment" data-ar="الدفع">
+
+            <span data-en="Payment"
+                  data-ar="الدفع">
+
                 Payment
+
             </span>
+
         </div>
 
         <div class="checkout-step">
+
             <b>04</b>
-            <span data-en="Your Ticket" data-ar="تذكرتك">
+
+            <span data-en="Your Ticket"
+                  data-ar="تذكرتك">
+
                 Your Ticket
+
             </span>
+
         </div>
 
     </div>
+
+
+    {{-- Error Messages --}}
 
     @if(session('error'))
 
@@ -81,11 +162,12 @@
 
     @endif
 
+
     <div class="checkout-layout">
 
         <div class="checkout-main">
 
-            <!-- Reservation Time -->
+            {{-- Reservation Time --}}
 
             <div class="reservation-notice">
 
@@ -108,25 +190,34 @@
 
                     <h3 data-en="Your visit is temporarily reserved"
                         data-ar="تم حجز زيارتك مؤقتًا">
+
                         Your visit is temporarily reserved
+
                     </h3>
 
                     <p>
 
                         <span data-en="Reservation expires at:"
                               data-ar="ينتهي الحجز المؤقت في:">
+
                             Reservation expires at:
+
                         </span>
 
-                        <strong>
-                            {{ $booking->payment_expires_at->format('d M Y - h:i A') }}
+                        <strong data-en="{{ $expiresAt->format('d M Y - h:i A') }}"
+                                data-ar="{{ $arabicDate($expiresAt) }} - {{ $arabicTime($expiresAt) }}">
+
+                            {{ $expiresAt->format('d M Y - h:i A') }}
+
                         </strong>
 
                     </p>
 
                     <p data-en="Please start payment as soon as possible."
                        data-ar="يرجى بدء عملية الدفع في أقرب وقت.">
+
                         Please start payment as soon as possible.
+
                     </p>
 
                 </div>
@@ -134,7 +225,7 @@
             </div>
 
 
-            <!-- Booking Details -->
+            {{-- Booking Details --}}
 
             <section class="checkout-panel">
 
@@ -142,13 +233,17 @@
 
                     <h2 data-en="Booking details"
                         data-ar="تفاصيل الحجز">
+
                         Booking details
+
                     </h2>
 
                     <span class="checkout-status"
                           data-en="Pending payment"
                           data-ar="بانتظار الدفع">
+
                         Pending payment
+
                     </span>
 
                 </div>
@@ -159,11 +254,16 @@
 
                         <small data-en="Booking number"
                                data-ar="رقم الحجز">
+
                             Booking number
+
                         </small>
 
-                        <strong>
+                        <strong dir="ltr"
+                                style="overflow-wrap: anywhere;">
+
                             {{ $booking->booking_number }}
+
                         </strong>
 
                     </div>
@@ -172,11 +272,16 @@
 
                         <small data-en="Visit date"
                                data-ar="تاريخ الزيارة">
+
                             Visit date
+
                         </small>
 
-                        <strong>
-                            {{ \Carbon\Carbon::parse($booking->timeSlot->start_at)->format('d M Y') }}
+                        <strong data-en="{{ $start->format('d M Y') }}"
+                                data-ar="{{ $arabicDate($start) }}">
+
+                            {{ $start->format('d M Y') }}
+
                         </strong>
 
                     </div>
@@ -185,16 +290,16 @@
 
                         <small data-en="Visit time"
                                data-ar="وقت الزيارة">
+
                             Visit time
+
                         </small>
 
-                        <strong>
+                        <strong dir="auto"
+                                data-en="{{ $timeEn }}"
+                                data-ar="{{ $timeAr }}">
 
-                            {{ \Carbon\Carbon::parse($booking->timeSlot->start_at)->format('h:i A') }}
-
-                            –
-
-                            {{ \Carbon\Carbon::parse($booking->timeSlot->end_at)->format('h:i A') }}
+                            {{ $timeEn }}
 
                         </strong>
 
@@ -203,12 +308,16 @@
                     <div class="checkout-detail">
 
                         <small data-en="Total visitors"
-                               data-ar="عدد الزوار">
+                               data-ar="إجمالي الزوار">
+
                             Total visitors
+
                         </small>
 
                         <strong>
+
                             {{ $booking->visitor_count }}
+
                         </strong>
 
                     </div>
@@ -218,7 +327,7 @@
             </section>
 
 
-            <!-- Tickets -->
+            {{-- Tickets --}}
 
             <section class="checkout-panel">
 
@@ -226,7 +335,9 @@
 
                     <h2 data-en="Your tickets"
                         data-ar="تذاكرك">
+
                         Your tickets
+
                     </h2>
 
                 </div>
@@ -239,16 +350,25 @@
 
                             <tr>
 
-                                <th data-en="Ticket" data-ar="التذكرة">
+                                <th data-en="Ticket"
+                                    data-ar="التذكرة">
+
                                     Ticket
+
                                 </th>
 
-                                <th data-en="Quantity" data-ar="العدد">
+                                <th data-en="Quantity"
+                                    data-ar="العدد">
+
                                     Quantity
+
                                 </th>
 
-                                <th data-en="Subtotal" data-ar="المجموع">
+                                <th data-en="Subtotal"
+                                    data-ar="المجموع">
+
                                     Subtotal
+
                                 </th>
 
                             </tr>
@@ -259,20 +379,43 @@
 
                             @foreach($booking->bookingTickets as $ticket)
 
+                                @php
+
+                                    $ticketName = $ticket->ticketType->name
+                                        ?? 'Ticket';
+
+                                @endphp
+
                                 <tr>
 
-                                    <td>
-                                        {{ $ticket->ticketType->name ?? 'Ticket' }}
+                                    <td data-en="{{ $ticketName }}"
+                                        data-ar="{{ $ticketNames[$ticketName] ?? $ticketName }}">
+
+                                        {{ $ticketName }}
+
                                     </td>
 
                                     <td>
+
                                         {{ $ticket->quantity }}
+
                                     </td>
 
                                     <td>
+
                                         <strong>
-                                            {{ number_format($ticket->subtotal, 3) }} JOD
+
+                                            {{ number_format($ticket->subtotal, 3) }}
+
+                                            <span data-en="JOD"
+                                                  data-ar="د.أ">
+
+                                                JOD
+
+                                            </span>
+
                                         </strong>
+
                                     </td>
 
                                 </tr>
@@ -287,14 +430,21 @@
 
             </section>
 
+
+            {{-- Back Button --}}
+
             <a href="{{ route('visitor.my-bookings.index') }}"
                class="checkout-back">
 
-                <span class="flip-rtl">←</span>
+                <span class="flip-rtl">
+                    &larr;
+                </span>
 
                 <span data-en="My Bookings"
                       data-ar="حجوزاتي">
+
                     My Bookings
+
                 </span>
 
             </a>
@@ -302,7 +452,7 @@
         </div>
 
 
-        <!-- Payment Summary -->
+        {{-- Payment Summary --}}
 
         <aside class="checkout-sidebar">
 
@@ -310,12 +460,21 @@
 
                 <h2 data-en="Payment summary"
                     data-ar="ملخص الدفع">
+
                     Payment summary
+
                 </h2>
 
                 <div class="payment-items">
 
                     @foreach($booking->bookingTickets as $ticket)
+
+                        @php
+
+                            $ticketName = $ticket->ticketType->name
+                                ?? 'Ticket';
+
+                        @endphp
 
                         <div class="payment-row">
 
@@ -323,14 +482,28 @@
 
                                 {{ $ticket->quantity }}
 
-                                ×
+                                &times;
 
-                                {{ $ticket->ticketType->name ?? 'Ticket' }}
+                                <span data-en="{{ $ticketName }}"
+                                      data-ar="{{ $ticketNames[$ticketName] ?? $ticketName }}">
+
+                                    {{ $ticketName }}
+
+                                </span>
 
                             </span>
 
                             <strong>
-                                {{ number_format($ticket->subtotal, 3) }} JOD
+
+                                {{ number_format($ticket->subtotal, 3) }}
+
+                                <span data-en="JOD"
+                                      data-ar="د.أ">
+
+                                    JOD
+
+                                </span>
+
                             </strong>
 
                         </div>
@@ -339,24 +512,39 @@
 
                 </div>
 
+
+                {{-- Total Amount --}}
+
                 <div class="payment-total">
 
                     <span data-en="Amount to pay"
                           data-ar="المبلغ المطلوب">
+
                         Amount to pay
+
                     </span>
 
                     <div>
 
                         <b>
+
                             {{ number_format($booking->total_price, 3) }}
+
                         </b>
 
-                        <small>JOD</small>
+                        <small data-en="JOD"
+                               data-ar="د.أ">
+
+                            JOD
+
+                        </small>
 
                     </div>
 
                 </div>
+
+
+                {{-- Stripe Payment Form --}}
 
                 <form action="{{ route('visitor.booking.pay', $booking->id) }}"
                       method="POST">
@@ -381,18 +569,25 @@
 
                         <span data-en="Pay with Stripe"
                               data-ar="الدفع عبر Stripe">
+
                             Pay with Stripe
+
                         </span>
 
                     </button>
 
                 </form>
 
+
+                {{-- Secure Payment --}}
+
                 <div class="payment-secure">
 
                     <span data-en="Secure payment powered by"
                           data-ar="دفع آمن بواسطة">
+
                         Secure payment powered by
+
                     </span>
 
                     <b>stripe</b>
