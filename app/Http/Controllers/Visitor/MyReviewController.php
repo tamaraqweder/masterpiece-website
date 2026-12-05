@@ -100,7 +100,7 @@ class MyReviewController extends Controller
 
             return back()->with(
                 'error',
-                'You have already reviewed this booking.'
+                __('visitor.review_exists')
             );
         }
 
@@ -108,7 +108,7 @@ class MyReviewController extends Controller
             ->route('visitor.reviews.index')
             ->with(
                 'success',
-                'Review submitted successfully. Waiting for admin approval.'
+                __('visitor.review_submitted')
             );
     }
 }

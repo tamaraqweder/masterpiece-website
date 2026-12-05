@@ -138,9 +138,14 @@
 
                             <div>
 
-                                <b>{{ $notification->title }}</b>
+                                <b data-en="{{ $notification->title }}"
+   data-ar="{{ \App\Services\NotificationTranslationService::title($notification->title) }}">
+    {{ $notification->title }}
+</b>
 
-                                <span>
+                                <span dir="auto"
+      data-en="{{ $notification->message }}"
+      data-ar="{{ \App\Services\NotificationTranslationService::message($notification->message) }}">
                                     {{ $notification->message }}
                                 </span>
 

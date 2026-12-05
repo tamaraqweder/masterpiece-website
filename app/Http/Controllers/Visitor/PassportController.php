@@ -41,7 +41,7 @@ class PassportController extends Controller
 
         return redirect()
             ->route('visitor.passports.index')
-            ->with('success', 'Passport created successfully.');
+            ->with('success', __('visitor.passport_created'));
     }
 
 
@@ -80,7 +80,7 @@ class PassportController extends Controller
 
         return redirect()
             ->route('visitor.passports.index')
-            ->with('success', 'Passport updated successfully.');
+            ->with('success', __('visitor.passport_updated'));
     }
 
 
@@ -95,6 +95,6 @@ class PassportController extends Controller
 
         return redirect()
             ->route('visitor.passports.index')
-            ->with('success', 'Passport deleted successfully.');
+            ->with('success', __('visitor.passport_deleted'));
     }
 }

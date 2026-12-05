@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\VisitorMiddleware;
 use App\Http\Middleware\StaffMiddleware;
+use App\Http\Middleware\SetLocale;
 
 return Application::configure(basePath: dirname(__DIR__))
 
@@ -25,6 +26,14 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => AdminMiddleware::class,
             'visitor' => VisitorMiddleware::class,
             'staff' => StaffMiddleware::class,
+            'locale' => SetLocale::class,
+        ]);
+
+
+        // Language Cookie
+
+        $middleware->encryptCookies(except: [
+            'visitor_language',
         ]);
 
 

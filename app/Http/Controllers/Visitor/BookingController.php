@@ -88,7 +88,7 @@ class BookingController extends Controller
 
             return back()->with(
                 'error',
-                'Please select at least one ticket.'
+                __('visitor.select_ticket')
             );
         }
 
@@ -96,7 +96,7 @@ class BookingController extends Controller
 
             return back()->with(
                 'error',
-                'Not enough available places.'
+                __('visitor.capacity_unavailable')
             );
         }
 
@@ -160,7 +160,7 @@ public function store(Request $request)
             $visitorCount > $this->getRemainingCapacity($slot)
         ) {
             throw ValidationException::withMessages([
-                'tickets' => 'Invalid number of tickets.'
+                'tickets' => __('visitor.invalid_tickets')
             ]);
         }
 
@@ -169,7 +169,7 @@ public function store(Request $request)
         if ($expiresAt->gt(Carbon::parse($slot->start_at))) {
 
             throw ValidationException::withMessages([
-                'time_slot_id' => 'Please select a later time slot.'
+                'time_slot_id' => __('visitor.later_slot')
             ]);
         }
 
@@ -303,7 +303,7 @@ public function store(Request $request)
             ) {
 
                 throw ValidationException::withMessages([
-                    'payment' => 'Please create a new booking.',
+                    'payment' => __('visitor.new_booking_required'),
                 ]);
             }
 
@@ -315,7 +315,7 @@ public function store(Request $request)
             if ($amount <= 0 || $amount % 10 !== 0) {
 
                 throw ValidationException::withMessages([
-                    'payment' => 'Invalid payment amount.',
+                    'payment' => __('visitor.invalid_payment_amount'),
                 ]);
             }
 
@@ -334,7 +334,7 @@ public function store(Request $request)
             if ($payment->status === 'paid') {
 
                 throw ValidationException::withMessages([
-                    'payment' => 'Payment already completed.',
+                    'payment' => __('visitor.payment_completed'),
                 ]);
             }
 
@@ -425,7 +425,7 @@ public function store(Request $request)
         if (!$session) {
 
             return back()->withErrors([
-                'payment' => 'Unable to start payment. Please try again.',
+                'payment' => __('visitor.payment_start_failed'),
             ]);
         }
 
@@ -436,7 +436,7 @@ public function store(Request $request)
         report($e);
 
         return back()->withErrors([
-            'payment' => 'Payment service is temporarily unavailable.',
+            'payment' => __('visitor.payment_unavailable'),
         ]);
     }
 }

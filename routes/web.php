@@ -260,7 +260,7 @@ Route::middleware(['auth', 'admin'])
 
 // Visitor Routes
 
-Route::middleware(['auth', 'visitor'])
+Route::middleware(['auth', 'visitor', 'locale'])
     ->prefix('visitor')
     ->name('visitor.')
     ->group(function () {

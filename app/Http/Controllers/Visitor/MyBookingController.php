@@ -116,11 +116,11 @@ class MyBookingController extends Controller
             ->firstOrFail();
 
         if ($booking->status !== 'pending') {
-            abort(422, 'This booking cannot be cancelled.');
+            abort(422, __('visitor.booking_cannot_cancel'));
         }
 
         if ($booking->payments()->exists()) {
-            abort(422, 'This booking requires payment verification.');
+            abort(422, __('visitor.booking_payment_verification'));
         }
 
         $booking->update([
@@ -141,6 +141,6 @@ class MyBookingController extends Controller
 
     return redirect()
         ->route('visitor.my-bookings.index')
-        ->with('success', 'Booking cancelled successfully.');
+        ->with('success', __('visitor.booking_cancelled'));
 }
 }

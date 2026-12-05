@@ -50,7 +50,7 @@ class ChallengeController extends Controller
 
             return back()->with(
                 'error',
-                'Unable to generate a challenge. Please try again.'
+                __('visitor.challenge_failed')
             );
         }
 
@@ -86,13 +86,13 @@ class ChallengeController extends Controller
 
             return back()->with(
                 'error',
-                'Repeated question. Please generate another challenge.'
+                __('visitor.challenge_repeated')
             );
         }
 
         return redirect()
             ->route('visitor.passports.show', $id)
-            ->with('success', 'New challenge generated successfully.');
+            ->with('success', __('visitor.challenge_generated'));
     }
 
 
@@ -136,7 +136,7 @@ class ChallengeController extends Controller
 
             if ($challenge->child_answer !== null) {
 
-                return 'This challenge has already been answered.';
+                return __('visitor.challenge_answered');
             }
 
             $isCorrect = (int) $validated['child_answer']
@@ -162,10 +162,10 @@ class ChallengeController extends Controller
 
             if ($isCorrect) {
 
-                return "Correct answer! You earned {$points} points.";
+                return __('visitor.correct_answer', ['points' => $points]);
             }
 
-            return 'Good try! Keep learning and exploring.';
+            return __('visitor.incorrect_answer');
         });
 
         return redirect()

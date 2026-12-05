@@ -47,7 +47,7 @@ class ProfileController extends Controller
 
         return back()->with(
             'success',
-            'Profile updated successfully.'
+            __('visitor.profile_updated')
         );
     }
 
@@ -69,7 +69,7 @@ class ProfileController extends Controller
 
         return back()->with(
             'success',
-            'Password updated successfully.'
+            __('visitor.password_updated')
         );
     }
 }

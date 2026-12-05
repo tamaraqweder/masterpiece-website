@@ -45,7 +45,7 @@ class NotificationController extends Controller
         $notification->is_read = true;
         $notification->save();
 
-        return back()->with('success', 'Notification marked as read.');
+        return back()->with('success', __('visitor.notification_read'));
     }
 
     // Mark All Notifications As Read
@@ -58,6 +58,6 @@ class NotificationController extends Controller
                 'is_read' => true
             ]);
 
-        return back()->with('success', 'All notifications marked as read.');
+        return back()->with('success', __('visitor.notifications_read'));
     }
 }

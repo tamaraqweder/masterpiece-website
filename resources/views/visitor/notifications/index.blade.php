@@ -1,4 +1,4 @@
-﻿
+
 @extends('layouts.visitor')
 
 @section('title', 'Notifications')
@@ -133,13 +133,15 @@
         <div class="booking-card">
 
             <h3 data-en="{{ $notification->title }}"
-                data-ar="{{ $notificationTitles[$notification->title] ?? $notification->title }}">
+                data-ar="{{ \App\Services\NotificationTranslationService::title($notification->title) }}">
 
                 {{ $notification->title }}
 
             </h3>
 
-            <p dir="auto">
+            <p dir="auto"
+   data-en="{{ $notification->message }}"
+   data-ar="{{ \App\Services\NotificationTranslationService::message($notification->message) }}">
 
                 {{ $notification->message }}
 
