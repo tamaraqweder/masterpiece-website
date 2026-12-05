@@ -7,7 +7,8 @@
                 class="nx-btn nx-btn--ghost"
                 aria-label="Toggle sidebar">
 
-            <svg width="24" height="24"
+            <svg width="24"
+                 height="24"
                  viewBox="0 0 24 24"
                  fill="none"
                  stroke="currentColor"
@@ -19,24 +20,50 @@
 
         </button>
 
-        <strong>Admin Dashboard</strong>
+        <strong>
+            {{ ucfirst(auth()->user()->role) }} Dashboard
+        </strong>
 
     </div>
 
     <div class="nx-topbar__right">
 
-        <button type="button" id="languageToggle"
+        <button type="button"
+                id="languageToggle"
                 aria-label="Change language">
+
             AR
+
         </button>
 
         <div class="nx-avatar">
-            {{ strtoupper(substr(auth()->user()->name ?? 'Admin', 0, 1)) }}
+
+            {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
+
         </div>
 
         <div>
-            <strong>{{ auth()->user()->name ?? 'Admin' }}</strong>
-            <small>Administrator</small>
+
+            <strong>{{ auth()->user()->name }}</strong>
+
+            <small>
+
+                @if (auth()->user()->role === 'admin')
+
+                    Administrator
+
+                @elseif (auth()->user()->role === 'visitor')
+
+                    Visitor
+
+                @else
+
+                    Staff
+
+                @endif
+
+            </small>
+
         </div>
 
     </div>

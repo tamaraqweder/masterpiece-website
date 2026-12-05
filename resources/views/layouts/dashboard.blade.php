@@ -8,6 +8,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/dashboard/design-tokens.css') }}">
@@ -20,6 +21,7 @@
 
     @include('layouts.dashboard.partials.app-compat-styles')
     @include('layouts.dashboard.partials.shell-styles')
+
     @stack('styles')
 
     <script src="{{ asset('js/admin/language-init.js') }}"></script>
@@ -30,25 +32,39 @@
 
 <body class="nx-shell-body">
 
-    <div class="nx-dashboard" id="nxDashboard" data-role="admin">
+    @php
+        $role = auth()->user()->role;
+    @endphp
 
-        @include('layouts.dashboard.sidebars.admin')
+    <div class="nx-dashboard" id="nxDashboard" data-role="{{ $role }}">
+
+        @if ($role === 'admin')
+
+            @include('layouts.dashboard.sidebars.admin')
+
+        @elseif ($role === 'visitor')
+
+            @include('layouts.dashboard.sidebars.visitor')
+
+        @endif
 
         <div class="nx-dashboard__content">
 
             @include('layouts.dashboard.header')
 
             <main class="nx-dashboard__main" id="nx-main">
+
                 @yield('content')
+
             </main>
 
         </div>
+
     </div>
 
     @include('layouts.dashboard.partials.shell-script')
 
     @stack('scripts')
-
 
     <script src="{{ asset('js/admin/language.js') }}" defer></script>
 
