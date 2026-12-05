@@ -15,6 +15,7 @@ use Illuminate\Validation\ValidationException;
 use Stripe\StripeClient;
 use Endroid\QrCode\QrCode;
 use Endroid\QrCode\Writer\SvgWriter;
+use Carbon\Carbon;
 
 class BookingController extends Controller
 {
@@ -23,7 +24,7 @@ class BookingController extends Controller
     public function index()
     {
         $timeSlots = TimeSlot::where('status', 'available')
-            ->whereFuture('start_at')
+            ->where('start_at', '>=', now()->addMinutes(45))
             ->orderBy('start_at')
             ->get();
 
@@ -77,7 +78,7 @@ class BookingController extends Controller
 
         $slot = TimeSlot::where('id', $request->time_slot_id)
             ->where('status', 'available')
-            ->whereFuture('start_at')
+            ->where('start_at', '>=', now()->addMinutes(45))
             ->firstOrFail();
 
         $visitorCount = array_sum($request->tickets);
@@ -148,17 +149,28 @@ class BookingController extends Controller
 
             $slot = TimeSlot::where('id', $request->time_slot_id)
                 ->where('status', 'available')
-                ->whereFuture('start_at')
+                ->where('start_at', '>=', now()->addMinutes(45))
                 ->lockForUpdate()
                 ->firstOrFail();
 
             $visitorCount = array_sum($request->tickets);
 
-            if ($visitorCount == 0 ||
-                $visitorCount > $this->getRemainingCapacity($slot)) {
+            if (
+                $visitorCount == 0 ||
+                $visitorCount > $this->getRemainingCapacity($slot)
+            ) {
 
                 throw ValidationException::withMessages([
                     'tickets' => 'Invalid number of tickets.'
+                ]);
+            }
+
+            $expiresAt = now()->addMinutes(45);
+
+            if ($expiresAt->gt(Carbon::parse($slot->start_at))) {
+
+                throw ValidationException::withMessages([
+                    'time_slot_id' => 'Please select a later time slot.'
                 ]);
             }
 
@@ -169,7 +181,7 @@ class BookingController extends Controller
                 'visitor_count' => $visitorCount,
                 'total_price' => 0,
                 'status' => 'pending',
-                'payment_expires_at' => now()->addMinutes(45),
+                'payment_expires_at' => $expiresAt,
             ]);
 
             $totalPrice = 0;
@@ -217,7 +229,10 @@ class BookingController extends Controller
             ->where('user_id', Auth::id())
             ->where('status', 'pending')
             ->whereFuture('payment_expires_at')
-            ->with(['timeSlot', 'bookingTickets.ticketType'])
+            ->with([
+                'timeSlot',
+                'bookingTickets.ticketType'
+            ])
             ->firstOrFail();
 
         return view('visitor.booking.checkout', compact('booking'));
@@ -226,103 +241,109 @@ class BookingController extends Controller
 
     // 6. Stripe payment
 
-    // 6. Stripe payment
+    public function pay($id)
+    {
+        $booking = DB::transaction(function () use ($id) {
 
-public function pay($id)
-{
-    $booking = DB::transaction(function () use ($id) {
+            $booking = Booking::where('id', $id)
+                ->where('user_id', Auth::id())
+                ->firstOrFail();
 
-        $booking = Booking::where('id', $id)
-            ->where('user_id', Auth::id())
-            ->firstOrFail();
+            $slot = TimeSlot::where('id', $booking->time_slot_id)
+                ->where('status', 'available')
+                ->whereFuture('start_at')
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        TimeSlot::where('id', $booking->time_slot_id)
-            ->lockForUpdate()
-            ->firstOrFail();
+            $booking = Booking::where('id', $id)
+                ->where('user_id', Auth::id())
+                ->where('status', 'pending')
+                ->whereFuture('payment_expires_at')
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        $booking = Booking::where('id', $id)
-            ->where('status', 'pending')
-            ->whereFuture('payment_expires_at')
-            ->lockForUpdate()
-            ->firstOrFail();
+            if (
+                $booking->payment_expires_at->lt(now()->addMinutes(31)) ||
+                $booking->payment_expires_at->gt(Carbon::parse($slot->start_at))
+            ) {
 
-        if ($booking->payment_expires_at->lt(now()->addMinutes(31))) {
+                throw ValidationException::withMessages([
+                    'payment' => 'Please create a new booking.'
+                ]);
+            }
 
-            throw ValidationException::withMessages([
-                'payment' => 'Please create a new booking.'
-            ]);
-        }
+            $amount = (int) round($booking->total_price * 1000);
+
+            if ($amount <= 0 || $amount % 10 !== 0) {
+
+                throw ValidationException::withMessages([
+                    'payment' => 'Invalid payment amount.'
+                ]);
+            }
+
+            Payment::firstOrCreate(
+                ['booking_id' => $booking->id],
+                [
+                    'amount' => $booking->total_price,
+                    'currency' => 'JOD',
+                    'status' => 'pending',
+                ]
+            );
+
+            return $booking;
+        });
 
         $amount = (int) round($booking->total_price * 1000);
 
-        if ($amount <= 0 || $amount % 10 !== 0) {
-
-            throw ValidationException::withMessages([
-                'payment' => 'Invalid payment amount.'
-            ]);
-        }
-
-        Payment::firstOrCreate(
-            ['booking_id' => $booking->id],
-            [
-                'amount' => $booking->total_price,
-                'currency' => 'JOD',
-                'status' => 'pending',
-            ]
+        $stripe = new StripeClient(
+            config('services.stripe.secret')
         );
 
-        return $booking;
-    });
+        $session = $stripe->checkout->sessions->create([
 
-    $amount = (int) round($booking->total_price * 1000);
+            'allowed_payment_method_types' => ['card'],
 
-    $stripe = new StripeClient(
-        config('services.stripe.secret')
-    );
+            'line_items' => [
+                [
+                    'price_data' => [
+                        'currency' => 'jod',
 
-    $session = $stripe->checkout->sessions->create([
+                        'product_data' => [
+                            'name' => 'CMJ Museum Visit',
+                        ],
 
-'allowed_payment_method_types' => ['card'],
-        'line_items' => [
-            [
-                'price_data' => [
-                    'currency' => 'jod',
-
-                    'product_data' => [
-                        'name' => 'CMJ Museum Visit',
+                        'unit_amount' => $amount,
                     ],
 
-                    'unit_amount' => $amount,
+                    'quantity' => 1,
                 ],
-
-                'quantity' => 1,
             ],
-        ],
 
-        'mode' => 'payment',
+            'mode' => 'payment',
 
-        'expires_at' => $booking->payment_expires_at->timestamp,
+            'expires_at' => $booking->payment_expires_at->timestamp,
 
-        'metadata' => [
-            'booking_id' => $booking->id,
-        ],
+            'metadata' => [
+                'booking_id' => $booking->id,
+            ],
 
-        'success_url' => route(
-            'visitor.booking.success',
-            $booking->id
-        ),
+            'success_url' => route(
+                'visitor.booking.success',
+                $booking->id
+            ),
 
-        'cancel_url' => route(
-            'visitor.booking.checkout',
-            $booking->id
-        ),
+            'cancel_url' => route(
+                'visitor.booking.checkout',
+                $booking->id
+            ),
 
-    ], [
-        'idempotency_key' => 'booking-' . $booking->id,
-    ]);
+        ], [
+            'idempotency_key' => 'booking-' . $booking->id,
+        ]);
 
-    return redirect()->away($session->url);
-}
+        return redirect()->away($session->url);
+    }
+
 
     // 7. Display payment result
 
