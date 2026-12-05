@@ -30,7 +30,7 @@
 
         <div class="hero-actions">
 
-            <a href="#available-slots" class="btn primary"
+            <a href="{{ route('visitor.booking.index') }}" class="btn primary"
                data-en="Book your visit" data-ar="احجز زيارتك">
                 Book your visit
             </a>
@@ -125,7 +125,7 @@
                         Your next adventure starts here.
                     </p>
 
-                    <a href="#available-slots"
+                    <a href="{{ route('visitor.booking.index') }}"
                        data-en="Plan your visit"
                        data-ar="خطط لزيارتك">
                         Plan your visit →
@@ -228,13 +228,12 @@
 
                                 </p>
 
-                                <button type="button"
-                                        class="btn primary"
-                                        disabled
-                                        data-en="Book this visit"
-                                        data-ar="احجز هذه الزيارة">
+                                <a href="{{ route('visitor.booking.index', ['time_slot_id' => $slot->id]) }}"
+                                   class="btn primary"
+                                   data-en="Book this visit"
+                                   data-ar="احجز هذه الزيارة">
                                     Book this visit
-                                </button>
+                                </a>
 
                             </div>
 

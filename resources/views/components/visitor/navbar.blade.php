@@ -155,7 +155,7 @@
 
             <!-- Book a Visit -->
 
-            <a href="{{ route('visitor.home') }}#available-slots"
+            <a href="{{ route('visitor.booking.index') }}"
                class="btn primary sm hide-xs"
                data-en="Book a Visit"
                data-ar="احجز زيارة">

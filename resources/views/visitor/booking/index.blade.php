@@ -45,6 +45,7 @@
                     <input type="radio"
                            name="time_slot_id"
                            value="{{ $slot->id }}"
+                           @checked(old('time_slot_id', request('time_slot_id')) == $slot->id)
                            required>
 
                     <h3>
@@ -94,7 +95,7 @@
 
                     <input type="number"
                            name="tickets[{{ $ticket->id }}]"
-                           value="0"
+                           value="{{ old('tickets.' . $ticket->id, 0) }}"
                            min="0"
                            required>
 
