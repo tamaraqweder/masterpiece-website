@@ -8,13 +8,20 @@ use Symfony\Component\HttpFoundation\Response;
 
 class VisitorMiddleware
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
     public function handle(Request $request, Closure $next): Response
     {
+        if (!auth()->check()) {
+            return redirect()->route('login');
+        }
+
+        if (auth()->user()->role !== 'visitor') {
+            abort(403, 'Unauthorized access.');
+        }
+
+        if (auth()->user()->status !== 'active') {
+            abort(403, 'Your account is not active.');
+        }
+
         return $next($request);
     }
 }
