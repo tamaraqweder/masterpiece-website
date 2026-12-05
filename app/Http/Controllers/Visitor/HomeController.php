@@ -62,7 +62,7 @@ class HomeController extends Controller
         // 4. Available Time Slots
 
         $availableSlots = TimeSlot::where('status', 'available')
-            ->where('start_at', '>=', now())
+            ->where('start_at', '>=', now()->addMinutes(45))
             ->orderBy('start_at', 'asc')
             ->get();
 
@@ -70,6 +70,7 @@ class HomeController extends Controller
 
             $bookedVisitors = Booking::where('time_slot_id', $slot->id)
                 ->whereIn('status', [
+                    'pending',
                     'confirmed',
                     'waiting',
                     'inside',
@@ -137,42 +138,43 @@ class HomeController extends Controller
             ->get();
 
 
-        // 8. Return Visitor Home
         // 8. Active Campaigns
 
-$activeCampaigns = Campaign::where('status', 'active')
-    ->whereNull('deleted_at')
-    ->whereNotNull('poster_image')
-    ->where(function ($query) {
-        $query->whereNull('start_date')
-            ->orWhereDate('start_date', '<=', today());
-    })
-    ->where(function ($query) {
-        $query->whereNull('end_date')
-            ->orWhereDate('end_date', '>=', today());
-    })
-    ->latest()
-    ->take(3)
-    ->get();
-// 9. Return Visitor Home
+        $activeCampaigns = Campaign::where('status', 'active')
+            ->whereNull('deleted_at')
+            ->whereNotNull('poster_image')
+            ->where(function ($query) {
+                $query->whereNull('start_date')
+                    ->orWhereDate('start_date', '<=', today());
+            })
+            ->where(function ($query) {
+                $query->whereNull('end_date')
+                    ->orWhereDate('end_date', '>=', today());
+            })
+            ->latest()
+            ->take(3)
+            ->get();
 
-return view('visitor.home', compact(
-    'user',
-    'totalBookings',
-    'confirmedBookings',
-    'completedBookings',
-    'cancelledBookings',
-    'upcomingBooking',
-    'availableSlots',
-    'childPassports',
-    'totalChildren',
-    'totalPoints',
-    'totalRewards',
-    'earnedRewards',
-    'receivedRewards',
-    'unreadNotifications',
-    'recentNotifications',
-    'activeCampaigns'
-));
+
+        // 9. Return Visitor Home
+
+        return view('visitor.home', compact(
+            'user',
+            'totalBookings',
+            'confirmedBookings',
+            'completedBookings',
+            'cancelledBookings',
+            'upcomingBooking',
+            'availableSlots',
+            'childPassports',
+            'totalChildren',
+            'totalPoints',
+            'totalRewards',
+            'earnedRewards',
+            'receivedRewards',
+            'unreadNotifications',
+            'recentNotifications',
+            'activeCampaigns'
+        ));
     }
 }
