@@ -23,6 +23,7 @@ use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\Visitor\MyBookingController;
 use App\Http\Controllers\Visitor\PassportController;
 use App\Http\Controllers\Visitor\ChallengeController;
+use App\Http\Controllers\Visitor\MyRewardController;
 
 
 // Landing Page
@@ -290,42 +291,50 @@ Route::middleware(['auth', 'visitor'])
         Route::get('/booking/{id}/qr-code', [VisitorBookingController::class, 'generateQrCode'])
             ->name('booking.qr-code');
 
-            // My Bookings
 
-Route::get('/my-bookings', [MyBookingController::class, 'index'])
-    ->name('my-bookings.index');
+        // My Bookings
 
-Route::get('/my-bookings/{id}', [MyBookingController::class, 'show'])
-    ->name('my-bookings.show');
+        Route::get('/my-bookings', [MyBookingController::class, 'index'])
+            ->name('my-bookings.index');
 
-Route::patch('/my-bookings/{id}/cancel', [MyBookingController::class, 'cancel'])
-    ->name('my-bookings.cancel');
+        Route::get('/my-bookings/{id}', [MyBookingController::class, 'show'])
+            ->name('my-bookings.show');
 
-    // Adventure Passport
-
-Route::get('/passports', [PassportController::class, 'index'])
-    ->name('passports.index');
-
-Route::post('/passports', [PassportController::class, 'store'])
-    ->name('passports.store');
-
-Route::get('/passports/{id}', [PassportController::class, 'show'])
-    ->name('passports.show');
-
-Route::put('/passports/{id}', [PassportController::class, 'update'])
-    ->name('passports.update');
-
-Route::delete('/passports/{id}', [PassportController::class, 'destroy'])
-    ->name('passports.destroy');
+        Route::patch('/my-bookings/{id}/cancel', [MyBookingController::class, 'cancel'])
+            ->name('my-bookings.cancel');
 
 
-// AI Challenges
+        // Adventure Passport
 
-Route::post('/passports/{id}/challenges', [ChallengeController::class, 'generate'])
-    ->name('challenges.generate');
+        Route::get('/passports', [PassportController::class, 'index'])
+            ->name('passports.index');
 
-Route::post('/passports/{id}/challenges/{challengeId}/answer', [ChallengeController::class, 'answer'])
-    ->name('challenges.answer');
+        Route::post('/passports', [PassportController::class, 'store'])
+            ->name('passports.store');
+
+        Route::get('/passports/{id}', [PassportController::class, 'show'])
+            ->name('passports.show');
+
+        Route::put('/passports/{id}', [PassportController::class, 'update'])
+            ->name('passports.update');
+
+        Route::delete('/passports/{id}', [PassportController::class, 'destroy'])
+            ->name('passports.destroy');
+
+
+        // AI Challenges
+
+        Route::post('/passports/{id}/challenges', [ChallengeController::class, 'generate'])
+            ->name('challenges.generate');
+
+        Route::post('/passports/{id}/challenges/{challengeId}/answer', [ChallengeController::class, 'answer'])
+            ->name('challenges.answer');
+
+
+        // My Rewards
+
+        Route::get('/rewards', [MyRewardController::class, 'index'])
+            ->name('rewards.index');
 
     });
 

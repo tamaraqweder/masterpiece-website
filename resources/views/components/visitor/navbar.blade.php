@@ -49,7 +49,8 @@
                 Adventure Passport
             </a>
 
-            <a href="{{ route('visitor.home') }}#rewards"
+            <a href="{{ route('visitor.rewards.index') }}"
+               class="{{ request()->routeIs('visitor.rewards.*') ? 'on' : '' }}"
                data-en="My Rewards"
                data-ar="مكافآتي">
                 My Rewards
