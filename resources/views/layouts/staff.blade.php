@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
     <meta charset="UTF-8">
@@ -29,12 +30,23 @@
 
             <a href="{{ route('staff.dashboard') }}"
                class="{{ request()->routeIs('staff.dashboard') ? 'active' : '' }}">
+
                 Dashboard
+
             </a>
 
             <a href="{{ route('staff.scanner.index') }}"
                class="{{ request()->routeIs('staff.scanner.*') ? 'active' : '' }}">
+
                 QR Scanner
+
+            </a>
+
+            <a href="{{ route('staff.queue.index') }}"
+               class="{{ request()->routeIs('staff.queue.*') ? 'active' : '' }}">
+
+                Queue Management
+
             </a>
 
         </nav>
@@ -45,7 +57,9 @@
 
             @csrf
 
-            <button type="submit">Logout</button>
+            <button type="submit">
+                Logout
+            </button>
 
         </form>
 
@@ -64,7 +78,9 @@
             <div class="staff-account">
 
                 <div class="avatar">
+
                     {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
+
                 </div>
 
                 <div>
@@ -87,4 +103,5 @@
     @stack('scripts')
 
 </body>
+
 </html>

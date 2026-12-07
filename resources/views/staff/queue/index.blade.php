@@ -2,37 +2,50 @@
 
 @section('title', 'Queue Management')
 
+@push('styles')
+    <link rel="stylesheet"
+          href="{{ asset('css/staff/queue.css') }}">
+@endpush
+
 @section('content')
 
+{{-- Page Heading --}}
+
 <div class="page-heading">
+
     <div>
         <span class="eyebrow">STAFF PORTAL</span>
         <h1>Queue Management</h1>
-        <p>Manage waiting and inside visitors.</p>
+        <p>Monitor visitor arrivals, entry and completed visits.</p>
     </div>
+
+    <div class="date-badge">
+        {{ now()->format('l, d M Y') }}
+    </div>
+
 </div>
 
 
 {{-- Messages --}}
 
 @if(session('success'))
-    <div class="table-card"
-         style="background: #dcefff; margin-bottom: 15px;">
 
+    <div class="queue-alert success">
         {{ session('success') }}
-
     </div>
+
 @endif
 
 @if($errors->any())
-    <div class="table-card"
-         style="background: #ffe1da; margin-bottom: 15px;">
+
+    <div class="queue-alert error">
 
         @foreach($errors->all() as $error)
             <p>{{ $error }}</p>
         @endforeach
 
     </div>
+
 @endif
 
 
@@ -65,7 +78,7 @@
 
 {{-- Search & Filters --}}
 
-<div class="table-card" style="margin-bottom: 15px;">
+<div class="table-card queue-filters">
 
     <div class="section-heading">
         <h2>Search & Filters</h2>
@@ -74,34 +87,36 @@
 
     <form method="GET"
           action="{{ route('staff.queue.index') }}"
-          style="display: flex; gap: 12px; flex-wrap: wrap; align-items: end;">
+          class="filter-form">
 
-        <div>
-            <label>Search</label>
-            <br>
+        <div class="filter-group">
+
+            <label for="search">Search Booking</label>
 
             <input type="text"
+                   id="search"
                    name="search"
                    value="{{ $search }}"
-                   placeholder="Name or booking number"
-                   style="padding: 9px;">
+                   placeholder="Visitor name or booking number">
+
         </div>
 
-        <div>
-            <label>Visit Date</label>
-            <br>
+        <div class="filter-group">
+
+            <label for="date">Visit Date</label>
 
             <input type="date"
+                   id="date"
                    name="date"
-                   value="{{ $date }}"
-                   style="padding: 9px;">
+                   value="{{ $date }}">
+
         </div>
 
-        <div>
-            <label>Status</label>
-            <br>
+        <div class="filter-group">
 
-            <select name="status" style="padding: 9px;">
+            <label for="status">Status</label>
+
+            <select name="status" id="status">
 
                 <option value="all"
                     @selected($status === 'all')>
@@ -119,13 +134,14 @@
                 </option>
 
             </select>
+
         </div>
 
-        <div>
-            <label>Sort By</label>
-            <br>
+        <div class="filter-group">
 
-            <select name="sort" style="padding: 9px;">
+            <label for="sort">Sort By</label>
+
+            <select name="sort" id="sort">
 
                 <option value="asc"
                     @selected($sort === 'asc')>
@@ -138,30 +154,26 @@
                 </option>
 
             </select>
+
         </div>
 
-        <button type="submit"
-                style="background: #20354b;
-                       color: white;
-                       border: none;
-                       padding: 10px 15px;
-                       border-radius: 6px;
-                       cursor: pointer;">
+        <div class="filter-actions">
 
-            Apply Filters
+            <button type="submit"
+                    class="queue-btn primary">
 
-        </button>
+                Apply Filters
 
-        <a href="{{ route('staff.queue.index') }}"
-           style="padding: 10px 15px;
-                  background: #faf7f1;
-                  border: 1px solid #e6e0d7;
-                  border-radius: 6px;
-                  color: #20354b;">
+            </button>
 
-            Reset
+            <a href="{{ route('staff.queue.index') }}"
+               class="queue-btn secondary">
 
-        </a>
+                Reset
+
+            </a>
+
+        </div>
 
     </form>
 
@@ -172,11 +184,19 @@
 
 @if($status === 'all' || $status === 'waiting')
 
-<div class="table-card" style="margin-bottom: 15px;">
+<div class="table-card queue-table">
 
-    <div class="section-heading">
-        <h2>Waiting Queue</h2>
-        <p>Visitors waiting to enter the museum.</p>
+    <div class="queue-table-heading">
+
+        <div>
+            <h2>Waiting Queue</h2>
+            <p>Visitors waiting to enter the museum.</p>
+        </div>
+
+        <span class="queue-count waiting">
+            {{ $waitingBookings->total() }} Bookings
+        </span>
+
     </div>
 
     <div class="table-responsive">
@@ -201,22 +221,43 @@
 
                     <tr>
 
-                        <td>{{ $booking->booking_number }}</td>
-
                         <td>
+
+                            <span class="booking-reference"
+                                  title="{{ $booking->booking_number }}">
+
+                                {{ $booking->booking_number }}
+
+                            </span>
+
+                        </td>
+
+                        <td class="visitor-name">
                             {{ $booking->user?->name ?? 'Unavailable' }}
                         </td>
 
-                        <td>{{ $booking->visitor_count }}</td>
+                        <td>
 
-                        <td>{{ $booking->timeSlot?->start_at ?? '-' }}</td>
+                            <span class="visitor-number">
+                                {{ $booking->visitor_count }}
+                            </span>
 
-                        <td>{{ $booking->check_in_time }}</td>
+                        </td>
+
+                        <td class="queue-date">
+                            {{ $booking->timeSlot?->start_at ?? '-' }}
+                        </td>
+
+                        <td class="queue-date">
+                            {{ $booking->check_in_time }}
+                        </td>
 
                         <td>
+
                             <span class="status waiting">
                                 Waiting
                             </span>
+
                         </td>
 
                         <td>
@@ -228,12 +269,7 @@
                                 @method('PATCH')
 
                                 <button type="submit"
-                                        style="background: #20354b;
-                                               color: white;
-                                               padding: 8px 14px;
-                                               border: none;
-                                               border-radius: 6px;
-                                               cursor: pointer;">
+                                        class="queue-btn entry">
 
                                     Allow Entry
 
@@ -276,11 +312,19 @@
 
 @if($status === 'all' || $status === 'inside')
 
-<div class="table-card">
+<div class="table-card queue-table">
 
-    <div class="section-heading">
-        <h2>Inside Visitors</h2>
-        <p>Visitors currently inside the museum.</p>
+    <div class="queue-table-heading">
+
+        <div>
+            <h2>Inside Visitors</h2>
+            <p>Visitors currently inside the museum.</p>
+        </div>
+
+        <span class="queue-count inside">
+            {{ $insideBookings->total() }} Bookings
+        </span>
+
     </div>
 
     <div class="table-responsive">
@@ -305,22 +349,43 @@
 
                     <tr>
 
-                        <td>{{ $booking->booking_number }}</td>
-
                         <td>
+
+                            <span class="booking-reference"
+                                  title="{{ $booking->booking_number }}">
+
+                                {{ $booking->booking_number }}
+
+                            </span>
+
+                        </td>
+
+                        <td class="visitor-name">
                             {{ $booking->user?->name ?? 'Unavailable' }}
                         </td>
 
-                        <td>{{ $booking->visitor_count }}</td>
+                        <td>
 
-                        <td>{{ $booking->timeSlot?->start_at ?? '-' }}</td>
+                            <span class="visitor-number">
+                                {{ $booking->visitor_count }}
+                            </span>
 
-                        <td>{{ $booking->entry_time }}</td>
+                        </td>
+
+                        <td class="queue-date">
+                            {{ $booking->timeSlot?->start_at ?? '-' }}
+                        </td>
+
+                        <td class="queue-date">
+                            {{ $booking->entry_time }}
+                        </td>
 
                         <td>
+
                             <span class="status inside">
                                 Inside
                             </span>
+
                         </td>
 
                         <td>
@@ -332,12 +397,7 @@
                                 @method('PATCH')
 
                                 <button type="submit"
-                                        style="background: #20354b;
-                                               color: white;
-                                               padding: 8px 14px;
-                                               border: none;
-                                               border-radius: 6px;
-                                               cursor: pointer;">
+                                        class="queue-btn complete">
 
                                     Complete Visit
 
