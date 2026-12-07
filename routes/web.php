@@ -29,6 +29,8 @@ use App\Http\Controllers\Visitor\MyReviewController;
 use App\Http\Controllers\Visitor\NotificationController;
 use App\Http\Controllers\Visitor\ProfileController as VisitorProfileController;
 use App\Http\Controllers\Staff\QRScannerController;
+
+use App\Http\Controllers\Staff\QueueController;
 // Landing Page
 
 Route::get('/museum', [LandingController::class, 'index'])
@@ -393,7 +395,12 @@ Route::middleware(['auth', 'staff'])
     [QRScannerController::class, 'checkIn'])
     ->name('scanner.checkIn');
 
+    Route::get('/queue', [QueueController::class, 'index'])
+    ->name('queue.index');
+
     });
+
+
 
 
 // Public Campaign Link
