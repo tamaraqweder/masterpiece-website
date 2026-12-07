@@ -21,7 +21,8 @@
 
 @if(session('success'))
 
-    <div class="table-card" style="margin-bottom: 15px; background: #dcefff;">
+    <div class="table-card"
+         style="margin-bottom: 15px; background: #dcefff;">
 
         {{ session('success') }}
 
@@ -34,7 +35,8 @@
 
 @if($errors->any())
 
-    <div class="table-card" style="margin-bottom: 15px; background: #ffe1da;">
+    <div class="table-card"
+         style="margin-bottom: 15px; background: #ffe1da;">
 
         @foreach($errors->all() as $error)
 
@@ -47,13 +49,47 @@
 @endif
 
 
-{{-- Verify Booking --}}
+{{-- Camera Scanner --}}
+
+<div class="table-card" style="margin-bottom: 18px;">
+
+    <h2>Scan QR Code</h2>
+
+    <p style="margin: 10px 0;">
+        Use your camera to scan the visitor ticket.
+    </p>
+
+    <div id="qr-reader"
+         style="width: 100%; max-width: 400px;">
+    </div>
+
+    <div style="margin-top: 15px;">
+
+        <button type="button" id="start-camera">
+            Open Camera
+        </button>
+
+        <button type="button" id="stop-camera" disabled>
+            Stop Camera
+        </button>
+
+    </div>
+
+    <p id="camera-message"
+       style="margin-top: 10px; color: #b04a37;">
+    </p>
+
+</div>
+
+
+{{-- Manual Verification --}}
 
 <div class="table-card">
 
     <h2>Verify Booking</h2>
 
     <form method="POST"
+          id="verify-form"
           action="{{ route('staff.scanner.verify') }}"
           style="margin-top: 15px;">
 
@@ -98,7 +134,9 @@
 
                 <tr>
                     <th>Visitor Name</th>
-                    <td>{{ $booking->user?->name ?? 'Unavailable' }}</td>
+                    <td>
+                        {{ $booking->user?->name ?? 'Unavailable' }}
+                    </td>
                 </tr>
 
                 <tr>
@@ -120,7 +158,6 @@
 
                 <tr>
                     <th>Status</th>
-
                     <td>
                         <span class="status {{ $booking->status }}">
                             {{ ucfirst($booking->status) }}
@@ -130,7 +167,6 @@
 
                 <tr>
                     <th>Check-in Time</th>
-
                     <td>
                         {{ $booking->check_in_time ?? 'Not checked in' }}
                     </td>
@@ -140,8 +176,6 @@
 
         </div>
 
-
-        {{-- Check In Action --}}
 
         @if($booking->status === 'confirmed')
 
@@ -169,9 +203,7 @@
         @else
 
             <p style="margin-top: 15px;">
-
                 This booking is not eligible for check-in.
-
             </p>
 
         @endif
@@ -181,3 +213,12 @@
 @endif
 
 @endsection
+
+
+@push('scripts')
+
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+<script src="{{ asset('js/staff/scanner.js') }}"></script>
+
+@endpush
