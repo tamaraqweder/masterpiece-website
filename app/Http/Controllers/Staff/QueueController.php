@@ -11,8 +11,6 @@ class QueueController extends Controller
 
     public function index()
     {
-        // Waiting Bookings
-
         $waitingBookings = Booking::with([
             'user',
             'timeSlot'
@@ -22,8 +20,6 @@ class QueueController extends Controller
         ->paginate(5, ['*'], 'waiting_page');
 
 
-        // Inside Bookings
-
         $insideBookings = Booking::with([
             'user',
             'timeSlot'
@@ -32,8 +28,6 @@ class QueueController extends Controller
         ->orderBy('entry_time', 'asc')
         ->paginate(5, ['*'], 'inside_page');
 
-
-        // Statistics
 
         $waitingCount = Booking::where('status', 'waiting')
             ->count();
@@ -56,5 +50,33 @@ class QueueController extends Controller
             'insideCount',
             'insideVisitors'
         ));
+    }
+
+
+    // 2. Allow Visitor Entry
+
+    public function allowEntry($id)
+    {
+        $booking = Booking::findOrFail($id);
+
+        $updated = Booking::where('id', $booking->id)
+            ->where('status', 'waiting')
+            ->update([
+                'status' => 'inside',
+                'entry_time' => now(),
+            ]);
+
+        if (!$updated) {
+
+            return redirect()
+                ->route('staff.queue.index')
+                ->withErrors([
+                    'booking' => 'This booking is not eligible for entry.'
+                ]);
+        }
+
+        return redirect()
+            ->route('staff.queue.index')
+            ->with('success', 'Visitor entry confirmed successfully.');
     }
 }

@@ -15,6 +15,34 @@
 </div>
 
 
+{{-- Success Message --}}
+
+@if(session('success'))
+
+    <div class="table-card sky" style="margin-bottom: 15px;">
+        {{ session('success') }}
+    </div>
+
+@endif
+
+
+{{-- Error Messages --}}
+
+@if($errors->any())
+
+    <div class="table-card coral" style="margin-bottom: 15px;">
+
+        @foreach($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+
+    </div>
+
+@endif
+
+
+{{-- Statistics --}}
+
 <div class="stats-grid">
 
     <div class="stat-card yellow">
@@ -40,50 +68,187 @@
 </div>
 
 
+{{-- Waiting Queue --}}
+
 <div class="table-card">
 
-    <h2>Waiting Queue</h2>
+    <div class="section-heading">
 
-    @forelse($waitingBookings as $booking)
+        <h2>Waiting Queue</h2>
 
-        <p>
-            {{ $booking->booking_number }} |
-            {{ $booking->user?->name ?? 'Unavailable' }} |
-            {{ $booking->visitor_count }} Visitors |
-            {{ $booking->check_in_time }}
-        </p>
+        <p>Visitors waiting to enter the museum.</p>
 
-    @empty
+    </div>
 
-        <p>No waiting bookings.</p>
+    <div class="table-responsive">
 
-    @endforelse
+        <table>
 
-    {{ $waitingBookings->withQueryString()->links('components.pagination.visitor') }}
+            <thead>
+
+                <tr>
+                    <th>Booking Number</th>
+                    <th>Visitor Name</th>
+                    <th>Visitors</th>
+                    <th>Check-in Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @forelse($waitingBookings as $booking)
+
+                    <tr>
+
+                        <td>{{ $booking->booking_number }}</td>
+
+                        <td>
+                            {{ $booking->user?->name ?? 'Unavailable' }}
+                        </td>
+
+                        <td>{{ $booking->visitor_count }}</td>
+
+                        <td>{{ $booking->check_in_time }}</td>
+
+                        <td>
+                            <span class="status waiting">
+                                Waiting
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <form method="POST"
+                                  action="{{ route('staff.queue.allowEntry', $booking->id) }}">
+
+                                @csrf
+                                @method('PATCH')
+
+                                <button type="submit"
+                                        style="background: #20354b;
+                                               color: white;
+                                               padding: 8px 14px;
+                                               border: none;
+                                               border-radius: 6px;
+                                               cursor: pointer;">
+
+                                    Allow Entry
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                @empty
+
+                    <tr>
+
+                        <td colspan="6" class="empty-state">
+                            No waiting bookings.
+                        </td>
+
+                    </tr>
+
+                @endforelse
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="pagination-container">
+
+        {{ $waitingBookings->withQueryString()->links('components.pagination.visitor') }}
+
+    </div>
 
 </div>
 
 
+{{-- Inside Visitors --}}
+
 <div class="table-card" style="margin-top: 15px;">
 
-    <h2>Inside Visitors</h2>
+    <div class="section-heading">
 
-    @forelse($insideBookings as $booking)
+        <h2>Inside Visitors</h2>
 
-        <p>
-            {{ $booking->booking_number }} |
-            {{ $booking->user?->name ?? 'Unavailable' }} |
-            {{ $booking->visitor_count }} Visitors |
-            {{ $booking->entry_time }}
-        </p>
+        <p>Visitors currently inside the museum.</p>
 
-    @empty
+    </div>
 
-        <p>No visitors inside.</p>
+    <div class="table-responsive">
 
-    @endforelse
+        <table>
 
-    {{ $insideBookings->withQueryString()->links('components.pagination.visitor') }}
+            <thead>
+
+                <tr>
+                    <th>Booking Number</th>
+                    <th>Visitor Name</th>
+                    <th>Visitors</th>
+                    <th>Entry Time</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @forelse($insideBookings as $booking)
+
+                    <tr>
+
+                        <td>{{ $booking->booking_number }}</td>
+
+                        <td>
+                            {{ $booking->user?->name ?? 'Unavailable' }}
+                        </td>
+
+                        <td>{{ $booking->visitor_count }}</td>
+
+                        <td>{{ $booking->entry_time }}</td>
+
+                        <td>
+
+                            <span class="status inside">
+                                Inside
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                @empty
+
+                    <tr>
+
+                        <td colspan="5" class="empty-state">
+                            No visitors inside.
+                        </td>
+
+                    </tr>
+
+                @endforelse
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="pagination-container">
+
+        {{ $insideBookings->withQueryString()->links('components.pagination.visitor') }}
+
+    </div>
 
 </div>
 

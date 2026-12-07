@@ -398,6 +398,10 @@ Route::middleware(['auth', 'staff'])
     Route::get('/queue', [QueueController::class, 'index'])
     ->name('queue.index');
 
+    Route::patch('/queue/{id}/allow-entry',
+    [QueueController::class, 'allowEntry'])
+    ->name('queue.allowEntry');
+
     });
 
 
