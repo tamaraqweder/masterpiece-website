@@ -360,3 +360,62 @@
     }
 
 }
+/* Compact Scanner Layout */
+
+.scanner-grid {
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.scanner-card {
+    padding: 14px;
+}
+
+.scanner-heading {
+    margin-bottom: 12px;
+}
+
+.scanner-heading h2 {
+    font-size: 18px;
+}
+
+.camera-area {
+    min-height: 210px;
+    padding: 8px;
+}
+
+.scanner-actions {
+    margin-top: 10px;
+    gap: 8px;
+}
+
+.scanner-btn {
+    min-height: 36px;
+    padding: 8px 14px;
+}
+
+.verify-form {
+    gap: 8px;
+}
+
+.verify-form input {
+    padding: 10px;
+}
+
+.scanner-guide {
+    margin-top: 12px;
+    padding: 12px;
+}
+
+.guide-step {
+    margin-bottom: 8px;
+}
+
+.scanner-empty {
+    padding: 15px;
+}
+
+.booking-detail {
+    padding: 10px;
+    gap: 6px;
+}
