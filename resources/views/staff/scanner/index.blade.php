@@ -2,46 +2,44 @@
 
 @section('title', 'QR Scanner')
 
+@push('styles')
+<link rel="stylesheet"
+      href="{{ asset('css/staff/scanner.css') }}">
+@endpush
+
 @section('content')
 
 <div class="page-heading">
 
     <div>
         <span class="eyebrow">STAFF PORTAL</span>
-
         <h1>QR Scanner</h1>
+        <p>Scan visitor tickets and manage check-ins.</p>
+    </div>
 
-        <p>Scan visitor tickets and verify bookings.</p>
+    <div class="date-badge">
+        {{ now()->format('l, d M Y') }}
     </div>
 
 </div>
 
 
-{{-- Success Message --}}
+{{-- Messages --}}
 
 @if(session('success'))
 
-    <div class="table-card"
-         style="margin-bottom: 15px; background: #dcefff;">
-
+    <div class="scanner-alert success" role="status">
         {{ session('success') }}
-
     </div>
 
 @endif
 
-
-{{-- Error Messages --}}
-
 @if($errors->any())
 
-    <div class="table-card"
-         style="margin-bottom: 15px; background: #ffe1da;">
+    <div class="scanner-alert error" role="alert">
 
         @foreach($errors->all() as $error)
-
             <p>{{ $error }}</p>
-
         @endforeach
 
     </div>
@@ -49,68 +47,112 @@
 @endif
 
 
-{{-- Camera Scanner --}}
+<div class="scanner-grid">
 
-<div class="table-card" style="margin-bottom: 18px;">
+    {{-- Camera --}}
 
-    <h2>Scan QR Code</h2>
+    <section class="scanner-card">
 
-    <p style="margin: 10px 0;">
-        Use your camera to scan the visitor ticket.
-    </p>
+        <div class="scanner-heading">
 
-    <div id="qr-reader"
-         style="width: 100%; max-width: 400px;">
-    </div>
+            <span class="scanner-label">CAMERA SCANNER</span>
 
-    <div style="margin-top: 15px;">
+            <h2>Scan QR Code</h2>
 
-        <button type="button" id="start-camera">
-            Open Camera
-        </button>
+            <p>Position the visitor's QR code in front of the camera.</p>
 
-        <button type="button" id="stop-camera" disabled>
-            Stop Camera
-        </button>
+        </div>
 
-    </div>
+        <div class="camera-area">
 
-    <p id="camera-message"
-       style="margin-top: 10px; color: #b04a37;">
-    </p>
+            <div id="qr-reader"></div>
 
-</div>
+        </div>
+
+        <div class="scanner-actions">
+
+            <button type="button"
+                    id="start-camera"
+                    class="scanner-btn primary">
+                Open Camera
+            </button>
+
+            <button type="button"
+                    id="stop-camera"
+                    class="scanner-btn secondary"
+                    disabled>
+                Stop Camera
+            </button>
+
+        </div>
+
+        <p id="camera-message" role="status"></p>
+
+    </section>
 
 
-{{-- Manual Verification --}}
+    {{-- Manual Verification --}}
 
-<div class="table-card">
+    <section class="scanner-card">
 
-    <h2>Verify Booking</h2>
+        <div class="scanner-heading">
 
-    <form method="POST"
-          id="verify-form"
-          action="{{ route('staff.scanner.verify') }}"
-          style="margin-top: 15px;">
+            <span class="scanner-label">MANUAL SEARCH</span>
 
-        @csrf
+            <h2>Verify Booking</h2>
 
-        <label for="code">
-            QR Code or Booking Number
-        </label>
+            <p>Search for a booking using its unique booking number.</p>
 
-        <input type="text"
-               id="code"
-               name="code"
-               value="{{ old('code') }}"
-               placeholder="Enter booking number"
-               required>
+        </div>
 
-        <button type="submit">
-            Verify Booking
-        </button>
+        <form method="POST"
+              id="verify-form"
+              class="verify-form"
+              action="{{ route('staff.scanner.verify') }}">
 
-    </form>
+            @csrf
+
+            <label for="code">
+                QR Code or Booking Number
+            </label>
+
+            <input type="text"
+                   id="code"
+                   name="code"
+                   value="{{ old('code') }}"
+                   placeholder="Enter booking number"
+                   autocomplete="off"
+                   required>
+
+            <button type="submit"
+                    class="scanner-btn primary">
+                Verify Booking
+            </button>
+
+        </form>
+
+        <div class="scanner-guide">
+
+            <h3>How it works</h3>
+
+            <div class="guide-step">
+                <span>1</span>
+                Scan a QR code or enter a booking number.
+            </div>
+
+            <div class="guide-step">
+                <span>2</span>
+                Review the visitor's booking details.
+            </div>
+
+            <div class="guide-step">
+                <span>3</span>
+                Confirm the visitor's check-in.
+            </div>
+
+        </div>
+
+    </section>
 
 </div>
 
@@ -119,94 +161,126 @@
 
 @if(isset($booking))
 
-    <div class="table-card" style="margin-top: 18px;">
+    <section class="scanner-card booking-result">
 
-        <h2>Booking Details</h2>
+        <div class="result-heading">
 
-        <div class="table-responsive">
+            <div class="scanner-heading">
 
-            <table>
+                <span class="scanner-label">
+                    VERIFICATION RESULT
+                </span>
 
-                <tr>
-                    <th>Booking Number</th>
-                    <td>{{ $booking->booking_number }}</td>
-                </tr>
+                <h2>Booking Details</h2>
 
-                <tr>
-                    <th>Visitor Name</th>
-                    <td>
-                        {{ $booking->user?->name ?? 'Unavailable' }}
-                    </td>
-                </tr>
+                <p>Review the booking before confirming arrival.</p>
 
-                <tr>
-                    <th>Visitors</th>
-                    <td>{{ $booking->visitor_count }}</td>
-                </tr>
+            </div>
 
-                <tr>
-                    <th>Visit Date</th>
-                    <td>
-                        {{ $booking->timeSlot?->start_at ?? 'Unavailable' }}
-                    </td>
-                </tr>
-
-                <tr>
-                    <th>Total Price</th>
-                    <td>{{ $booking->total_price }} JOD</td>
-                </tr>
-
-                <tr>
-                    <th>Status</th>
-                    <td>
-                        <span class="status {{ $booking->status }}">
-                            {{ ucfirst($booking->status) }}
-                        </span>
-                    </td>
-                </tr>
-
-                <tr>
-                    <th>Check-in Time</th>
-                    <td>
-                        {{ $booking->check_in_time ?? 'Not checked in' }}
-                    </td>
-                </tr>
-
-            </table>
+            <span class="status {{ $booking->status }}">
+                {{ ucfirst($booking->status) }}
+            </span>
 
         </div>
 
 
-        @if($booking->status === 'confirmed')
+        <div class="booking-details-grid">
 
-            <form method="POST"
-                  action="{{ route('staff.scanner.checkIn', $booking->id) }}"
-                  style="margin-top: 20px;">
+            <div class="booking-detail booking-reference">
 
-                @csrf
-                @method('PATCH')
+                <span>Booking Number</span>
 
-                <button type="submit"
-                        style="background: #20354b;
-                               color: white;
-                               padding: 12px 24px;
-                               border: none;
-                               border-radius: 8px;
-                               cursor: pointer;">
+                <strong>{{ $booking->booking_number }}</strong>
 
-                    Check In
+            </div>
 
-                </button>
+            <div class="booking-detail">
 
-            </form>
+                <span>Visitor Name</span>
 
-        @else
+                <strong>
+                    {{ $booking->user?->name ?? 'Unavailable' }}
+                </strong>
 
-            <p style="margin-top: 15px;">
-                This booking is not eligible for check-in.
-            </p>
+            </div>
 
-        @endif
+            <div class="booking-detail">
+
+                <span>Visitors</span>
+
+                <strong>{{ $booking->visitor_count }}</strong>
+
+            </div>
+
+            <div class="booking-detail">
+
+                <span>Visit Date</span>
+
+                <strong>
+                    {{ $booking->timeSlot?->start_at ?? 'Unavailable' }}
+                </strong>
+
+            </div>
+
+            <div class="booking-detail">
+
+                <span>Total Price</span>
+
+                <strong>{{ $booking->total_price }} JOD</strong>
+
+            </div>
+
+            <div class="booking-detail">
+
+                <span>Check-in Time</span>
+
+                <strong>
+                    {{ $booking->check_in_time ?? 'Not checked in' }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="result-footer">
+
+            @if($booking->status === 'confirmed')
+
+                <form method="POST"
+                      action="{{ route('staff.scanner.checkIn', $booking->id) }}">
+
+                    @csrf
+                    @method('PATCH')
+
+                    <button type="submit"
+                            class="scanner-btn primary">
+
+                        Confirm Check In
+
+                    </button>
+
+                </form>
+
+            @else
+
+                <p class="booking-notice">
+                    This booking is not eligible for check-in.
+                </p>
+
+            @endif
+
+        </div>
+
+    </section>
+
+@else
+
+    <div class="scanner-empty">
+
+        <h3>No booking selected</h3>
+
+        <p>Scan a QR code or search for a booking to view its details.</p>
 
     </div>
 

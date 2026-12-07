@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -12,6 +13,7 @@
           href="{{ asset('css/staff/layout.css') }}">
 
     @stack('styles')
+
 </head>
 
 <body>
@@ -27,14 +29,18 @@
 
             <a href="{{ route('staff.dashboard') }}"
                class="{{ request()->routeIs('staff.dashboard') ? 'active' : '' }}">
-
                 Dashboard
+            </a>
 
+            <a href="{{ route('staff.scanner.index') }}"
+               class="{{ request()->routeIs('staff.scanner.*') ? 'active' : '' }}">
+                QR Scanner
             </a>
 
         </nav>
 
-        <form action="{{ route('logout') }}" method="POST"
+        <form action="{{ route('logout') }}"
+              method="POST"
               class="logout-form">
 
             @csrf
@@ -44,6 +50,7 @@
         </form>
 
     </aside>
+
 
     <main class="main-content">
 

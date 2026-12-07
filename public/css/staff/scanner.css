@@ -1,0 +1,362 @@
+/* Scanner Layout */
+
+.scanner-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.scanner-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    min-width: 0;
+}
+
+
+/* Headings */
+
+.scanner-heading {
+    margin-bottom: 16px;
+}
+
+.scanner-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.3px;
+    color: var(--muted);
+    margin-bottom: 7px;
+}
+
+.scanner-heading h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.scanner-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* Camera */
+
+.camera-area {
+    min-height: 280px;
+    background: var(--cream);
+    border: 2px dashed #c8d5df;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    overflow: hidden;
+}
+
+#qr-reader {
+    width: 100%;
+    max-width: 400px;
+}
+
+#qr-reader:empty {
+    width: 130px;
+    height: 130px;
+    border: 3px dashed var(--navy);
+    border-radius: 14px;
+    opacity: 0.25;
+}
+
+#qr-reader video {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+#camera-message {
+    color: #a33e30;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#camera-message:not(:empty) {
+    margin-top: 10px;
+}
+
+
+/* Buttons */
+
+.scanner-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.scanner-actions button {
+    flex: 1;
+}
+
+.scanner-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.scanner-btn.primary {
+    background: var(--navy);
+    color: white;
+}
+
+.scanner-btn.primary:hover:not(:disabled) {
+    background: #314c65;
+}
+
+.scanner-btn.secondary {
+    background: var(--cream);
+    color: var(--navy);
+    border-color: var(--line);
+}
+
+.scanner-btn.secondary:hover:not(:disabled) {
+    background: var(--sky);
+}
+
+.scanner-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* Manual Search */
+
+.verify-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.verify-form label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.verify-form input {
+    width: 100%;
+    padding: 13px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--navy);
+    font: inherit;
+}
+
+.verify-form input:focus {
+    outline: 2px solid #a9c9e2;
+    border-color: var(--navy);
+}
+
+.verify-form input::placeholder {
+    color: #929aa3;
+}
+
+
+/* Scanner Guide */
+
+.scanner-guide {
+    margin-top: 18px;
+    padding: 14px;
+    background: var(--sky);
+    border-radius: 10px;
+}
+
+.scanner-guide h3 {
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+
+.guide-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.guide-step:last-child {
+    margin-bottom: 0;
+}
+
+.guide-step span {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--navy);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+
+/* Alerts */
+
+.scanner-alert {
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.scanner-alert.success {
+    background: var(--sky);
+    border: 1px solid #bdd7ed;
+}
+
+.scanner-alert.error {
+    background: var(--coral);
+    border: 1px solid #efc1b6;
+    color: #8f382d;
+}
+
+
+/* Booking Details */
+
+.result-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.result-heading .status {
+    font-size: 12px;
+    padding: 7px 14px;
+}
+
+.booking-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.booking-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 13px;
+    min-width: 0;
+}
+
+.booking-detail span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.booking-detail strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.booking-reference {
+    grid-column: 1 / -1;
+    background: var(--sky);
+}
+
+.result-footer {
+    margin-top: 14px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.booking-notice {
+    width: 100%;
+    background: var(--yellow);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+
+/* Empty State */
+
+.scanner-empty {
+    text-align: center;
+    padding: 22px 15px;
+    border: 1px dashed var(--line);
+    background: var(--paper);
+    border-radius: 10px;
+}
+
+.scanner-empty h3 {
+    margin: 0 0 7px;
+    font-size: 15px;
+}
+
+.scanner-empty p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+
+    .booking-details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .scanner-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .scanner-card {
+        padding: 14px;
+    }
+
+    .booking-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .camera-area {
+        min-height: 260px;
+    }
+
+    .scanner-actions {
+        flex-direction: column;
+    }
+
+    .result-heading {
+        flex-wrap: wrap;
+    }
+
+    .result-footer form,
+    .result-footer button {
+        width: 100%;
+    }
+
+}
