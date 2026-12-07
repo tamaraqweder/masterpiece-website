@@ -1,0 +1,400 @@
+:root {
+    --navy: #20354b;
+    --cream: #faf7f1;
+    --paper: #fffdf8;
+    --sky: #dcefff;
+    --yellow: #fff0c4;
+    --coral: #ffe1da;
+    --muted: #657080;
+    --line: #e6e0d7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    font-size: 14px;
+}
+
+h1, h2, p {
+    margin: 0;
+}
+
+button, a {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Sidebar */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 210px;
+    background: var(--navy);
+    color: white;
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    padding: 8px 10px 24px;
+}
+
+.brand h2 {
+    font-size: 26px;
+    color: #ffda76;
+}
+
+.brand p {
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar nav a {
+    color: white;
+    padding: 11px 14px;
+    border-radius: 8px;
+}
+
+.sidebar nav a.active,
+.sidebar nav a:hover {
+    background: var(--sky);
+    color: var(--navy);
+}
+
+.logout-form {
+    margin-top: auto;
+}
+
+.logout-form button {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ffffff50;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+/* Main Layout */
+
+.main-content {
+    margin-left: 210px;
+    min-height: 100vh;
+    min-width: 0;
+}
+
+.topbar {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.staff-account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--yellow);
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.page-content {
+    padding: 20px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+/* Page Heading */
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+.page-heading h1 {
+    font-size: 28px;
+    margin: 5px 0;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.date-badge {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12px;
+}
+
+/* Statistics */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.stat-card {
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    min-height: 90px;
+}
+
+.stat-card p {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    margin-top: 8px;
+}
+
+.sky {
+    background: var(--sky);
+}
+
+.yellow {
+    background: var(--yellow);
+}
+
+.coral {
+    background: var(--coral);
+}
+
+.cream {
+    background: var(--paper);
+}
+
+/* Table */
+
+.table-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    min-width: 0;
+}
+
+.section-heading {
+    margin-bottom: 14px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+th {
+    background: var(--cream);
+    text-align: left;
+    font-size: 12px;
+}
+
+th, td {
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+}
+
+/* Booking Status */
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    background: var(--cream);
+}
+
+.status.confirmed,
+.status.inside {
+    background: var(--sky);
+}
+
+.status.pending,
+.status.waiting {
+    background: var(--yellow);
+}
+
+.status.cancelled,
+.status.absent {
+    background: var(--coral);
+}
+
+.status.completed {
+    background: var(--navy);
+    color: white;
+}
+
+/* Pagination */
+
+.pagination-container {
+    margin-top: 14px;
+}
+
+.visitor-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pagination-info {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.pagination-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.pagination-link {
+    min-width: 30px;
+    height: 30px;
+    padding: 4px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--navy);
+}
+
+.pagination-link.active {
+    background: var(--navy);
+    color: white;
+}
+
+.pagination-link.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        padding: 14px;
+    }
+
+    .brand {
+        padding: 5px 8px 14px;
+    }
+
+    .logout-form {
+        margin-top: 14px;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .page-content {
+        padding: 14px;
+    }
+
+    .page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        padding: 12px 14px;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
