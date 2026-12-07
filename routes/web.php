@@ -386,6 +386,10 @@ Route::middleware(['auth', 'staff'])
             Route::get('/scanner', [QRScannerController::class, 'index'])
     ->name('scanner.index');
 
+
+    Route::post('/scanner/verify', [QRScannerController::class, 'verify'])
+    ->name('scanner.verify');
+
     });
 
 
