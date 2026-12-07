@@ -19,11 +19,11 @@ class QRScannerController extends Controller
 
     public function verify(Request $request)
     {
-        $validated = $request->validate([
+        $request->validate([
             'code' => 'required|string|max:255',
         ]);
 
-        $code = trim($validated['code']);
+        $code = trim($request->code);
 
         $booking = Booking::with([
             'user',
@@ -37,7 +37,6 @@ class QRScannerController extends Controller
         ->first();
 
         if (!$booking) {
-
             return redirect()
                 ->route('staff.scanner.index')
                 ->withInput()
@@ -47,5 +46,31 @@ class QRScannerController extends Controller
         }
 
         return view('staff.scanner.index', compact('booking'));
+    }
+
+    // 3. Check In Visitor
+
+    public function checkIn($id)
+    {
+        $booking = Booking::findOrFail($id);
+
+        $updated = Booking::where('id', $booking->id)
+            ->where('status', 'confirmed')
+            ->update([
+                'status' => 'waiting',
+                'check_in_time' => now(),
+            ]);
+
+        if (!$updated) {
+            return redirect()
+                ->route('staff.scanner.index')
+                ->withErrors([
+                    'code' => 'This booking cannot be checked in.'
+                ]);
+        }
+
+        return redirect()
+            ->route('staff.scanner.index')
+            ->with('success', 'Visitor checked in successfully.');
     }
 }

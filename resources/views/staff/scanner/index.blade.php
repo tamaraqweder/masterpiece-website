@@ -17,16 +17,51 @@
 </div>
 
 
+{{-- Success Message --}}
+
+@if(session('success'))
+
+    <div class="table-card" style="margin-bottom: 15px; background: #dcefff;">
+
+        {{ session('success') }}
+
+    </div>
+
+@endif
+
+
+{{-- Error Messages --}}
+
+@if($errors->any())
+
+    <div class="table-card" style="margin-bottom: 15px; background: #ffe1da;">
+
+        @foreach($errors->all() as $error)
+
+            <p>{{ $error }}</p>
+
+        @endforeach
+
+    </div>
+
+@endif
+
+
+{{-- Verify Booking --}}
+
 <div class="table-card">
 
     <h2>Verify Booking</h2>
 
     <form method="POST"
-          action="{{ route('staff.scanner.verify') }}">
+          action="{{ route('staff.scanner.verify') }}"
+          style="margin-top: 15px;">
 
         @csrf
 
-        <label for="code">QR Code or Booking Number</label>
+        <label for="code">
+            QR Code or Booking Number
+        </label>
 
         <input type="text"
                id="code"
@@ -39,18 +74,12 @@
             Verify Booking
         </button>
 
-        @error('code')
-
-            <p style="color: #b04a37;">
-                {{ $message }}
-            </p>
-
-        @enderror
-
     </form>
 
 </div>
 
+
+{{-- Booking Details --}}
 
 @if(isset($booking))
 
@@ -58,47 +87,94 @@
 
         <h2>Booking Details</h2>
 
-        <table>
+        <div class="table-responsive">
 
-            <tr>
-                <th>Booking Number</th>
-                <td>{{ $booking->booking_number }}</td>
-            </tr>
+            <table>
 
-            <tr>
-                <th>Visitor Name</th>
-                <td>{{ $booking->user?->name ?? 'Unavailable' }}</td>
-            </tr>
+                <tr>
+                    <th>Booking Number</th>
+                    <td>{{ $booking->booking_number }}</td>
+                </tr>
 
-            <tr>
-                <th>Visitors</th>
-                <td>{{ $booking->visitor_count }}</td>
-            </tr>
+                <tr>
+                    <th>Visitor Name</th>
+                    <td>{{ $booking->user?->name ?? 'Unavailable' }}</td>
+                </tr>
 
-            <tr>
-                <th>Visit Date</th>
+                <tr>
+                    <th>Visitors</th>
+                    <td>{{ $booking->visitor_count }}</td>
+                </tr>
 
-                <td>
-                    {{ $booking->timeSlot?->start_at ?? 'Unavailable' }}
-                </td>
-            </tr>
+                <tr>
+                    <th>Visit Date</th>
+                    <td>
+                        {{ $booking->timeSlot?->start_at ?? 'Unavailable' }}
+                    </td>
+                </tr>
 
-            <tr>
-                <th>Total Price</th>
-                <td>{{ $booking->total_price }} JOD</td>
-            </tr>
+                <tr>
+                    <th>Total Price</th>
+                    <td>{{ $booking->total_price }} JOD</td>
+                </tr>
 
-            <tr>
-                <th>Status</th>
+                <tr>
+                    <th>Status</th>
 
-                <td>
-                    <span class="status {{ $booking->status }}">
-                        {{ ucfirst($booking->status) }}
-                    </span>
-                </td>
-            </tr>
+                    <td>
+                        <span class="status {{ $booking->status }}">
+                            {{ ucfirst($booking->status) }}
+                        </span>
+                    </td>
+                </tr>
 
-        </table>
+                <tr>
+                    <th>Check-in Time</th>
+
+                    <td>
+                        {{ $booking->check_in_time ?? 'Not checked in' }}
+                    </td>
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        {{-- Check In Action --}}
+
+        @if($booking->status === 'confirmed')
+
+            <form method="POST"
+                  action="{{ route('staff.scanner.checkIn', $booking->id) }}"
+                  style="margin-top: 20px;">
+
+                @csrf
+                @method('PATCH')
+
+                <button type="submit"
+                        style="background: #20354b;
+                               color: white;
+                               padding: 12px 24px;
+                               border: none;
+                               border-radius: 8px;
+                               cursor: pointer;">
+
+                    Check In
+
+                </button>
+
+            </form>
+
+        @else
+
+            <p style="margin-top: 15px;">
+
+                This booking is not eligible for check-in.
+
+            </p>
+
+        @endif
 
     </div>
 

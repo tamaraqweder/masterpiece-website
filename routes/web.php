@@ -389,6 +389,9 @@ Route::middleware(['auth', 'staff'])
 
     Route::post('/scanner/verify', [QRScannerController::class, 'verify'])
     ->name('scanner.verify');
+    Route::patch('/scanner/{id}/check-in',
+    [QRScannerController::class, 'checkIn'])
+    ->name('scanner.checkIn');
 
     });
 
