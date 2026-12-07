@@ -32,6 +32,7 @@ use App\Http\Controllers\Staff\QRScannerController;
 
 use App\Http\Controllers\Staff\QueueController;
 use App\Http\Controllers\Staff\BookingController as StaffBookingController;
+use App\Http\Controllers\Staff\RewardController as StaffRewardController;
 // Landing Page
 
 Route::get('/museum', [LandingController::class, 'index'])
@@ -412,6 +413,12 @@ Route::middleware(['auth', 'staff'])
 
     Route::get('/bookings/{id}', [StaffBookingController::class, 'show'])
     ->name('bookings.show');
+
+    Route::get('/rewards', [StaffRewardController::class, 'index'])
+    ->name('rewards.index');
+
+Route::get('/rewards/search', [StaffRewardController::class, 'search'])
+    ->name('rewards.search');
 
     });
 
