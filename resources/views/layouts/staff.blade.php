@@ -49,6 +49,13 @@
 
             </a>
 
+            <a href="{{ route('staff.bookings.index') }}"
+               class="{{ request()->routeIs('staff.bookings.*') ? 'active' : '' }}">
+
+                Bookings
+
+            </a>
+
         </nav>
 
         <form action="{{ route('logout') }}"
