@@ -1,0 +1,135 @@
+/* Booking Summary */
+
+.booking-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+    background: #dcefff;
+}
+
+.booking-summary div {
+    min-width: 0;
+}
+
+.booking-summary p {
+    font-size: 12px;
+    color: #657080;
+    margin-bottom: 6px;
+}
+
+.booking-summary h2 {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+
+/* Booking Details */
+
+.booking-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e6e0d7;
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-item span {
+    font-size: 12px;
+    color: #657080;
+}
+
+.detail-item strong {
+    font-size: 14px;
+    color: #20354b;
+    overflow-wrap: anywhere;
+}
+
+.booking-section {
+    margin-bottom: 15px;
+}
+
+
+/* Timeline */
+
+.timeline {
+    padding: 5px 10px;
+}
+
+.timeline-item {
+    display: flex;
+    position: relative;
+    gap: 15px;
+    padding-bottom: 20px;
+}
+
+.timeline-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    bottom: 0;
+    left: 6px;
+    width: 2px;
+    background: #e6e0d7;
+}
+
+.timeline-dot {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    border: 2px solid #e6e0d7;
+    border-radius: 50%;
+    background: #faf7f1;
+    position: relative;
+    z-index: 1;
+}
+
+.timeline-item.recorded .timeline-dot {
+    background: #20354b;
+    border-color: #20354b;
+}
+
+.timeline-content strong {
+    font-size: 13px;
+    color: #20354b;
+}
+
+.timeline-content p {
+    font-size: 12px;
+    color: #657080;
+    margin-top: 5px;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+    .booking-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-summary {
+        flex-wrap: wrap;
+    }
+
+    .booking-summary h2 {
+        font-size: 14px;
+    }
+}

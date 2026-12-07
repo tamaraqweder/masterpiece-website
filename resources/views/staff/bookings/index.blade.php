@@ -227,7 +227,7 @@
                     <th>Visit Date</th>
                     <th>Total Price</th>
                     <th>Status</th>
-                    <th>Created At</th>
+                    <th>Created At</th><th>Action</th>
                 </tr>
 
             </thead>
@@ -293,13 +293,19 @@
 
                         </td>
 
-                    </tr>
+                    <td>
+    <a href="{{ route('staff.bookings.show', $booking->id) }}"
+       class="queue-btn primary">
+        View Details
+    </a>
+</td>
+</tr>
 
-                @empty
+@empty
 
                     <tr>
 
-                        <td colspan="7" class="empty-state">
+                        <td colspan="8" class="empty-state">
 
                             No bookings found.
 

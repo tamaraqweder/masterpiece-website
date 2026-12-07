@@ -410,6 +410,9 @@ Route::middleware(['auth', 'staff'])
     Route::get('/bookings', [StaffBookingController::class, 'index'])
     ->name('bookings.index');
 
+    Route::get('/bookings/{id}', [StaffBookingController::class, 'show'])
+    ->name('bookings.show');
+
     });
 
 

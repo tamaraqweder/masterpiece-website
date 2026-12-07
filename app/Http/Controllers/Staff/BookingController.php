@@ -101,4 +101,15 @@ class BookingController extends Controller
             'sort'
         ));
     }
+
+    public function show($id)
+{
+    $booking = Booking::with([
+        'user',
+        'timeSlot',
+        'bookingTickets.ticketType'
+    ])->findOrFail($id);
+
+    return view('staff.bookings.show', compact('booking'));
+}
 }
