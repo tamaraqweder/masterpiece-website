@@ -19,8 +19,11 @@
 
 @if(session('success'))
 
-    <div class="table-card sky" style="margin-bottom: 15px;">
+    <div class="table-card"
+         style="margin-bottom: 15px; background: #dcefff;">
+
         {{ session('success') }}
+
     </div>
 
 @endif
@@ -30,7 +33,8 @@
 
 @if($errors->any())
 
-    <div class="table-card coral" style="margin-bottom: 15px;">
+    <div class="table-card"
+         style="margin-bottom: 15px; background: #ffe1da;">
 
         @foreach($errors->all() as $error)
             <p>{{ $error }}</p>
@@ -196,6 +200,7 @@
                     <th>Visitors</th>
                     <th>Entry Time</th>
                     <th>Status</th>
+                    <th>Action</th>
                 </tr>
 
             </thead>
@@ -224,13 +229,37 @@
 
                         </td>
 
+                        <td>
+
+                            <form method="POST"
+                                  action="{{ route('staff.queue.completeVisit', $booking->id) }}">
+
+                                @csrf
+                                @method('PATCH')
+
+                                <button type="submit"
+                                        style="background: #20354b;
+                                               color: white;
+                                               padding: 8px 14px;
+                                               border: none;
+                                               border-radius: 6px;
+                                               cursor: pointer;">
+
+                                    Complete Visit
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
                     </tr>
 
                 @empty
 
                     <tr>
 
-                        <td colspan="5" class="empty-state">
+                        <td colspan="6" class="empty-state">
                             No visitors inside.
                         </td>
 

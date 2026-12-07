@@ -402,6 +402,10 @@ Route::middleware(['auth', 'staff'])
     [QueueController::class, 'allowEntry'])
     ->name('queue.allowEntry');
 
+    Route::patch('/queue/{id}/complete-visit',
+    [QueueController::class, 'completeVisit'])
+    ->name('queue.completeVisit');
+
     });
 
 

@@ -79,4 +79,32 @@ class QueueController extends Controller
             ->route('staff.queue.index')
             ->with('success', 'Visitor entry confirmed successfully.');
     }
+
+
+    // 3. Complete Visitor Visit
+
+    public function completeVisit($id)
+    {
+        $booking = Booking::findOrFail($id);
+
+        $updated = Booking::where('id', $booking->id)
+            ->where('status', 'inside')
+            ->update([
+                'status' => 'completed',
+                'completion_time' => now(),
+            ]);
+
+        if (!$updated) {
+
+            return redirect()
+                ->route('staff.queue.index')
+                ->withErrors([
+                    'booking' => 'This visit cannot be completed.'
+                ]);
+        }
+
+        return redirect()
+            ->route('staff.queue.index')
+            ->with('success', 'Visit completed successfully.');
+    }
 }
