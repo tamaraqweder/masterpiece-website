@@ -31,6 +31,7 @@ use App\Http\Controllers\Visitor\ProfileController as VisitorProfileController;
 use App\Http\Controllers\Staff\QRScannerController;
 
 use App\Http\Controllers\Staff\QueueController;
+use App\Http\Controllers\Staff\BookingController as StaffBookingController;
 // Landing Page
 
 Route::get('/museum', [LandingController::class, 'index'])
@@ -405,6 +406,9 @@ Route::middleware(['auth', 'staff'])
     Route::patch('/queue/{id}/complete-visit',
     [QueueController::class, 'completeVisit'])
     ->name('queue.completeVisit');
+
+    Route::get('/bookings', [StaffBookingController::class, 'index'])
+    ->name('bookings.index');
 
     });
 
