@@ -420,6 +420,9 @@ Route::middleware(['auth', 'staff'])
 Route::get('/rewards/search', [StaffRewardController::class, 'search'])
     ->name('rewards.search');
 
+    Route::patch('/rewards/{id}/receive', [StaffRewardController::class, 'markAsReceived'])
+        ->name('rewards.receive');
+
     });
 
 

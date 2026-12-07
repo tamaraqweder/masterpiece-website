@@ -4,11 +4,12 @@ namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
 use App\Models\ChildPassport;
+use App\Models\ChildReward;
 use Illuminate\Http\Request;
 
 class RewardController extends Controller
 {
-    // 1. Display Reward Redemption Page
+    // 1. Display Page
 
     public function index()
     {
@@ -16,7 +17,7 @@ class RewardController extends Controller
     }
 
 
-    // 2. Search for Child or Parent
+    // 2. Search
 
     public function search(Request $request)
     {
@@ -51,5 +52,51 @@ class RewardController extends Controller
             'children',
             'search'
         ));
+    }
+
+
+    // 3. Redeem Physical Reward
+
+    public function markAsReceived(Request $request, $id)
+    {
+        $request->validate([
+            'search' => 'required|string|max:255',
+        ]);
+
+        $childReward = ChildReward::findOrFail($id);
+
+        $updated = ChildReward::where('id', $childReward->id)
+
+            ->where('status', 'earned')
+
+            ->whereHas('childPassport')
+
+            ->whereHas('reward', function ($query) {
+
+                $query->where('reward_type', 'physical');
+
+            })
+
+            ->update([
+                'status' => 'received',
+            ]);
+
+
+        if (!$updated) {
+
+            return redirect()->route('staff.rewards.search', [
+                'search' => $request->search,
+            ])->withErrors([
+                'reward' => 'This reward cannot be redeemed.',
+            ]);
+        }
+
+
+        return redirect()->route('staff.rewards.search', [
+            'search' => $request->search,
+        ])->with(
+            'success',
+            'Reward redeemed successfully.'
+        );
     }
 }

@@ -30,30 +30,27 @@
 
             <a href="{{ route('staff.dashboard') }}"
                class="{{ request()->routeIs('staff.dashboard') ? 'active' : '' }}">
-
                 Dashboard
-
             </a>
 
             <a href="{{ route('staff.scanner.index') }}"
                class="{{ request()->routeIs('staff.scanner.*') ? 'active' : '' }}">
-
                 QR Scanner
-
             </a>
 
             <a href="{{ route('staff.queue.index') }}"
                class="{{ request()->routeIs('staff.queue.*') ? 'active' : '' }}">
-
                 Queue Management
-
             </a>
 
             <a href="{{ route('staff.bookings.index') }}"
                class="{{ request()->routeIs('staff.bookings.*') ? 'active' : '' }}">
-
                 Bookings
+            </a>
 
+            <a href="{{ route('staff.rewards.index') }}"
+               class="{{ request()->routeIs('staff.rewards.*') ? 'active' : '' }}">
+                Reward Redemption
             </a>
 
         </nav>
@@ -72,7 +69,6 @@
 
     </aside>
 
-
     <main class="main-content">
 
         <header class="topbar">
@@ -85,9 +81,7 @@
             <div class="staff-account">
 
                 <div class="avatar">
-
                     {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
-
                 </div>
 
                 <div>
@@ -100,9 +94,7 @@
         </header>
 
         <div class="page-content">
-
             @yield('content')
-
         </div>
 
     </main>

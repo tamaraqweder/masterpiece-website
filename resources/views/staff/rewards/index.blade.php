@@ -9,354 +9,527 @@
 
 @section('content')
 
-<div class="page-heading">
+<div class="redemption-page">
 
-    <div>
-        <span class="eyebrow">STAFF PORTAL</span>
-        <h1>Reward Redemption</h1>
-        <p>Find children and manage their earned rewards.</p>
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">STAFF PORTAL</span>
+            <h1>Reward Redemption</h1>
+            <p>Find an explorer and redeem their rewards.</p>
+        </div>
     </div>
 
-</div>
+    @if(session('success'))
+        <div class="reward-alert success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if($errors->any())
+        <div class="reward-alert error">
+            @foreach($errors->all() as $error)
+                <p>{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
 
 
-{{-- Search Section --}}
+    {{-- Search --}}
 
-<section class="reward-search">
+    <section class="reward-search">
 
-    <div class="search-icon">🎁</div>
+        <div class="search-content">
 
-    <h2>Make their adventure rewarding!</h2>
+            <h2>Find a child</h2>
 
-    <p>
-        Search for a child or parent to discover earned rewards.
-    </p>
+            <p>Search by child or parent name.</p>
 
-    <form action="{{ route('staff.rewards.search') }}"
-          method="GET"
-          class="reward-search-form">
+            <form action="{{ route('staff.rewards.search') }}"
+                  method="GET"
+                  class="reward-search-form">
 
-        <input type="text"
-               name="search"
-               value="{{ $search ?? old('search') }}"
-               placeholder="Enter child or parent name..."
-               required>
+                <div class="search-input">
 
-        <button type="submit">
-            Search
-        </button>
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
 
-    </form>
+                        <circle cx="10.5" cy="10.5" r="6.5"/>
+                        <path d="M16 16l5 5"/>
 
-    @error('search')
-        <p class="search-error">{{ $message }}</p>
-    @enderror
+                    </svg>
 
-</section>
-
-
-{{-- Search Results --}}
-
-@isset($children)
-
-    <div class="results-heading">
-
-        <h2>Search Results</h2>
-
-        <span>{{ $children->total() }} Children Found</span>
-
-    </div>
-
-    @forelse($children as $child)
-
-        @php
-
-            $availableRewards = $child->childRewards
-                ->filter(function ($item) {
-                    return $item->status === 'earned'
-                        && $item->reward?->reward_type === 'physical';
-                });
-
-            $digitalRewards = $child->childRewards
-                ->filter(function ($item) {
-                    return $item->reward?->reward_type === 'digital';
-                });
-
-            $receivedRewards = $child->childRewards
-                ->filter(function ($item) {
-                    return $item->status === 'received'
-                        && $item->reward?->reward_type === 'physical';
-                });
-
-        @endphp
-
-
-        <article class="child-card">
-
-            {{-- Child Profile --}}
-
-            <div class="child-profile">
-
-                <div class="child-avatar">
-                    {{ mb_strtoupper(mb_substr($child->name, 0, 1)) }}
-                </div>
-
-                <div class="child-info">
-
-                    <h2>{{ $child->name }}</h2>
-
-                    <p>
-                        Parent: {{ $child->parent?->name ?? 'Unavailable' }}
-                    </p>
-
-                    <p>
-                        Age: {{ $child->age }} Years
-                    </p>
-
-                    <span class="passport-label">
-                        Adventure Passport #{{ $child->id }}
-                    </span>
+                    <input type="text"
+                           name="search"
+                           aria-label="Child or parent name"
+                           placeholder="Enter child or parent name"
+                           value="{{ $search ?? '' }}"
+                           required>
 
                 </div>
 
-                <div class="child-points">
+                <button type="submit">Search</button>
 
-                    <span>Total Points</span>
+            </form>
 
-                    <strong>{{ $child->total_points }}</strong>
+        </div>
 
-                    <small>Level {{ $child->current_level }}</small>
+
+        <div class="search-art">
+
+            <svg viewBox="0 0 180 130">
+
+                <circle cx="90" cy="65"
+                        r="56" fill="#fff0c4"/>
+
+                <g transform="rotate(-12 75 65)">
+
+                    <rect x="35" y="18"
+                          width="80" height="95"
+                          rx="8" fill="#20354b"/>
+
+                    <rect x="43" y="26"
+                          width="64" height="79"
+                          rx="4" fill="none"
+                          stroke="#ffda76"/>
+
+                    <circle cx="75" cy="53"
+                            r="17" fill="none"
+                            stroke="#ffda76"/>
+
+                    <path d="M75 36 L80 48 L92 53 L80 58
+                             L75 70 L70 58 L58 53 L70 48Z"
+                          fill="#ffda76"/>
+
+                    <text x="75" y="87"
+                          text-anchor="middle"
+                          font-size="8"
+                          fill="#ffda76">
+                        ADVENTURE
+                    </text>
+
+                </g>
+
+                <g transform="rotate(12 132 90)">
+
+                    <rect x="98" y="68"
+                          width="65" height="40"
+                          rx="5" fill="#dcefff"
+                          stroke="#20354b"
+                          stroke-width="2"/>
+
+                    <path d="M145 70 V106"
+                          stroke="#20354b"
+                          stroke-dasharray="3 3"/>
+
+                    <path d="M108 81 H135 M108 90 H129"
+                          stroke="#20354b"
+                          stroke-width="2"/>
+
+                </g>
+
+            </svg>
+
+        </div>
+
+    </section>
+
+
+    @isset($children)
+
+        <div class="results-heading">
+
+            {{ $children->total() }}
+            {{ $children->total() === 1 ? 'child found' : 'children found' }}
+
+            <a href="{{ route('staff.rewards.index') }}">
+                Clear search
+            </a>
+
+        </div>
+
+
+        @forelse($children as $child)
+
+            @php
+
+                $availableRewards = $child->childRewards
+                    ->filter(function ($item) {
+                        return $item->status === 'earned'
+                            && $item->reward?->reward_type === 'physical';
+                    });
+
+                $digitalRewards = $child->childRewards
+                    ->filter(function ($item) {
+                        return $item->reward?->reward_type === 'digital';
+                    });
+
+                $receivedRewards = $child->childRewards
+                    ->filter(function ($item) {
+                        return $item->status === 'received'
+                            && $item->reward?->reward_type === 'physical';
+                    });
+
+            @endphp
+
+
+            <article class="explorer-panel">
+
+                {{-- Adventure Passport --}}
+
+                <div class="adventure-passport">
+
+                    <div class="passport-identity">
+
+                        <div class="passport-icon">
+
+                            <svg viewBox="0 0 48 48">
+
+                                <circle cx="24" cy="24" r="19"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"/>
+
+                                <path d="M24 8 L29 19 L40 24
+                                         L29 29 L24 40 L19 29
+                                         L8 24 L19 19Z"
+                                      fill="currentColor"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <span class="passport-caption">
+                                ADVENTURE PASSPORT
+                                #{{ str_pad($child->id, 3, '0', STR_PAD_LEFT) }}
+                            </span>
+
+                            <h2>{{ $child->name }}</h2>
+
+                            <p>
+                                Parent: {{ $child->parent?->name ?? 'Unavailable' }}
+                                · Age: {{ $child->age }} years
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="passport-stats">
+
+                        <div class="points-box">
+
+                            <span>Total Points</span>
+
+                            <strong>{{ $child->total_points }}</strong>
+
+                        </div>
+
+                        <div class="level-box">
+
+                            <span>Current Level</span>
+
+                            <strong>
+                                {{ str_pad($child->current_level, 2, '0', STR_PAD_LEFT) }}
+                            </strong>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
-            </div>
 
+                {{-- Available Rewards --}}
 
-            {{-- Available Rewards --}}
+                <section class="reward-section">
 
-            <section class="reward-section">
+                    <div class="reward-heading">
 
-                <div class="reward-section-title">
+                        <h2>Available Rewards</h2>
 
-                    <h3>🎁 Available for Redemption</h3>
+                        <span>
+                            {{ $availableRewards->count() }}
+                            ready to redeem
+                        </span>
 
-                    <span>{{ $availableRewards->count() }}</span>
+                    </div>
 
-                </div>
-
-                <div class="reward-grid">
 
                     @forelse($availableRewards as $item)
 
-                        <div class="reward-card physical-reward">
+                        <div class="reward-voucher">
 
-                            <div class="reward-illustration">
-                                🎟️
-                            </div>
+                            <div class="voucher-icon">
 
-                            <span class="reward-label">
-                                Ready to redeem
-                            </span>
+                                <svg viewBox="0 0 90 75">
 
-                            <h3>{{ $item->reward->name }}</h3>
+                                    <path d="M7 15 H83 V27
+                                             Q67 37 83 47
+                                             V60 H7 V47
+                                             Q23 37 7 27Z"
+                                          fill="#fffdf8"
+                                          stroke="#20354b"
+                                          stroke-width="2"/>
 
-                            <p>
-                                {{ $item->reward->description }}
-                            </p>
+                                    <path d="M65 17 V58"
+                                          stroke="#20354b"
+                                          stroke-dasharray="3 3"/>
 
-                            <div class="reward-milestone">
+                                    <path d="M35 24 L39 33 L49 34
+                                             L42 41 L44 51 L35 46
+                                             L26 51 L28 41 L21 34
+                                             L31 33Z"
+                                          fill="#ffda76"
+                                          stroke="#20354b"/>
 
-                                {{ $item->reward->required_points }}
-                                Points Milestone
-
-                            </div>
-
-                            <button class="redeem-button"
-                                    type="button"
-                                    disabled>
-
-                                Redeem Reward
-
-                            </button>
-
-                        </div>
-
-                    @empty
-
-                        <div class="reward-empty">
-                            No rewards available for redemption.
-                        </div>
-
-                    @endforelse
-
-                </div>
-
-            </section>
-
-
-            {{-- Digital Achievements --}}
-
-            <section class="reward-section">
-
-                <div class="reward-section-title">
-
-                    <h3>🏆 Digital Achievements</h3>
-
-                    <span>{{ $digitalRewards->count() }}</span>
-
-                </div>
-
-                <div class="reward-grid">
-
-                    @forelse($digitalRewards as $item)
-
-                        <div class="reward-card digital-reward">
-
-                            <div class="reward-illustration">
-                                🏅
-                            </div>
-
-                            <h3>{{ $item->reward->name }}</h3>
-
-                            <p>
-                                {{ $item->reward->description }}
-                            </p>
-
-                            <div class="reward-milestone">
-
-                                {{ $item->reward->required_points }}
-                                Points Milestone
+                                </svg>
 
                             </div>
 
-                            <span class="digital-label">
-                                Digital Achievement
-                            </span>
 
-                        </div>
+                            <div class="voucher-info">
 
-                    @empty
+                                <span class="reward-type">
+                                    PHYSICAL REWARD
+                                </span>
 
-                        <div class="reward-empty">
-                            No digital achievements yet.
-                        </div>
+                                <h3>{{ $item->reward->name }}</h3>
 
-                    @endforelse
+                                <p>{{ $item->reward->description }}</p>
 
-                </div>
+                                <span class="milestone">
 
-            </section>
-
-
-            {{-- Redemption History --}}
-
-            <details class="redemption-history">
-
-                <summary>
-
-                    Redemption History
-                    ({{ $receivedRewards->count() }})
-
-                </summary>
-
-                <div class="history-list">
-
-                    @forelse($receivedRewards as $item)
-
-                        <div class="history-item">
-
-                            <div>
-
-                                <strong>
-                                    {{ $item->reward->name }}
-                                </strong>
-
-                                <p>
                                     {{ $item->reward->required_points }}
                                     Points Milestone
-                                </p>
+
+                                </span>
 
                             </div>
 
-                            <span class="received-label">
-                                Received
-                            </span>
+
+                            <form method="POST"
+                                  action="{{ route('staff.rewards.receive', $item->id) }}"
+                                  class="redeem-form"
+                                  onsubmit="return confirm('Confirm that this reward has been handed over?')">
+
+                                @csrf
+                                @method('PATCH')
+
+                                <input type="hidden"
+                                       name="search"
+                                       value="{{ $search }}">
+
+                                <button type="submit"
+                                        class="redeem-button">
+
+                                    Redeem Reward
+
+                                </button>
+
+                            </form>
 
                         </div>
 
                     @empty
 
-                        <p class="reward-empty">
-                            No previously received physical rewards.
-                        </p>
+                        <div class="reward-empty">
+                            No physical rewards available for redemption.
+                        </div>
 
                     @endforelse
 
-                </div>
+                </section>
 
-            </details>
 
-        </article>
+                {{-- Digital Achievements --}}
 
-    @empty
+                <section class="reward-section">
+
+                    <div class="reward-heading">
+
+                        <h2>Digital Achievements</h2>
+
+                        <span>Display only</span>
+
+                    </div>
+
+
+                    <div class="achievement-grid">
+
+                        @forelse($digitalRewards as $item)
+
+                            <div class="achievement-card">
+
+                                <div class="medal-icon">
+
+                                    <svg viewBox="0 0 80 85">
+
+                                        <path d="M22 2 H36 L49 34 H35Z"
+                                              fill="#20354b"/>
+
+                                        <path d="M44 2 H58 L45 34 H31Z"
+                                              fill="#20354b"/>
+
+                                        <circle cx="40" cy="54" r="26"
+                                                fill="#ffda76"
+                                                stroke="#20354b"
+                                                stroke-width="2"/>
+
+                                        <circle cx="40" cy="54" r="20"
+                                                fill="#fffdf8"
+                                                stroke="#20354b"/>
+
+                                        <path d="M40 37 L45 48 L57 54
+                                                 L45 60 L40 71 L35 60
+                                                 L23 54 L35 48Z"
+                                              fill="#20354b"/>
+
+                                    </svg>
+
+                                </div>
+
+                                <div class="achievement-info">
+
+                                    <h3>{{ $item->reward->name }}</h3>
+
+                                    <p>
+                                        {{ $item->reward->required_points }}
+                                        Points Milestone
+                                    </p>
+
+                                    <span>Digital Achievement</span>
+
+                                </div>
+
+                            </div>
+
+                        @empty
+
+                            <div class="reward-empty">
+                                No digital achievements yet.
+                            </div>
+
+                        @endforelse
+
+                    </div>
+
+                </section>
+
+
+                {{-- Redemption History --}}
+
+                <section class="history-section">
+
+                    <details>
+
+                        <summary>
+
+                            Redemption History
+
+                            <span>
+                                {{ $receivedRewards->count() }} received
+                            </span>
+
+                        </summary>
+
+
+                        <div class="history-list">
+
+                            @forelse($receivedRewards as $item)
+
+                                <div class="history-item">
+
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.7">
+
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <path d="M8 12l3 3 5-6"/>
+
+                                    </svg>
+
+                                    <div>
+
+                                        <strong>
+                                            {{ $item->reward->name }}
+                                        </strong>
+
+                                        <p>Physical Reward</p>
+
+                                    </div>
+
+                                    <span class="received-label">
+                                        Received
+                                    </span>
+
+                                </div>
+
+                            @empty
+
+                                <p class="history-empty">
+                                    No previously received rewards.
+                                </p>
+
+                            @endforelse
+
+                        </div>
+
+                    </details>
+
+                </section>
+
+            </article>
+
+        @empty
+
+            <div class="reward-welcome">
+
+                <h2>No children found</h2>
+
+                <p>Try another child or parent name.</p>
+
+            </div>
+
+        @endforelse
+
+
+        <div class="pagination-container">
+
+            {{ $children->links('components.pagination.visitor') }}
+
+        </div>
+
+    @else
 
         <div class="reward-welcome">
 
-            <div class="welcome-icon">🔍</div>
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.4">
 
-            <h2>No children found</h2>
+                <circle cx="10" cy="10" r="7"/>
+                <path d="M15 15l6 6"/>
+
+            </svg>
+
+            <h2>Search for an explorer</h2>
 
             <p>
-                Try searching with a different child or parent name.
+                Enter a child or parent name to view
+                their passport and available rewards.
             </p>
 
         </div>
 
-    @endforelse
+    @endisset
 
-
-    <div class="pagination-container">
-
-        {{ $children->links('components.pagination.visitor') }}
-
-    </div>
-
-@else
-
-    {{-- Initial Page --}}
-
-    <div class="reward-welcome">
-
-        <div class="welcome-icon">🎁</div>
-
-        <h2>Ready to celebrate an achievement?</h2>
-
-        <p>
-            Search for a child to view their adventure passport,
-            earned rewards and redemption history.
-        </p>
-
-        <div class="redemption-steps">
-
-            <div>
-                <span>1</span>
-                <strong>Find Child</strong>
-            </div>
-
-            <div>
-                <span>2</span>
-                <strong>View Rewards</strong>
-            </div>
-
-            <div>
-                <span>3</span>
-                <strong>Redeem Reward</strong>
-            </div>
-
-        </div>
-
-    </div>
-
-@endisset
+</div>
 
 @endsection
