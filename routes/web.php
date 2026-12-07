@@ -28,7 +28,7 @@ use App\Http\Controllers\Visitor\MyRewardController;
 use App\Http\Controllers\Visitor\MyReviewController;
 use App\Http\Controllers\Visitor\NotificationController;
 use App\Http\Controllers\Visitor\ProfileController as VisitorProfileController;
-
+use App\Http\Controllers\Staff\QRScannerController;
 // Landing Page
 
 Route::get('/museum', [LandingController::class, 'index'])
@@ -382,6 +382,9 @@ Route::middleware(['auth', 'staff'])
 
         Route::get('/dashboard', [StaffDashboardController::class, 'index'])
             ->name('dashboard');
+
+            Route::get('/scanner', [QRScannerController::class, 'index'])
+    ->name('scanner.index');
 
     });
 
