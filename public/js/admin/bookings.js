@@ -1,4 +1,4 @@
-﻿document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function () {
 
     document.querySelectorAll('.cancel-booking-form')
         .forEach(function (form) {
@@ -9,9 +9,7 @@
                     ? 'هل أنت متأكد من إلغاء هذا الحجز؟'
                     : 'Are you sure you want to cancel this booking?';
 
-                if (!confirm(message)) {
-                    event.preventDefault();
-                }
+                CMJPopup.confirmSubmit(event, message);
 
             });
 

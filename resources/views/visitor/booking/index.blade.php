@@ -108,26 +108,18 @@
     {{-- Error Messages --}}
 
     @if(session('error'))
-
-        <div class="error-message">
-            {{ session('error') }}
-        </div>
-
-    @endif
+    <div data-cmj-popup="error" hidden>
+        {{ session('error') }}
+    </div>
+@endif
 
     @if($errors->any())
-
-        <div class="error-message">
-
-            @foreach($errors->all() as $error)
-
-                <p>{{ $error }}</p>
-
-            @endforeach
-
-        </div>
-
-    @endif
+    <div data-cmj-popup="error" hidden>
+        @foreach($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
 
 
     {{-- Booking Form --}}

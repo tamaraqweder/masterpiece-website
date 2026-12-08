@@ -14,20 +14,24 @@
     <div id="slotsPanel">
 
         @if(session('success'))
-            <p class="mvc-success">{{ session('success') }}</p>
-        @endif
+    <div data-cmj-popup="success" hidden>
+        {{ session('success') }}
+    </div>
+@endif
 
         @if(session('error'))
-            <p class="mvc-error">{{ session('error') }}</p>
-        @endif
+    <div data-cmj-popup="error" hidden>
+        {{ session('error') }}
+    </div>
+@endif
 
         @if($errors->any())
-            <div class="mvc-error">
-                @foreach($errors->all() as $error)
-                    <p>{{ $error }}</p>
-                @endforeach
-            </div>
-        @endif
+    <div data-cmj-popup="error" hidden>
+        @foreach($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
 
         <div class="slots-panel">
 

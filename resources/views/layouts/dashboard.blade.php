@@ -31,6 +31,8 @@
     <link rel="stylesheet" href="{{ asset('css/admin/dashboard-language.css') }}">
 
 <link rel="stylesheet" href="{{ asset('css/admin/tables.css') }}">
+<link rel="stylesheet" href="{{ asset('css/shared/popup.css') }}">
+<script src="{{ asset('js/shared/popup.js') }}"></script>
 </head>
 
 <body class="nx-shell-body">

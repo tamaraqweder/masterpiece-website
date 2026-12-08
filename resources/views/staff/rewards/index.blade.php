@@ -20,18 +20,18 @@
     </div>
 
     @if(session('success'))
-        <div class="reward-alert success">
-            {{ session('success') }}
-        </div>
-    @endif
+    <div data-cmj-popup="success" hidden>
+        {{ session('success') }}
+    </div>
+@endif
 
     @if($errors->any())
-        <div class="reward-alert error">
-            @foreach($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
-        </div>
-    @endif
+    <div data-cmj-popup="error" hidden>
+        @foreach($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
 
 
     {{-- Search --}}
@@ -315,7 +315,7 @@
                             <form method="POST"
                                   action="{{ route('staff.rewards.receive', $item->id) }}"
                                   class="redeem-form"
-                                  onsubmit="return confirm('Confirm that this reward has been handed over?')">
+                                  data-cmj-confirm="Confirm that this reward has been handed over?">
 
                                 @csrf
                                 @method('PATCH')

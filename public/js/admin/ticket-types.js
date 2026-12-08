@@ -106,11 +106,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 ? 'هل أنت متأكد من حذف نوع التذكرة؟'
                 : 'Are you sure you want to delete this ticket type?';
 
-            if (!confirm(message)) {
-
-                event.preventDefault();
-
-            }
+            CMJPopup.confirmSubmit(event, message);
 
         });
 
@@ -143,11 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             }
 
-            if (!confirm(message)) {
-
-                event.preventDefault();
-
-            }
+            CMJPopup.confirmSubmit(event, message);
 
         });
 

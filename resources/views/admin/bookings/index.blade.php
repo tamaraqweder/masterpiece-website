@@ -14,12 +14,16 @@
     <div class="bookings-panel" id="bookingsPanel">
 
         @if(session('success'))
-            <p class="mvc-success">{{ session('success') }}</p>
-        @endif
+    <div data-cmj-popup="success" hidden>
+        {{ session('success') }}
+    </div>
+@endif
 
         @if(session('error'))
-            <p class="mvc-error">{{ session('error') }}</p>
-        @endif
+    <div data-cmj-popup="error" hidden>
+        {{ session('error') }}
+    </div>
+@endif
 
         <h3>All Bookings</h3>
 

@@ -67,12 +67,10 @@
     </p>
 
     @if(session('error'))
-
-        <div class="error-message">
-            {{ session('error') }}
-        </div>
-
-    @endif
+    <div data-cmj-popup="error" hidden>
+        {{ session('error') }}
+    </div>
+@endif
 
 
     <!-- Booking Information -->

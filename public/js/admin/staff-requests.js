@@ -18,9 +18,7 @@ document.querySelectorAll('.staff-table .admin-actions form').forEach(form => {
                 : 'Are you sure you want to reject this staff member?';
         }
 
-        if (!confirm(message)) {
-            event.preventDefault();
-        }
+        CMJPopup.confirmSubmit(event, message);
     });
 
 });

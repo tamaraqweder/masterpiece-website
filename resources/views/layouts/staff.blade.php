@@ -15,6 +15,8 @@
 
     @stack('styles')
 
+<link rel="stylesheet" href="{{ asset('css/shared/popup.css') }}">
+<script src="{{ asset('js/shared/popup.js') }}"></script>
 </head>
 
 <body>

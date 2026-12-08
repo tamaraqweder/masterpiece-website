@@ -9,28 +9,28 @@
     {{-- Success Message --}}
 
     @if(session('success'))
-        <div class="mvc-success">
-            {{ session('success') }}
-        </div>
-    @endif
+    <div data-cmj-popup="success" hidden>
+        {{ session('success') }}
+    </div>
+@endif
 
     {{-- Error Message --}}
 
     @if(session('error'))
-        <div class="mvc-error">
-            {{ session('error') }}
-        </div>
-    @endif
+    <div data-cmj-popup="error" hidden>
+        {{ session('error') }}
+    </div>
+@endif
 
     {{-- Validation Errors --}}
 
 @if($errors->any())
-    <div class="mvc-error ticket-validation-errors">
-            @foreach($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
-        </div>
-    @endif
+    <div class="ticket-validation-errors" data-cmj-popup="error" hidden>
+        @foreach($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
 
 
     {{-- Page Header --}}

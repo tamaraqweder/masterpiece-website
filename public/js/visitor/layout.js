@@ -199,11 +199,7 @@ document.addEventListener('DOMContentLoaded', function () {
             ? form.dataset.confirmAr
             : form.dataset.confirmEn;
 
-        if (!window.confirm(message)) {
-
-            event.preventDefault();
-
-        }
+        CMJPopup.confirmSubmit(event, message);
 
     });
 

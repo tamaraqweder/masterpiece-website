@@ -1,4 +1,4 @@
-﻿
+
 @extends('layouts.visitor')
 
 @section('title', 'My Bookings')
@@ -36,16 +36,16 @@
     </p>
 
     @if(session('success'))
-        <div class="success-message">
-            {{ session('success') }}
-        </div>
-    @endif
+    <div data-cmj-popup="success" hidden>
+        {{ session('success') }}
+    </div>
+@endif
 
     @if(session('error'))
-        <div class="error-message">
-            {{ session('error') }}
-        </div>
-    @endif
+    <div data-cmj-popup="error" hidden>
+        {{ session('error') }}
+    </div>
+@endif
 
     <div class="tickets-grid metric-grid">
 

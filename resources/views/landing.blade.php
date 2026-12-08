@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="{{ asset('landing/css/app.css') }}">
   <link rel="stylesheet" href="{{ asset('landing/css/landing.css') }}">
 <link rel="stylesheet" href="{{ asset('landing/css/campaign-popup.css') }}">
+<link rel="stylesheet" href="{{ asset('css/shared/popup.css') }}">
+<script src="{{ asset('js/shared/popup.js') }}"></script>
 </head>
 <body>
   <a class="skip" href="#main" onclick="event.preventDefault();var m=document.getElementById('main');m&&m.focus();">Skip to content</a>

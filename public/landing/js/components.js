@@ -75,11 +75,7 @@
 
   /* ---------- feedback ---------- */
   function toast(msg, kind) {
-    let box = document.getElementById('toasts');
-    if (!box) { box = document.createElement('div'); box.id = 'toasts'; box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
-    const el = document.createElement('div'); el.className = 'toast ' + (kind || '');
-    el.innerHTML = `${icon(kind === 'error' ? 'alert' : 'check')}<span></span>`; el.querySelector('span').textContent = msg;
-    box.appendChild(el); setTimeout(() => el.classList.add('out'), 3200); setTimeout(() => el.remove(), 3700);
+    return CMJPopup.alert(msg, kind || 'info');
   }
   let lastFocus = null;
   function modal(html, opts) {

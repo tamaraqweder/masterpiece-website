@@ -6,11 +6,11 @@
 
 <div class="staff-page reviews-page">
 
-    @if (session('success'))
-        <div class="staff-success">
-            {{ session('success') }}
-        </div>
-    @endif
+    @if(session('success'))
+    <div data-cmj-popup="success" hidden>
+        {{ session('success') }}
+    </div>
+@endif
 
     {{-- Page Header --}}
     <div class="nx-page-header">

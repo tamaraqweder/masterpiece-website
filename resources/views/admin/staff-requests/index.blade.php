@@ -6,8 +6,8 @@
 @section('content')
 
 <div class="staff-page">
-    @if (session('success'))
-    <div class="staff-success">
+    @if(session('success'))
+    <div data-cmj-popup="success" hidden>
         {{ session('success') }}
     </div>
 @endif

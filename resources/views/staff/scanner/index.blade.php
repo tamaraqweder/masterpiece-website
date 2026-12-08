@@ -27,23 +27,17 @@
 {{-- Messages --}}
 
 @if(session('success'))
-
-    <div class="scanner-alert success" role="status">
+    <div data-cmj-popup="success" hidden>
         {{ session('success') }}
     </div>
-
 @endif
 
 @if($errors->any())
-
-    <div class="scanner-alert error" role="alert">
-
+    <div data-cmj-popup="error" hidden>
         @foreach($errors->all() as $error)
             <p>{{ $error }}</p>
         @endforeach
-
     </div>
-
 @endif
 
 

@@ -16,18 +16,18 @@
     </div>
 
     @if(session('success'))
-        <div class="profile-success">
-            {{ session('success') }}
-        </div>
-    @endif
+    <div data-cmj-popup="success" hidden>
+        {{ session('success') }}
+    </div>
+@endif
 
     @if($errors->any())
-        <div class="profile-error">
-            @foreach($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
-        </div>
-    @endif
+    <div data-cmj-popup="error" hidden>
+        @foreach($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
 
     {{-- Profile Overview --}}
 

@@ -1,0 +1,126 @@
+#cmj-global-popup {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 420px;
+    max-width: calc(100vw - 32px);
+    max-height: 85vh;
+    box-sizing: border-box;
+    padding: 30px;
+    border: none;
+    border-radius: 24px;
+    background: #fffaf3;
+    color: #243247;
+    box-shadow: 0 20px 60px rgba(36,50,71,.25);
+    font-family: inherit;
+    text-align: center;
+    overflow-y: auto;
+}
+
+#cmj-global-popup::backdrop {
+    background: rgba(36,50,71,.45);
+    backdrop-filter: blur(3px);
+}
+
+#cmj-global-popup[open] {
+    animation: cmjPopupEnter .2s ease;
+}
+
+#cmj-global-popup .cmj-popup-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #fce9b9;
+    color: #a77920;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+#cmj-global-popup[data-type="success"] .cmj-popup-icon {
+    background: #d9f0e3;
+    color: #39845b;
+}
+
+#cmj-global-popup[data-type="error"] .cmj-popup-icon,
+#cmj-global-popup[data-type="danger"] .cmj-popup-icon {
+    background: #fce1dc;
+    color: #c45e53;
+}
+
+#cmj-global-popup .cmj-popup-title {
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: #243247;
+}
+
+#cmj-global-popup .cmj-popup-message {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #66707f;
+    margin: 0 0 24px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#cmj-global-popup .cmj-popup-actions {
+    display: flex;
+    gap: 12px;
+}
+
+#cmj-global-popup button {
+    flex: 1;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#cmj-global-popup .cmj-popup-cancel {
+    background: white;
+    border: 1px solid #d9dfe6;
+    color: #243247;
+}
+
+#cmj-global-popup .cmj-popup-confirm {
+    background: #243247;
+    color: white;
+    border: none;
+}
+
+#cmj-global-popup[data-type="danger"] .cmj-popup-confirm {
+    background: #c45e53;
+}
+
+#cmj-global-popup button:hover {
+    filter: brightness(.95);
+}
+
+#cmj-global-popup [hidden] {
+    display: none !important;
+}
+
+@keyframes cmjPopupEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #cmj-global-popup {
+        animation: none !important;
+    }
+}

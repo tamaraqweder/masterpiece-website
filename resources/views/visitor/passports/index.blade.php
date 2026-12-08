@@ -1,4 +1,4 @@
-﻿
+
 @extends('layouts.visitor')
 
 @section('title', 'Adventure Passports')
@@ -23,26 +23,18 @@
     </p>
 
     @if(session('success'))
-
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
-
-    @endif
+    <div data-cmj-popup="success" hidden>
+        {{ session('success') }}
+    </div>
+@endif
 
     @if($errors->any())
-
-        <div class="alert alert-danger">
-
-            @foreach($errors->all() as $error)
-
-                <p>{{ $error }}</p>
-
-            @endforeach
-
-        </div>
-
-    @endif
+    <div data-cmj-popup="error" hidden>
+        @foreach($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
 
 
     {{-- Create Passport --}}

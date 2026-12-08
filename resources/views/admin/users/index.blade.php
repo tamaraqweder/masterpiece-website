@@ -14,10 +14,10 @@
     <div class="users-panel" id="usersPanel">
 
         @if(session('success'))
-            <p class="users-success" role="status">
-                {{ session('success') }}
-            </p>
-        @endif
+    <div data-cmj-popup="success" hidden>
+        {{ session('success') }}
+    </div>
+@endif
 
         <form method="GET"
               action="{{ route('admin.users.index') }}"

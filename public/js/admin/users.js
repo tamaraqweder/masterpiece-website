@@ -10,9 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 ? 'هل أنت متأكد من حذف هذا المستخدم؟'
                 : 'Are you sure you want to delete this user?';
 
-            if (!window.confirm(message)) {
-                event.preventDefault();
-            }
+            CMJPopup.confirmSubmit(event, message);
 
         });
 

@@ -29,23 +29,17 @@
 {{-- Messages --}}
 
 @if(session('success'))
-
-    <div class="queue-alert success">
+    <div data-cmj-popup="success" hidden>
         {{ session('success') }}
     </div>
-
 @endif
 
 @if($errors->any())
-
-    <div class="queue-alert error">
-
+    <div data-cmj-popup="error" hidden>
         @foreach($errors->all() as $error)
             <p>{{ $error }}</p>
         @endforeach
-
     </div>
-
 @endif
 
 

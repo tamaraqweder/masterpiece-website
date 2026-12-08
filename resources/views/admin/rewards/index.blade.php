@@ -23,24 +23,24 @@
     </div>
 
     @if(session('success'))
-        <div class="reward-success">
-            {{ session('success') }}
-        </div>
-    @endif
+    <div data-cmj-popup="success" hidden>
+        {{ session('success') }}
+    </div>
+@endif
 
     @if(session('error'))
-        <div class="reward-error">
-            {{ session('error') }}
-        </div>
-    @endif
+    <div data-cmj-popup="error" hidden>
+        {{ session('error') }}
+    </div>
+@endif
 
     @if($errors->any())
-        <div class="reward-error">
-            @foreach($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
-        </div>
-    @endif
+    <div data-cmj-popup="error" hidden>
+        @foreach($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
 
     {{-- Statistics --}}
 
@@ -170,7 +170,7 @@
 
                         <form method="POST"
                               action="{{ route('admin.rewards.destroy', $reward->id) }}"
-                              onsubmit="return confirm('Are you sure you want to delete this reward?')">
+                              data-cmj-confirm="Are you sure you want to delete this reward?">
 
                             @csrf
                             @method('DELETE')

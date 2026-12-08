@@ -13,6 +13,8 @@
 
     <link rel="stylesheet" href="{{ asset('landing/css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/auth/login.css') }}">
+<link rel="stylesheet" href="{{ asset('css/shared/popup.css') }}">
+<script src="{{ asset('js/shared/popup.js') }}"></script>
 </head>
 
 <body>
@@ -109,17 +111,13 @@
 
             <!-- Validation Errors -->
 
-            @if ($errors->any())
-
-                <div class="error-message" role="alert">
-
-                    @foreach ($errors->all() as $error)
-                        <p>{{ $error }}</p>
-                    @endforeach
-
-                </div>
-
-            @endif
+            @if($errors->any())
+    <div data-cmj-popup="error" hidden>
+        @foreach($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
 
 
             <!-- Register Form -->

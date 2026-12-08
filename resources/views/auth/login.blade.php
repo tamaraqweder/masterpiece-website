@@ -14,6 +14,8 @@
 
     <link rel="stylesheet" href="{{ asset('landing/css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/auth/login.css') }}">
+<link rel="stylesheet" href="{{ asset('css/shared/popup.css') }}">
+<script src="{{ asset('js/shared/popup.js') }}"></script>
 </head>
 
 <body>
@@ -109,30 +111,19 @@
 
             <!-- Success Message -->
 
-            @if (session('success'))
-
-                <div role="status"
-                     style="color: #166534;
-                            background: #dcfce7;
-                            padding: 12px;
-                            border-radius: 8px;
-                            margin-bottom: 15px;">
-
-                    {{ session('success') }}
-
-                </div>
-
-            @endif
+            @if(session('success'))
+    <div data-cmj-popup="success" hidden>
+        {{ session('success') }}
+    </div>
+@endif
 
             <!-- Error Message -->
 
-            @if ($errors->any())
-
-                <div class="error-message" role="alert">
-                    {{ $errors->first() }}
-                </div>
-
-            @endif
+            @if($errors->any())
+    <div data-cmj-popup="error" hidden>
+        {{ $errors->first() }}
+    </div>
+@endif
 
             <!-- Admin Login Form -->
 

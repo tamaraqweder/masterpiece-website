@@ -98,24 +98,24 @@
     {{-- Messages --}}
 
     @if(session('success'))
-        <div class="campaign-alert success">
-            {{ session('success') }}
-        </div>
-    @endif
+    <div data-cmj-popup="success" hidden>
+        {{ session('success') }}
+    </div>
+@endif
 
     @if(session('error'))
-        <div class="campaign-alert error">
-            {{ session('error') }}
-        </div>
-    @endif
+    <div data-cmj-popup="error" hidden>
+        {{ session('error') }}
+    </div>
+@endif
 
     @if($errors->any())
-        <div class="campaign-alert error">
-            @foreach($errors->all() as $error)
-                <div>{{ $error }}</div>
-            @endforeach
-        </div>
-    @endif
+    <div data-cmj-popup="error" hidden>
+        @foreach($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
 
     {{-- Campaign Information --}}
     <div class="campaign-panel">
@@ -936,7 +936,7 @@
 
         } catch (error) {
 
-            alert('Unable to copy content.');
+            CMJPopup.alert('Unable to copy content.', 'error');
 
         }
 

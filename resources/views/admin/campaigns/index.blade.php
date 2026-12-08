@@ -26,24 +26,24 @@
     </div>
 
     @if(session('success'))
-        <div class="campaign-alert success">
-            {{ session('success') }}
-        </div>
-    @endif
+    <div data-cmj-popup="success" hidden>
+        {{ session('success') }}
+    </div>
+@endif
 
     @if(session('error'))
-        <div class="campaign-alert error">
-            {{ session('error') }}
-        </div>
-    @endif
+    <div data-cmj-popup="error" hidden>
+        {{ session('error') }}
+    </div>
+@endif
 
     @if($errors->any())
-        <div class="campaign-alert error">
-            @foreach($errors->all() as $error)
-                <div>{{ $error }}</div>
-            @endforeach
-        </div>
-    @endif
+    <div data-cmj-popup="error" hidden>
+        @foreach($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
 
     {{-- Statistics --}}
 
@@ -169,7 +169,7 @@
 
                                     <form method="POST"
                                           action="{{ route('admin.campaigns.destroy', $campaign->id) }}"
-                                          onsubmit="return confirm('Delete this campaign?')">
+                                          data-cmj-confirm="Delete this campaign?">
 
                                         @csrf
                                         @method('DELETE')

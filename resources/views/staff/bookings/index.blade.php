@@ -29,15 +29,11 @@
 {{-- Error Messages --}}
 
 @if($errors->any())
-
-    <div class="queue-alert error">
-
+    <div data-cmj-popup="error" hidden>
         @foreach($errors->all() as $error)
             <p>{{ $error }}</p>
         @endforeach
-
     </div>
-
 @endif
 
 

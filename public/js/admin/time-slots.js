@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const data = button.dataset;
 
                 if (data.date !== data.endDate) {
-                    alert(message(
+                    CMJPopup.alert(message(
                         'This slot spans multiple dates and cannot be edited using this form.',
                         'لا يمكن تعديل موعد يمتد لأكثر من يوم باستخدام هذا النموذج.'
                     ));
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             event.preventDefault();
 
-            alert(message(
+            CMJPopup.alert(message(
                 'End time must be after start time.',
                 'يجب أن يكون وقت النهاية بعد وقت البداية.'
             ));
@@ -88,12 +88,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
             form.addEventListener('submit', function (event) {
 
-                if (!confirm(message(
+                CMJPopup.confirmSubmit(event, message(
                     'Are you sure you want to delete this time slot?',
                     'هل أنت متأكد من حذف هذا الموعد؟'
-                ))) {
-                    event.preventDefault();
-                }
+                ));
 
             });
 
