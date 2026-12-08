@@ -1,402 +1,419 @@
-/* ==============================
-       Dashboard Layout
-    ============================== */
 
-    .nx-admin-dashboard {
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-        width: 100%;
-        min-width: 0;
-    }
+/* Dashboard Layout */
 
-    .nx-admin-dashboard .nx-page-header {
-        background: var(--nx-accent-soft);
-        padding: 24px;
-        border-radius: 16px;
-    }
+.nx-admin-dashboard {
+    --nx-primary: #2F6E9E;
+    --nx-primary-hover: #243247;
+    --nx-accent-soft: #B9DDF5;
+    --nx-card: #FFFFFF;
+    --nx-border: #ECE4D8;
+    --nx-divider: #ECE4D8;
+    --nx-text: #243247;
+    --nx-text-secondary: #526174;
+    --nx-text-muted: #66707F;
+    --nx-surface: #FFF9F0;
+    --nx-chart-track: #F6EFE4;
+    --nx-info-bg: #F2F8FC;
+    --nx-success-bg: #E8F5EE;
+    --nx-shadow-1: 0 3px 16px rgba(36,50,71,.04);
+    --nx-shadow-2: 0 6px 20px rgba(36,50,71,.08);
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+    font-family: inherit;
+}
+
+/* Welcome Banner */
+
+.nx-admin-dashboard .nx-page-header {
+    background: #B9DDF5;
+    color: #243247;
+    border: 0;
+    border-radius: 20px;
+    padding: 22px;
+    margin: 0;
+}
+
+.nx-admin-dashboard .nx-page-header h1 {
+    color: #243247;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.nx-admin-dashboard .nx-page-header p {
+    color: #526174;
+}
+
+/* Date Filter */
+
+.museum-dashboard-filter {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+}
+
+.museum-dashboard-filter label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--nx-text-secondary);
+}
+
+.museum-dashboard-filter select {
+    padding: 10px 14px;
+    min-width: 170px;
+    border: 1px solid #ECE4D8;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #243247;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.museum-dashboard-filter select:focus {
+    outline: 2px solid var(--nx-primary);
+    outline-offset: 2px;
+}
+
+/* Statistics Cards */
+
+.museum-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.museum-kpi-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    min-height: 100px;
+    padding: 18px;
+    background: #FFFFFF;
+    border: 1px solid #ECE4D8;
+    border-radius: 18px;
+    box-shadow: var(--nx-shadow-1);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.museum-kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--nx-shadow-2);
+}
+
+.museum-kpi-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    color: #243247 !important;
+}
+
+.museum-kpi-card:nth-child(4n+1) .museum-kpi-icon {
+    background: #B9DDF5 !important;
+}
+
+.museum-kpi-card:nth-child(4n+2) .museum-kpi-icon {
+    background: #FFDA76 !important;
+}
+
+.museum-kpi-card:nth-child(4n+3) .museum-kpi-icon {
+    background: #BCE5D0 !important;
+}
+
+.museum-kpi-card:nth-child(4n+4) .museum-kpi-icon {
+    background: #FFB5A7 !important;
+}
+
+.museum-kpi-info {
+    min-width: 0;
+}
+
+.museum-kpi-label {
+    color: #66707F;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.museum-kpi-value {
+    color: #243247;
+    font-size: 25px;
+    font-weight: 700;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+/* Charts Layout */
+
+.museum-charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.museum-panel {
+    background: #FFFFFF;
+    border: 1px solid #ECE4D8;
+    border-radius: 20px;
+    padding: 20px;
+    min-width: 0;
+    box-shadow: var(--nx-shadow-1);
+}
+
+.museum-panel-header {
+    margin-bottom: 16px;
+}
+
+.museum-panel-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #243247;
+}
+
+.museum-panel-header p {
+    font-size: 13px;
+    color: var(--nx-text-muted);
+    margin-top: 5px;
+}
+
+/* Bar Charts */
+
+.museum-css-chart {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    height: 250px;
+    padding: 30px 5px 10px;
+    box-sizing: border-box;
+    overflow-x: auto;
+}
+
+.museum-bar-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    min-width: 48px;
+}
+
+.museum-bar-area {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border-bottom: 1px solid var(--nx-border);
+    position: relative;
+}
+
+.museum-chart-bar {
+    position: relative;
+    width: 75%;
+    max-width: 36px;
+    background: #B9DDF5;
+    border-radius: 8px 8px 0 0;
+    transition: background .2s ease;
+}
+
+.museum-chart-bar:hover {
+    background: #2F6E9E;
+}
+
+.museum-bar-value {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--nx-text-secondary);
+    white-space: nowrap;
+}
+
+.museum-bar-label {
+    display: block;
+    min-height: 34px;
+    padding-top: 10px;
+    text-align: center;
+    font-size: 10px;
+    color: var(--nx-text-muted);
+    overflow-wrap: anywhere;
+}
+
+.museum-chart-no-data {
+    margin: auto;
+    font-size: 14px;
+    color: var(--nx-text-muted);
+}
+
+/* Completion Rate */
+
+.museum-css-ring {
+    position: relative;
+    width: 190px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    margin: 20px auto;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #BCE5D0 0% var(--completion),
+        #F6EFE4 var(--completion) 100%
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.museum-css-ring-inner {
+    width: 82%;
+    height: 82%;
+    background: var(--nx-card);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.museum-css-ring-inner strong {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--nx-text);
+}
+
+.museum-css-ring-inner span {
+    font-size: 12px;
+    color: var(--nx-text-muted);
+    margin-top: 5px;
+    text-align: center;
+}
+
+/* Booking Distribution */
+
+.museum-progress-row {
+    margin-bottom: 16px;
+}
+
+.museum-progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.museum-progress-track {
+    height: 10px;
+    background: #F6EFE4;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.museum-progress-track > div {
+    height: 100%;
+    background: #2F6E9E;
+    border-radius: inherit;
+}
+
+/* Recent Bookings Filters */
+
+.museum-bookings-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.museum-result-count {
+    color: var(--nx-primary-hover);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.museum-bookings-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.museum-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 130px;
+}
+
+.museum-search-field {
+    flex: 1;
+    min-width: 210px;
+}
+
+.museum-filter-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--nx-text-secondary);
+}
+
+.museum-filter-field input,
+.museum-filter-field select {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0 12px;
+    border: 1px solid #ECE4D8;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #243247;
+    font: inherit;
+    font-size: 13px;
+}
+
+.museum-filter-field input:focus,
+.museum-filter-field select:focus {
+    outline: 2px solid var(--nx-primary);
+    outline-offset: 2px;
+}
+
+.museum-filter-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0 16px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    background: #FFF9F0;
+    color: #243247;
+    border: 1px solid #ECE4D8;
+}
 
 
-    /* ==============================
-       Date Filter
-    ============================== */
-
-    .museum-dashboard-filter {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin: 0;
-    }
-
-    .museum-dashboard-filter label {
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--nx-text-secondary);
-    }
-
-    .museum-dashboard-filter select {
-        padding: 10px 14px;
-        min-width: 170px;
-        border: 1px solid var(--nx-border);
-        border-radius: 8px;
-        background: var(--nx-card);
-        color: var(--nx-text);
-        font-family: inherit;
-        font-size: 13px;
-        cursor: pointer;
-    }
-
-    .museum-dashboard-filter select:focus {
-        outline: 2px solid var(--nx-primary);
-        outline-offset: 2px;
-    }
-
-
-    /* ==============================
-       Statistics Cards
-    ============================== */
-
-    .museum-kpi-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
-        width: 100%;
-    }
-
-    .museum-kpi-card {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        min-width: 0;
-        padding: 24px;
-        background: var(--nx-card);
-        border: 1px solid var(--nx-border);
-        border-radius: 16px;
-        box-shadow: var(--nx-shadow-1);
-        transition: transform .2s ease, box-shadow .2s ease;
-    }
-
-    .museum-kpi-card:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--nx-shadow-2);
-    }
-
-    .museum-kpi-icon {
-        width: 52px;
-        height: 52px;
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 14px;
-    }
-
-    .museum-kpi-info {
-        min-width: 0;
-    }
-
-    .museum-kpi-label {
-        color: var(--nx-text-secondary);
-        font-size: 13px;
-        font-weight: 500;
-    }
-
-    .museum-kpi-value {
-        color: var(--nx-text);
-        font-size: 26px;
-        font-weight: 800;
-        margin-top: 6px;
-        overflow-wrap: anywhere;
-    }
-
-
-    /* ==============================
-       Charts Layout
-    ============================== */
-
-    .museum-charts-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
-        width: 100%;
-    }
-
-    .museum-panel {
-        background: var(--nx-card);
-        border: 1px solid var(--nx-border);
-        border-radius: 16px;
-        padding: 24px;
-        min-width: 0;
-        box-shadow: var(--nx-shadow-1);
-    }
-
-    .museum-panel-header {
-        margin-bottom: 24px;
-    }
-
-    .museum-panel-header h2 {
-        font-size: 19px;
-        font-weight: 700;
-        color: var(--nx-text);
-    }
-
-    .museum-panel-header p {
-        font-size: 13px;
-        color: var(--nx-text-muted);
-        margin-top: 5px;
-    }
-
-
-    /* ==============================
-       CSS Bar Charts
-    ============================== */
-
-    .museum-css-chart {
-        display: flex;
-        align-items: stretch;
-        gap: 12px;
-        width: 100%;
-        height: 290px;
-        padding: 30px 5px 10px;
-        box-sizing: border-box;
-        overflow-x: auto;
-    }
-
-    .museum-bar-column {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        flex: 1;
-        min-width: 48px;
-    }
-
-    .museum-bar-area {
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
-        width: 100%;
-        flex: 1;
-        min-height: 0;
-        border-bottom: 1px solid var(--nx-border);
-        position: relative;
-    }
-
-    .museum-chart-bar {
-        position: relative;
-        width: 75%;
-        max-width: 36px;
-        background: var(--nx-primary);
-        border-radius: 6px 6px 0 0;
-        transition: background .2s ease;
-    }
-
-    .museum-chart-bar:hover {
-        background: var(--nx-primary-hover);
-    }
-
-    .museum-bar-value {
-        position: absolute;
-        top: -22px;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 11px;
-        font-weight: 600;
-        color: var(--nx-text-secondary);
-        white-space: nowrap;
-    }
-
-    .museum-bar-label {
-        display: block;
-        min-height: 34px;
-        padding-top: 10px;
-        text-align: center;
-        font-size: 10px;
-        color: var(--nx-text-muted);
-        overflow-wrap: anywhere;
-    }
-
-    .museum-chart-no-data {
-        margin: auto;
-        font-size: 14px;
-        color: var(--nx-text-muted);
-    }
-
-
-    /* ==============================
-       Completion Rate Circle
-    ============================== */
-
-    .museum-css-ring {
-        position: relative;
-        width: 230px;
-        max-width: 100%;
-        aspect-ratio: 1;
-        margin: 25px auto;
-        border-radius: 50%;
-
-        background: conic-gradient(
-            var(--nx-primary) 0% var(--completion),
-            var(--nx-chart-track) var(--completion) 100%
-        );
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .museum-css-ring-inner {
-        width: 82%;
-        height: 82%;
-        background: var(--nx-card);
-        border-radius: 50%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .museum-css-ring-inner strong {
-        font-size: 32px;
-        font-weight: 800;
-        color: var(--nx-text);
-    }
-
-    .museum-css-ring-inner span {
-        font-size: 12px;
-        color: var(--nx-text-muted);
-        margin-top: 5px;
-        text-align: center;
-    }
-
-
-    /* ==============================
-       Booking Distribution
-    ============================== */
-
-    .museum-progress-row {
-        margin-bottom: 16px;
-    }
-
-    .museum-progress-label {
-        display: flex;
-        justify-content: space-between;
-        gap: 8px;
-        font-size: 13px;
-        margin-bottom: 7px;
-    }
-
-    .museum-progress-track {
-        height: 9px;
-        background: var(--nx-chart-track);
-        border-radius: 999px;
-        overflow: hidden;
-    }
-
-    .museum-progress-track > div {
-        height: 100%;
-        background: var(--nx-primary);
-        border-radius: inherit;
-    }
-
-
-    /* ==============================
-       Recent Bookings Filters
-    ============================== */
-
-    .museum-bookings-heading {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-bottom: 16px;
-    }
-
-    .museum-result-count {
-        color: var(--nx-primary-hover);
-        font-size: 13px;
-        font-weight: 600;
-    }
-
-    .museum-bookings-filter {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-end;
-        gap: 10px;
-        margin-bottom: 20px;
-    }
-
-    .museum-filter-field {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        min-width: 130px;
-    }
-
-    .museum-search-field {
-        flex: 1;
-        min-width: 210px;
-    }
-
-    .museum-filter-field label {
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--nx-text-secondary);
-    }
-
-    .museum-filter-field input,
-    .museum-filter-field select {
-        width: 100%;
-        min-width: 0;
-        height: 40px;
-        box-sizing: border-box;
-        padding: 0 12px;
-        border: 1px solid var(--nx-border);
-        border-radius: 8px;
-        background: var(--nx-card);
-        color: var(--nx-text);
-        font: inherit;
-        font-size: 13px;
-    }
-
-    .museum-filter-field input:focus,
-    .museum-filter-field select:focus {
-        outline: 2px solid var(--nx-primary);
-        outline-offset: 2px;
-    }
-
-    .museum-filter-apply,
-    .museum-filter-reset {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        height: 40px;
-        box-sizing: border-box;
-        padding: 0 16px;
-        border-radius: 8px;
-        font: inherit;
-        font-size: 13px;
-        font-weight: 600;
-        text-decoration: none;
-        cursor: pointer;
-    }
-
-    .museum-filter-apply {
-        background: var(--nx-primary-hover);
-        color: white;
-        border: 1px solid var(--nx-primary-hover);
-    }
-
-    .museum-filter-reset {
-        background: var(--nx-card);
-        color: var(--nx-text-secondary);
-        border: 1px solid var(--nx-border);
-    }
-
-
-    
 /* ==============================
    Bookings Table
 ============================== */
@@ -593,329 +610,53 @@
     color: #657080;
 }
 
-/* ==============================
-       Pagination
-    ============================== */
-
-    .museum-pagination {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 16px;
-        padding-top: 18px;
-    }
-
-    .museum-pagination-info {
-        font-size: 13px;
-        color: var(--nx-text-muted);
-    }
-
-    .museum-pagination-links {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 6px;
-    }
-
-    .museum-pagination-links a,
-    .museum-pagination-links span {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 36px;
-        height: 36px;
-        box-sizing: border-box;
-        padding: 0 10px;
-        border: 1px solid var(--nx-border);
-        border-radius: 8px;
-        background: var(--nx-card);
-        color: var(--nx-text);
-        font-size: 13px;
-        font-weight: 600;
-        text-decoration: none;
-    }
-
-    .museum-pagination-links a:hover {
-        background: var(--nx-success-bg);
-        border-color: var(--nx-primary);
-        color: var(--nx-primary-hover);
-    }
-
-    .museum-pagination-links a:focus-visible {
-        outline: 2px solid var(--nx-primary);
-        outline-offset: 2px;
-    }
-
-    .museum-pagination-links .museum-page-active {
-        background: var(--nx-primary-hover);
-        border-color: var(--nx-primary-hover);
-        color: #fff;
-    }
-
-    .museum-pagination-links .museum-page-disabled {
-        opacity: .4;
-        cursor: not-allowed;
-    }
 
 
-    /* ==============================
-       Responsive Design
-    ============================== */
 
-    @media (max-width: 1100px) {
+/* Responsive Design */
 
-        .museum-kpi-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .museum-charts-grid {
-            grid-template-columns: 1fr;
-        }
-
-    }
-
-
-    @media (max-width: 576px) {
-
-        .museum-kpi-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .museum-kpi-card,
-        .museum-panel {
-            padding: 16px;
-        }
-
-        .museum-css-chart {
-            height: 250px;
-            gap: 8px;
-        }
-
-        .museum-css-ring {
-            width: 190px;
-        }
-
-        .museum-bar-label {
-            font-size: 9px;
-        }
-
-        .museum-filter-field {
-            flex: 1 1 100%;
-            min-width: 0;
-        }
-
-        .museum-pagination {
-            justify-content: center;
-        }
-
-    }
-
-
-    /* Museum Visual Identity */
-
-    .nx-admin-dashboard {
-        --nx-primary: #2F6E9E;
-        --nx-primary-hover: #243247;
-        --nx-accent-soft: #B9DDF5;
-        --nx-card: #FFFFFF;
-        --nx-border: #ECE4D8;
-        --nx-divider: #ECE4D8;
-        --nx-text: #243247;
-        --nx-text-secondary: #526174;
-        --nx-text-muted: #66707F;
-        --nx-surface: #FFF9F0;
-        --nx-chart-track: #F6EFE4;
-        --nx-info-bg: #F2F8FC;
-        --nx-success-bg: #E8F5EE;
-        --nx-shadow-1: 0 3px 16px rgba(36,50,71,.04);
-        --nx-shadow-2: 0 6px 20px rgba(36,50,71,.08);
-
-        font-family: inherit;
-        gap: 18px;
-    }
-
-    /* Welcome Banner */
-
-    .nx-admin-dashboard .nx-page-header {
-        background: #B9DDF5;
-        color: #243247;
-        border: 0;
-        border-radius: 20px;
-        padding: 22px;
-        margin: 0;
-    }
-
-    .nx-admin-dashboard .nx-page-header h1 {
-        color: #243247;
-        font-size: 26px;
-        font-weight: 700;
-    }
-
-    .nx-admin-dashboard .nx-page-header p {
-        color: #526174;
-    }
-
-    /* Statistics Cards */
+@media (max-width: 1100px) {
 
     .museum-kpi-grid {
-        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .museum-kpi-card {
-        background: #FFFFFF;
-        border: 1px solid #ECE4D8;
-        border-radius: 18px;
-        padding: 18px;
-        gap: 14px;
-        min-height: 100px;
-    }
-
-    .museum-kpi-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 14px;
-        color: #243247 !important;
-    }
-
-    .museum-kpi-card:nth-child(4n+1) .museum-kpi-icon {
-        background: #B9DDF5 !important;
-    }
-
-    .museum-kpi-card:nth-child(4n+2) .museum-kpi-icon {
-        background: #FFDA76 !important;
-    }
-
-    .museum-kpi-card:nth-child(4n+3) .museum-kpi-icon {
-        background: #BCE5D0 !important;
-    }
-
-    .museum-kpi-card:nth-child(4n+4) .museum-kpi-icon {
-        background: #FFB5A7 !important;
-    }
-
-    .museum-kpi-label {
-        color: #66707F;
-        font-size: 13px;
-    }
-
-    .museum-kpi-value {
-        color: #243247;
-        font-size: 25px;
-        font-weight: 700;
-        margin-top: 4px;
-    }
-
-    /* Charts */
 
     .museum-charts-grid {
-        gap: 16px;
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .nx-admin-dashboard {
+        gap: 12px;
     }
 
+    .museum-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nx-admin-dashboard .nx-page-header,
+    .museum-kpi-card,
     .museum-panel {
-        background: #FFFFFF;
-        border: 1px solid #ECE4D8;
-        border-radius: 20px;
-        padding: 20px;
-    }
-
-    .museum-panel-header {
-        margin-bottom: 16px;
-    }
-
-    .museum-panel-header h2 {
-        color: #243247;
-        font-size: 18px;
+        padding: 16px;
     }
 
     .museum-css-chart {
-        height: 250px;
-    }
-
-    .museum-chart-bar {
-        background: #B9DDF5;
-        border-radius: 8px 8px 0 0;
-    }
-
-    .museum-chart-bar:hover {
-        background: #2F6E9E;
+        height: 220px;
+        gap: 8px;
     }
 
     .museum-css-ring {
-        width: 190px;
-        margin: 20px auto;
-        background: conic-gradient(
-            #BCE5D0 0% var(--completion),
-            #F6EFE4 var(--completion) 100%
-        );
+        width: 170px;
     }
 
-    .museum-progress-track {
-        background: #F6EFE4;
-        height: 10px;
+    .museum-bar-label {
+        font-size: 9px;
     }
 
-    .museum-progress-track > div {
-        background: #2F6E9E;
+    .museum-filter-field {
+        flex: 1 1 100%;
+        min-width: 0;
     }
-
-    /* Filters */
-
-    .museum-dashboard-filter select,
-    .museum-filter-field input,
-    .museum-filter-field select {
-        background: #FFFFFF;
-        border: 1px solid #ECE4D8;
-        border-radius: 12px;
-        color: #243247;
-    }
-
-    .museum-filter-apply {
-        background: #243247;
-        border-color: #243247;
-        border-radius: 999px;
-        color: #FFFFFF;
-    }
-
-    .museum-filter-reset {
-        background: #FFF9F0;
-        border-color: #ECE4D8;
-        border-radius: 999px;
-        color: #243247;
-    }
-
-    /* Pagination */
-
-    .museum-pagination-links a,
-    .museum-pagination-links span {
-        border-radius: 10px;
-        border-color: #ECE4D8;
-    }
-
-    .museum-pagination-links .museum-page-active {
-        background: #243247;
-        border-color: #243247;
-        color: #FFFFFF;
-    }
-
-    /* Responsive */
-
-    @media (max-width: 576px) {
-        .nx-admin-dashboard {
-            gap: 12px;
-        }
-
-        .nx-admin-dashboard .nx-page-header,
-        .museum-kpi-card,
-        .museum-panel {
-            padding: 16px;
-        }
-
-        .museum-css-chart {
-            height: 220px;
-        }
-
-        .museum-css-ring {
-            width: 170px;
-        }
-    }
+}
