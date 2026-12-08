@@ -17,19 +17,81 @@
         <div class="nx-page-header">
 
             <a href="{{ route('admin.campaigns.index') }}"
-               class="campaign-back-link">
-                &larr; Back to Campaigns
-            </a>
+   class="studio-back-button">
 
-            <h1>{{ $campaign->title }}</h1>
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
 
-            <p>Generate, review and approve AI marketing content.</p>
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+
+    </svg>
+
+    Back to Campaigns
+
+</a>
+
+            <div class="studio-title-row"><h1>{{ $campaign->title }}</h1><span class="campaign-status {{ $campaign->status }}">
+            {{ ucfirst($campaign->status) }}
+        </span></div>
+
+            
 
         </div>
 
-        <span class="campaign-status {{ $campaign->status }}">
-            {{ ucfirst($campaign->status) }}
-        </span>
+        <div class="studio-header-actions"><div class="studio-publication">
+
+    
+
+    @if($campaign->status === 'active')
+
+        
+
+        <form method="POST"
+              action="{{ route('admin.campaigns.unpublish', $campaign->id) }}">
+
+            @csrf
+            @method('PATCH')
+
+            <button type="submit" class="campaign-unpublish-btn">
+                Unpublish
+            </button>
+
+        </form>
+
+    @elseif($campaign->poster_image && !empty($campaign->ai_content['caption']))
+
+        <p>Approved content is ready to publish.</p>
+
+        <form method="POST"
+              action="{{ route('admin.campaigns.publish', $campaign->id) }}">
+
+            @csrf
+            @method('PATCH')
+
+            <button type="submit" class="campaign-publish-btn">
+                Publish to Website
+            </button>
+
+        </form>
+
+    @else
+
+        <p>
+            Approve the poster and caption before publishing.
+        </p>
+
+        <button class="campaign-publish-btn" disabled>
+            Publish to Website
+        </button>
+
+    @endif
+
+</div></div>
 
     </div>
 
@@ -56,30 +118,19 @@
     @endif
 
     {{-- Campaign Information --}}
-
     <div class="campaign-panel">
 
-        <div class="campaign-panel-header studio-section-header">
-
-            <div>
-                <h2>Campaign Information</h2>
-                <p>Information used to generate AI content.</p>
-            </div>
+        <div class="studio-section-header">
+            <h2>Campaign Overview</h2>
 
             <button type="button"
                     class="campaign-view-btn"
                     onclick="document.getElementById('editCampaignModal').showModal()">
                 Edit Campaign
             </button>
-
         </div>
 
         <div class="studio-info-grid">
-
-            <div class="studio-info-item">
-                <span>Campaign Title</span>
-                <strong>{{ $campaign->title }}</strong>
-            </div>
 
             <div class="studio-info-item">
                 <span>Campaign Goal</span>
@@ -87,13 +138,7 @@
             </div>
 
             <div class="studio-info-item">
-                <span>Target Audience</span>
-                <strong>{{ $campaign->target_audience ?? 'Not specified' }}</strong>
-            </div>
-
-            <div class="studio-info-item">
-                <span>Content Language</span>
-
+                <span>Language</span>
                 <strong>
                     {{ match($campaign->content_language) {
                         'ar' => 'Arabic',
@@ -105,18 +150,12 @@
             </div>
 
             <div class="studio-info-item">
-                <span>Content Style</span>
-                <strong>{{ $campaign->content_style ?? 'Not specified' }}</strong>
-            </div>
-
-            <div class="studio-info-item">
-                <span>Start Date</span>
-                <strong>{{ $campaign->start_date ?? 'Not specified' }}</strong>
-            </div>
-
-            <div class="studio-info-item">
-                <span>End Date</span>
-                <strong>{{ $campaign->end_date ?? 'Not specified' }}</strong>
+                <span>Campaign Period</span>
+                <strong>
+                    {{ $campaign->start_date ?? 'Not specified' }}
+                    -
+                    {{ $campaign->end_date ?? 'Not specified' }}
+                </strong>
             </div>
 
             <div class="studio-info-item">
@@ -124,12 +163,32 @@
                 <strong>{{ $campaign->visit_count }}</strong>
             </div>
 
-            <div class="studio-info-item studio-full-width">
-                <span>Description</span>
-                <strong>{{ $campaign->description ?? 'No description' }}</strong>
+        </div>
+
+        <details class="studio-more-details">
+
+            <summary>More Details</summary>
+
+            <div class="studio-info-grid">
+
+                <div class="studio-info-item">
+                    <span>Target Audience</span>
+                    <strong>{{ $campaign->target_audience ?? 'Not specified' }}</strong>
+                </div>
+
+                <div class="studio-info-item">
+                    <span>Content Style</span>
+                    <strong>{{ $campaign->content_style ?? 'Not specified' }}</strong>
+                </div>
+
+                <div class="studio-info-item studio-full-width">
+                    <span>Description</span>
+                    <strong>{{ $campaign->description ?? 'No description' }}</strong>
+                </div>
+
             </div>
 
-        </div>
+        </details>
 
     </div>
 
@@ -152,14 +211,9 @@
 
                 <h3>Social Media Caption</h3>
 
-                <p>
-                    Generate engaging captions, calls to action
-                    and relevant hashtags.
-                </p>
+                
 
-                <span class="studio-model">
-                    Gemini 3.5 Flash Lite
-                </span>
+                
 
                 <form method="POST"
                       class="generation-form"
@@ -183,14 +237,9 @@
 
                 <h3>Campaign Poster</h3>
 
-                <p>
-                    Create unique visual artwork for museum
-                    marketing campaigns.
-                </p>
+                
 
-                <span class="studio-model">
-                    FLUX.1 Schnell
-                </span>
+                
 
                 <form method="POST"
                       class="generation-form"
@@ -214,14 +263,9 @@
 
                 <h3>Marketing Campaign Plan</h3>
 
-                <p>
-                    Generate marketing objectives, content ideas,
-                    publishing schedules and success metrics.
-                </p>
+                
 
-                <span class="studio-model">
-                    Gemini 3.5 Flash Lite
-                </span>
+                
 
                 <form method="POST"
                       class="generation-form"
@@ -246,280 +290,356 @@
     @php
         $approvedContent = $campaign->ai_content ?? [];
     @endphp
-
     <div class="campaign-panel">
 
         <div class="campaign-panel-header">
-
             <h2>Approved Content</h2>
-
-            <p>Final marketing content selected for this campaign.</p>
-
         </div>
 
         <div class="studio-approved-grid">
 
-            {{-- Approved Caption --}}
+            @foreach([
+                'caption' => 'Social Media Caption',
+                'poster' => 'Campaign Poster',
+                'plan' => 'Marketing Plan'
+            ] as $type => $title)
 
-            <div class="studio-result-card">
+                @php
+                    $content = $type === 'poster'
+                        ? $campaign->poster_image
+                        : ($approvedContent[$type] ?? null);
+                @endphp
 
-                <h3>Approved Caption</h3>
+                <div class="studio-result-card">
 
-                @if(!empty($approvedContent['caption']))
+                    <div class="studio-result-row">
 
-                    <div class="studio-text-content" dir="auto">{{ $approvedContent['caption'] }}</div>
+                        <div class="studio-result-label">
 
-                    <button type="button"
-                            class="campaign-view-btn"
-                            onclick="copyContent(this)">
-                        Copy Caption
-                    </button>
+                            <span class="studio-content-icon">
+                                @if($type === 'caption')
+                                    &#9997;
+                                @elseif($type === 'poster')
+                                    &#127912;
+                                @else
+                                    &#128203;
+                                @endif
+                            </span>
 
-                @else
+                            <div>
+                                <h3>{{ $title }}</h3>
 
-                    <div class="studio-empty">
-                        No approved caption yet.
-                    </div>
+                                @if($content)
+                                    <small class="studio-approved-label">
+                                        Approved
+                                    </small>
+                                @else
+                                    <small>Not generated yet</small>
+                                @endif
+                            </div>
 
-                @endif
-
-            </div>
-
-            {{-- Approved Poster --}}
-
-            <div class="studio-result-card">
-
-                <h3>Approved Poster</h3>
-
-                @if($campaign->poster_image)
-
-                    <div class="studio-poster-preview">
-
-                        <img src="{{ asset('storage/' . $campaign->poster_image) }}"
-                             alt="{{ $campaign->title }}">
-
-                        <div class="studio-poster-title" dir="auto">
-                            {{ $campaign->title }}
                         </div>
 
-                        <div class="studio-poster-footer">
-                            Children's Museum Jordan
-                        </div>
+                        @if($content)
+
+                            <div class="studio-row-actions">
+
+                                <button type="button"
+                                        class="campaign-view-btn"
+                                        onclick="document.getElementById('approved-{{ $type }}').showModal()">
+                                    View
+                                </button>
+
+                                @if($type === 'poster')
+
+                                    <a href="{{ asset('storage/' . $content) }}"
+                                       class="campaign-view-btn"
+                                       download>
+                                        Download
+                                    </a>
+
+                                @else
+
+                                    <button type="button"
+                                            class="campaign-view-btn"
+                                            onclick="copyContent(this)">
+                                        Copy
+                                    </button>
+
+                                @endif
+
+                            </div>
+
+                        @endif
 
                     </div>
 
-                    <a href="{{ asset('storage/' . $campaign->poster_image) }}"
-                       class="campaign-view-btn"
-                       download>
-                        Download Artwork
-                    </a>
+                    @if($content)
 
-                @else
+                        <dialog id="approved-{{ $type }}"
+                                class="campaign-modal studio-preview-modal">
 
-                    <div class="studio-empty">
-                        No approved poster yet.
-                    </div>
+                            <div class="campaign-modal-header">
 
-                @endif
+                                <h2>{{ $title }}</h2>
 
-            </div>
+                                <button type="button"
+                                        class="campaign-close-btn"
+                                        onclick="this.closest('dialog').close()">
+                                    &times;
+                                </button>
 
-            {{-- Approved Plan --}}
+                            </div>
 
-            <div class="studio-result-card studio-full-width">
+                            <div class="studio-preview-body">
 
-                <h3>Approved Campaign Plan</h3>
+                                @if($type === 'poster')
 
-                @if(!empty($approvedContent['plan']))
+                                    <div class="studio-poster-preview">
 
-                    <div class="studio-text-content" dir="auto">{{ $approvedContent['plan'] }}</div>
+                                        <img src="{{ asset('storage/' . $content) }}"
+                                             alt="{{ $campaign->title }}"
+                                             loading="lazy">
 
-                    <button type="button"
-                            class="campaign-view-btn"
-                            onclick="copyContent(this)">
-                        Copy Plan
-                    </button>
+                                        <div class="studio-poster-title">
+                                            {{ $campaign->title }}
+                                        </div>
 
-                @else
+                                        <div class="studio-poster-footer">
+                                            Children's Museum Jordan
+                                        </div>
 
-                    <div class="studio-empty">
-                        No approved campaign plan yet.
-                    </div>
+                                    </div>
 
-                @endif
+                                @else
 
-            </div>
+                                    <div class="studio-text-content"
+                                         dir="auto">{{ $content }}</div>
+
+                                @endif
+
+                            </div>
+
+                        </dialog>
+
+                    @endif
+
+                </div>
+
+            @endforeach
 
         </div>
 
     </div>
 
     {{-- Generation History --}}
-
     <div class="campaign-panel">
 
         <div class="campaign-panel-header">
-
             <h2>Generation History</h2>
-
-            <p>Review previous AI results and approve your preferred content.</p>
-
         </div>
 
-        <div class="studio-history">
+        @if($generations->isEmpty())
 
-            @forelse($generations as $generation)
+    <div class="studio-empty-message">
+        No AI content generated yet.
+    </div>
 
-                @php
-                    $data = json_decode($generation->generated_text, true);
+@else
 
-                    $type = $data['type'] ?? 'unknown';
+<div class="studio-history-wrapper">
 
-                    $model = $data['model'] ?? 'Unknown model';
+            <table class="studio-history-table">
 
-                    $content = $data['content'] ?? '';
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
 
-                    $isApproved = !empty($content) && (
-                        $type === 'poster'
-                            ? $campaign->poster_image === $content
-                            : ($approvedContent[$type] ?? null) === $content
-                    );
-                @endphp
+                <tbody>
 
-                <div class="studio-history-card">
+                    @forelse($generations as $generation)
 
-                    <div class="studio-history-header">
+                        @php
+                            $data = json_decode($generation->generated_text, true);
 
-                        <div>
+                            $type = $data['type'] ?? 'unknown';
+                            $model = $data['model'] ?? 'Unknown model';
+                            $content = $data['content'] ?? '';
 
-                            <h3>
-                                {{ match($type) {
-                                    'caption' => 'Social Media Caption',
-                                    'poster' => 'Campaign Poster',
-                                    'plan' => 'Marketing Campaign Plan',
-                                    default => 'AI Generation'
-                                } }}
-                            </h3>
+                            $isApproved = !empty($content) && (
+                                $type === 'poster'
+                                    ? $campaign->poster_image === $content
+                                    : ($approvedContent[$type] ?? null) === $content
+                            );
 
-                            <small>
-                                {{ $model }} |
-                                {{ $generation->created_at->format('M d, Y - h:i A') }}
-                            </small>
+                            $title = match($type) {
+                                'caption' => 'Social Media Caption',
+                                'poster' => 'Campaign Poster',
+                                'plan' => 'Marketing Plan',
+                                default => 'AI Generation'
+                            };
+                        @endphp
 
-                        </div>
+                        <tr>
 
-                        @if($isApproved)
+                            <td>{{ $title }}</td>
 
-                            <span class="campaign-status active">
-                                Approved
-                            </span>
+                            <td>
+                                {{ $generation->created_at->format('d M Y') }}
+                            </td>
 
-                        @else
+                            <td>
+                                <span class="campaign-status {{ $isApproved ? 'active' : 'draft' }}">
+                                    {{ $isApproved ? 'Approved' : 'Generated' }}
+                                </span>
+                            </td>
 
-                            <span class="campaign-status draft">
-                                Generated
-                            </span>
+                            <td>
 
-                        @endif
+                                <div class="studio-history-card">
 
-                    </div>
+                                    <div class="studio-row-actions">
 
-                    {{-- Generated Content --}}
+                                        <button type="button"
+                                                class="campaign-view-btn"
+                                                onclick="document.getElementById('generation-{{ $generation->id }}').showModal()">
+                                            View
+                                        </button>
 
-                    @if($type === 'poster' && !empty($content))
+                                    </div>
 
-                        <div class="studio-poster-preview">
+                                    <dialog id="generation-{{ $generation->id }}"
+                                            class="campaign-modal studio-preview-modal">
 
-                            <img src="{{ asset('storage/' . $content) }}"
-                                 alt="Generated campaign poster"
-                                 loading="lazy">
+                                        <div class="campaign-modal-header">
 
-                            <div class="studio-poster-title" dir="auto">
-                                {{ $campaign->title }}
-                            </div>
+                                            <div>
+                                                <h2>{{ $title }}</h2>
 
-                            <div class="studio-poster-footer">
-                                Children's Museum Jordan
-                            </div>
+                                                <p>{{ $model }}</p>
 
-                        </div>
+                                                <p>
+                                                    {{ $generation->created_at->format('M d, Y - h:i A') }}
+                                                </p>
+                                            </div>
 
-                    @else
+                                            <button type="button"
+                                                    class="campaign-close-btn"
+                                                    onclick="this.closest('dialog').close()">
+                                                &times;
+                                            </button>
 
-                        <div class="studio-text-content" dir="auto">{{ $content }}</div>
+                                        </div>
 
-                    @endif
+                                        <div class="studio-preview-body">
 
-                    {{-- Prompt --}}
+                                            @if($type === 'poster' && !empty($content))
 
-                    <details class="studio-prompt">
+                                                <div class="studio-poster-preview">
 
-                        <summary>View AI Prompt</summary>
+                                                    <img src="{{ asset('storage/' . $content) }}"
+                                                         alt="Generated campaign poster"
+                                                         loading="lazy">
 
-                        <div class="studio-prompt-content">
-                            {{ $generation->prompt }}
-                        </div>
+                                                    <div class="studio-poster-title">
+                                                        {{ $campaign->title }}
+                                                    </div>
 
-                    </details>
+                                                    <div class="studio-poster-footer">
+                                                        Children's Museum Jordan
+                                                    </div>
 
-                    {{-- Actions --}}
+                                                </div>
 
-                    <div class="studio-history-actions">
+                                            @else
 
-                        @if(!$isApproved && in_array($type, ['caption', 'poster', 'plan']) && !empty($content))
+                                                <div class="studio-text-content"
+                                                     dir="auto">{{ $content }}</div>
 
-                            <form method="POST"
-                                  action="{{ route('admin.campaigns.approve', [$campaign->id, $generation->id]) }}">
+                                            @endif
 
-                                @csrf
-                                @method('PATCH')
+                                            <details class="studio-prompt">
 
-                                <button type="submit"
-                                        class="studio-approve-btn">
-                                    Approve Content
-                                </button>
+                                                <summary>View AI Prompt</summary>
 
-                            </form>
+                                                <div class="studio-prompt-content">
+                                                    {{ $generation->prompt }}
+                                                </div>
 
-                        @endif
+                                            </details>
 
-                        @if($type === 'poster' && !empty($content))
+                                            <div class="studio-history-actions">
 
-                            <a href="{{ asset('storage/' . $content) }}"
-                               class="campaign-view-btn"
-                               download>
-                                Download Artwork
-                            </a>
+                                                @if(!$isApproved && in_array($type, ['caption', 'poster', 'plan']) && !empty($content))
 
-                        @elseif(!empty($content))
+                                                    <form method="POST"
+                                                          action="{{ route('admin.campaigns.approve', [$campaign->id, $generation->id]) }}">
 
-                            <button type="button"
-                                    class="campaign-view-btn"
-                                    onclick="copyContent(this)">
-                                Copy Content
-                            </button>
+                                                        @csrf
+                                                        @method('PATCH')
 
-                        @endif
+                                                        <button type="submit"
+                                                                class="studio-approve-btn">
+                                                            Approve Content
+                                                        </button>
 
-                    </div>
+                                                    </form>
 
-                </div>
+                                                @endif
 
-            @empty
+                                                @if($type === 'poster' && !empty($content))
 
-                <div class="studio-empty">
+                                                    <a href="{{ asset('storage/' . $content) }}"
+                                                       class="campaign-view-btn"
+                                                       download>
+                                                        Download Artwork
+                                                    </a>
 
-                    <h3>No AI content generated yet</h3>
+                                                @elseif(!empty($content))
 
-                    <p>Use the AI generation tools above to get started.</p>
+                                                    <button type="button"
+                                                            class="campaign-view-btn"
+                                                            onclick="copyContent(this)">
+                                                        Copy Content
+                                                    </button>
 
-                </div>
+                                                @endif
 
-            @endforelse
+                                            </div>
+
+                                        </div>
+
+                                    </dialog>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    @empty
+
+                        <tr>
+                            <td colspan="4" class="studio-empty">
+                                No AI content generated yet.
+                            </td>
+                        </tr>
+
+                    @endforelse
+
+                </tbody>
+
+            </table>
 
         </div>
 
         <x-pagination.admin :paginator="$generations" />
+@endif
 
     </div>
 
@@ -699,57 +819,7 @@
 
 </div>
 
-<div class="campaign-publish-panel">
 
-    <h3>Website Publication</h3>
-
-    @if($campaign->status === 'active')
-
-        <p class="publish-success">
-            Campaign is published.
-        </p>
-
-        <form method="POST"
-              action="{{ route('admin.campaigns.unpublish', $campaign->id) }}">
-
-            @csrf
-            @method('PATCH')
-
-            <button type="submit" class="campaign-unpublish-btn">
-                Unpublish
-            </button>
-
-        </form>
-
-    @elseif($campaign->poster_image && !empty($campaign->ai_content['caption']))
-
-        <p>Approved content is ready to publish.</p>
-
-        <form method="POST"
-              action="{{ route('admin.campaigns.publish', $campaign->id) }}">
-
-            @csrf
-            @method('PATCH')
-
-            <button type="submit" class="campaign-publish-btn">
-                Publish to Website
-            </button>
-
-        </form>
-
-    @else
-
-        <p>
-            Approve the poster and caption before publishing.
-        </p>
-
-        <button class="campaign-publish-btn" disabled>
-            Publish to Website
-        </button>
-
-    @endif
-
-</div>
 
 
 <div class="campaign-publish-panel">
@@ -774,10 +844,10 @@
 
             <div class="social-sharing-card">
 
-                <h4>Facebook</h4>
+                
 
                 <input type="text"
-                       id="facebookCampaignLink"
+                       id="facebookCampaignLink" hidden
                        value="{{ $facebookLink }}"
                        readonly>
 
@@ -795,10 +865,10 @@
 
             <div class="social-sharing-card">
 
-                <h4>Instagram</h4>
+                
 
                 <input type="text"
-                       id="instagramCampaignLink"
+                       id="instagramCampaignLink" hidden
                        value="{{ $instagramLink }}"
                        readonly>
 

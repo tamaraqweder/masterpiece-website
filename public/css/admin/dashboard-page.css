@@ -396,149 +396,204 @@
     }
 
 
-    /* ==============================
-       Bookings Table
-    ============================== */
+    
+/* ==============================
+   Bookings Table
+============================== */
 
-    .museum-table-wrapper {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        overflow-x: auto;
-    }
+.museum-bookings-panel .museum-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border: none;
+}
 
-    .museum-table-wrapper .museum-table {
-        display: table;
-        width: 100%;
-        min-width: 700px;
-        max-width: none;
-        border-collapse: collapse;
-        table-layout: auto;
-    }
+.museum-bookings-panel .museum-table {
+    width: 100%;
+    min-width: 650px;
+    table-layout: auto;
+    border-collapse: separate;
+    border-spacing: 0 7px;
+    font-family: inherit;
+    background: transparent;
+}
 
-    .museum-table thead {
-        display: table-header-group;
-    }
+.museum-bookings-panel .museum-table th {
+    background: transparent;
+    color: #657080;
+    font-family: inherit;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    text-align: start;
+    padding: 8px 14px;
+    border: none;
+    white-space: nowrap;
+}
 
-    .museum-table tbody {
-        display: table-row-group;
-    }
+.museum-bookings-panel .museum-table td {
+    background: #faf8f3;
+    color: #20354b;
+    font-family: inherit;
+    font-size: 14px !important;
+    padding: 12px 14px;
+    vertical-align: middle;
+    text-align: start;
+    border: none;
+}
 
-    .museum-table tr {
-        display: table-row;
-    }
+.museum-bookings-panel .museum-table tbody tr:nth-child(odd) td {
+    background: #fffdf8;
+}
 
-    .museum-table th,
-    .museum-table td {
-        display: table-cell;
-        text-align: left;
-        vertical-align: middle;
-        white-space: nowrap;
-        padding: 16px 15px;
-    }
+.museum-bookings-panel .museum-table tbody tr:hover td {
+    background: #eaf5fc;
+}
 
-    .museum-table th {
-        background: var(--nx-surface);
-        color: var(--nx-text-secondary);
-        font-size: 13px;
-        font-weight: 600;
-    }
+.museum-bookings-panel .museum-table td:first-child {
+    border-start-start-radius: 10px;
+    border-end-start-radius: 10px;
+}
 
-    .museum-table td {
-        font-size: 14px;
-        border-bottom: 1px solid var(--nx-divider);
-    }
+.museum-bookings-panel .museum-table td:last-child {
+    border-start-end-radius: 10px;
+    border-end-end-radius: 10px;
+}
 
-    .museum-table .museum-empty {
-        text-align: center;
-        padding: 35px;
-        color: var(--nx-text-muted);
-    }
+.museum-table th:first-child {
+    width: 25%;
+}
 
-    .museum-bookings-panel .museum-table-wrapper {
-        border: 1px solid var(--nx-border);
-        border-radius: 10px;
-    }
+.museum-table th:nth-child(2) {
+    width: 25%;
+}
 
-    .museum-bookings-panel .museum-table th,
-    .museum-bookings-panel .museum-table td {
-        padding: 12px;
-        font-size: 13px;
-    }
+.museum-table th:nth-child(3) {
+    width: 20%;
+}
 
-    .museum-bookings-panel .museum-table tbody tr:hover {
-        background: var(--nx-info-bg);
-    }
+.museum-table th:nth-child(4) {
+    width: 18%;
+}
 
-    .museum-bookings-panel .museum-table tbody tr:last-child td {
-        border-bottom: 0;
-    }
+.museum-table th:last-child {
+    width: 12%;
+}
 
-    .museum-booking-id {
-        color: var(--nx-primary-hover);
-        font-weight: 600;
-    }
+.museum-table .museum-booking-id {
+    font-weight: 600;
+    white-space: nowrap;
+}
 
-    .museum-visitor-name {
-        font-weight: 600;
-    }
+.museum-table .museum-visitor-name {
+    font-weight: 600;
+}
 
-    .museum-visit-time {
-        display: block;
-        margin-top: 4px;
-        color: var(--nx-text-muted);
-        font-size: 11px;
-    }
+.museum-table .museum-empty {
+    padding: 28px;
+    text-align: center;
+    color: #657080;
+}
 
+/* View Button */
 
-    /* ==============================
-       Booking Status
-    ============================== */
+.museum-table .museum-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 32px;
+    min-width: 70px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    border: 1px solid #e6e0d7;
+    border-radius: 8px;
+    background: #fffdf8;
+    color: #20354b;
+    font-family: inherit;
+    font-size: 13px !important;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
 
-    .museum-status {
-        display: inline-flex;
-        align-items: center;
-        padding: 5px 12px;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 600;
-        background: #F3F4F6;
-        color: #4B5563;
-    }
+.museum-view-btn svg {
+    width: 14px;
+    height: 14px;
+}
 
-    .museum-status--confirmed {
-        background: #E0F2E9;
-        color: #17613F;
-    }
+.museum-view-btn:hover {
+    background: #dcefff;
+}
 
-    .museum-status--waiting {
-        background: #FFF4CE;
-        color: #856000;
-    }
+/* ==============================
+   Booking Status
+============================== */
 
-    .museum-status--inside {
-        background: #FFEBE7;
-        color: #A52D20;
-    }
+.museum-table .museum-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 30px;
+    font-size: 12px !important;
+    font-weight: 600;
+    white-space: nowrap;
+    background: #f3f4f6;
+    color: #657080;
+}
 
-    .museum-status--completed {
-        background: #EAF6EF;
-        color: #145C3A;
-    }
+.museum-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
 
-    .museum-status--cancelled {
-        background: #FDEDEC;
-        color: #912018;
-    }
+.museum-table .museum-status--confirmed {
+    background: #20354b;
+    color: #ffffff;
+}
 
-    .museum-status--absent {
-        background: #F3F4F6;
-        color: #4B5563;
-    }
+.museum-status--confirmed::before {
+    background: #ffda76;
+}
 
+.museum-table .museum-status--pending {
+    background: #f0e8fc;
+    color: #6941a5;
+}
 
-    /* ==============================
+.museum-table .museum-status--waiting {
+    background: #fff0c4;
+    color: #88631c;
+}
+
+.museum-table .museum-status--inside {
+    background: #dcefff;
+    color: #245d82;
+}
+
+.museum-table .museum-status--completed {
+    background: #e0f2e9;
+    color: #32765a;
+}
+
+.museum-table .museum-status--cancelled {
+    background: #ffe1da;
+    color: #91443b;
+}
+
+.museum-table .museum-status--absent {
+    background: #f3f4f6;
+    color: #657080;
+}
+
+/* ==============================
        Pagination
     ============================== */
 
@@ -827,31 +882,6 @@
         border-color: #ECE4D8;
         border-radius: 999px;
         color: #243247;
-    }
-
-    /* Bookings Table */
-
-    .museum-bookings-panel .museum-table-wrapper {
-        border-radius: 14px;
-        border-color: #ECE4D8;
-    }
-
-    .museum-table th {
-        background: #FFF9F0;
-        color: #243247;
-    }
-
-    .museum-table th,
-    .museum-table td {
-        text-align: start;
-    }
-
-    .museum-bookings-panel .museum-table tbody tr:hover {
-        background: #F2F8FC;
-    }
-
-    .museum-booking-id {
-        color: #2F6E9E;
     }
 
     /* Pagination */

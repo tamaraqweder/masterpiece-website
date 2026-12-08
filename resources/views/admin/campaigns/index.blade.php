@@ -82,11 +82,11 @@
                 <thead>
                     <tr>
                         <th>Campaign</th>
-                        <th>Goal</th>
-                        <th>Language</th>
+                        
+                        
                         <th>Status</th>
                         <th>Visits</th>
-                        <th>Created At</th>
+                        
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -113,24 +113,15 @@
 
                                     <div>
                                         <strong>{{ $campaign->title }}</strong>
-                                        <small>
-                                            {{ $campaign->target_audience ?? 'General audience' }}
-                                        </small>
+                                        
                                     </div>
 
                                 </div>
                             </td>
 
-                            <td>{{ $campaign->campaign_goal }}</td>
+                            
 
-                            <td>
-                                {{ match($campaign->content_language) {
-                                    'ar' => 'Arabic',
-                                    'en' => 'English',
-                                    'both' => 'Arabic & English',
-                                    default => 'English'
-                                } }}
-                            </td>
+                            
 
                             <td>
                                 <span class="campaign-status {{ $campaign->status }}">
@@ -140,9 +131,7 @@
 
                             <td>{{ $campaign->visit_count }}</td>
 
-                            <td>
-                                {{ $campaign->created_at->format('M d, Y') }}
-                            </td>
+                            
 
                             <td>
 
@@ -201,7 +190,7 @@
                     @empty
 
                         <tr>
-                            <td colspan="7" class="campaign-empty">
+                            <td colspan="4" class="campaign-empty">
 
                                 <h3>No campaigns yet</h3>
 

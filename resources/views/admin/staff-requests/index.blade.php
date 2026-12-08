@@ -163,7 +163,11 @@
     <div class="admin-actions">
 
         <a href="{{ route('admin.staff.show', $user->id) }}"
-           class="admin-action-btn action-view">
+           class="admin-action-btn action-view" title="View Details" aria-label="View Details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
             View
         </a>
 
@@ -176,8 +180,11 @@
                 @method('PATCH')
 
                 <button type="submit"
-                        class="admin-action-btn action-approve">
-                    Approve
+                        class="admin-action-btn action-approve"
+       title="Approve Staff" aria-label="Approve Staff">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m5 12 4 4L19 6"/>
+    </svg>
                 </button>
 
             </form>
@@ -189,8 +196,11 @@
                 @method('PATCH')
 
                 <button type="submit"
-                        class="admin-action-btn action-reject">
-                    Reject
+                        class="admin-action-btn action-reject"
+       title="Reject Staff" aria-label="Reject Staff">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="m6 6 12 12M18 6 6 18"/>
+    </svg>
                 </button>
 
             </form>

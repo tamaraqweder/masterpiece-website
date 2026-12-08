@@ -1,4 +1,4 @@
-﻿@extends('layouts.dashboard')
+@extends('layouts.dashboard')
 
 @section('title', 'Manage Bookings')
 
@@ -148,7 +148,12 @@
                                 <div class="admin-actions">
 
                                     <a href="{{ route('admin.bookings.show', $booking->id) }}"
-                                       class="admin-action-btn action-view">
+                                       class="admin-action-btn action-view"
+       title="View Booking" aria-label="View Booking">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+        <circle cx="12" cy="12" r="3"/>
+    </svg>
                                         View
                                     </a>
 
@@ -162,8 +167,11 @@
                                             @method('PATCH')
 
                                             <button type="submit"
-                                                    class="admin-action-btn action-reject">
-                                                Cancel
+                                                    class="admin-action-btn action-reject"
+       title="Cancel Booking" aria-label="Cancel Booking">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="m6 6 12 12M18 6 6 18"/>
+    </svg>
                                             </button>
 
                                         </form>

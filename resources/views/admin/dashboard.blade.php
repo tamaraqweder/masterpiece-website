@@ -446,102 +446,84 @@
 
             <table class="museum-table">
 
-                <thead>
+    <thead>
+        <tr>
+            <th>Booking Number</th>
+            <th>Visitor</th>
+            <th>Visit Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
 
-                    <tr>
-                        <th>Booking Number</th>
-                        <th>Visitor</th>
-                        <th>Guests</th>
-                        <th>Total Price</th>
-                        <th>Status</th>
-                        <th>Booking Date</th>
-                        <th>Visit Date</th>
-                    </tr>
+    <tbody>
 
-                </thead>
+        @forelse ($recentBookings as $booking)
 
-                <tbody>
+            <tr>
 
-                    @forelse ($recentBookings as $booking)
+                <td class="museum-booking-id"
+                    title="{{ $booking->booking_number }}">
 
-                        <tr>
+                    {{ \Illuminate\Support\Str::limit($booking->booking_number, 13) }}
 
-                            <td class="museum-booking-id"
-                                title="{{ $booking->booking_number }}">
+                </td>
 
-                                {{ \Illuminate\Support\Str::limit($booking->booking_number, 13) }}
+                <td class="museum-visitor-name">
+                    {{ $booking->user?->name ?? 'Unknown' }}
+                </td>
 
-                            </td>
+                <td>
+                    @if ($booking->timeSlot?->start_at)
 
-                            <td class="museum-visitor-name">
+                        {{ \Carbon\Carbon::parse($booking->timeSlot->start_at)->format('d M Y') }}
 
-                                {{ $booking->user?->name ?? 'Unknown' }}
+                    @else
+                        Not available
+                    @endif
+                </td>
 
-                            </td>
+                <td>
+                    <span class="museum-status museum-status--{{ $booking->status }}">
+                        {{ ucfirst($booking->status) }}
+                    </span>
+                </td>
 
-                            <td>
-                                {{ $booking->visitor_count }}
-                            </td>
+                <td>
+                    <a href="{{ route('admin.bookings.show', $booking->id) }}"
+                       class="museum-view-btn">
 
-                            <td>
-                                {{ number_format($booking->total_price, 3) }} JOD
-                            </td>
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             aria-hidden="true">
 
-                            <td>
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                            <circle cx="12" cy="12" r="3"/>
 
-                                <span class="museum-status museum-status--{{ $booking->status }}">
+                        </svg>
 
-                                    {{ ucfirst($booking->status) }}
+                        View
 
-                                </span>
+                    </a>
+                </td>
 
-                            </td>
+            </tr>
 
-                            <td>
+        @empty
 
-                                {{ $booking->created_at?->format('d M Y') ?? 'N/A' }}
+            <tr>
+                <td colspan="5" class="museum-empty">
+                    No bookings match your filters.
+                </td>
+            </tr>
 
-                            </td>
+        @endforelse
 
-                            <td>
+    </tbody>
 
-                                @if ($booking->timeSlot?->start_at)
-
-                                    {{ \Carbon\Carbon::parse($booking->timeSlot->start_at)->format('d M Y') }}
-
-                                    <small class="museum-visit-time">
-
-                                        {{ \Carbon\Carbon::parse($booking->timeSlot->start_at)->format('h:i A') }}
-
-                                    </small>
-
-                                @else
-
-                                    N/A
-
-                                @endif
-
-                            </td>
-
-                        </tr>
-
-                    @empty
-
-                        <tr>
-
-                            <td colspan="7" class="museum-empty">
-
-                                No bookings match your filters.
-
-                            </td>
-
-                        </tr>
-
-                    @endforelse
-
-                </tbody>
-
-            </table>
+</table>
 
         </div>
 
