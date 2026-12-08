@@ -108,8 +108,7 @@
     text-decoration: none;
 }
 
-.ticket-add-btn,
-.ticket-filter-btn {
+.ticket-add-btn{
     background: #B9DDF5;
     padding: 11px 18px;
 }
@@ -119,8 +118,7 @@
     background: #FFF9F0;
 }
 
-.ticket-add-btn:hover,
-.ticket-filter-btn:hover {
+.ticket-add-btn:hover{
     background: #9CCCEB;
 }
 
@@ -171,7 +169,6 @@
 
 .ticket-filter-group input,
 .ticket-filter-group select,
-.ticket-filter-btn,
 .ticket-reset-btn {
     height: 42px;
 }

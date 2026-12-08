@@ -238,8 +238,6 @@
     outline: none;
     border-color: #B9DDF5;
 }
-
-.staff-filter-btn,
 .staff-reset-btn {
     display: inline-flex;
     align-items: center;
@@ -251,12 +249,6 @@
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
-}
-
-.staff-filter-btn {
-    background: #B9DDF5;
-    color: #243247;
-    border: none;
 }
 
 .staff-reset-btn {
@@ -302,7 +294,6 @@
 
 .staff-approve,
 .staff-reject,
-.staff-filter-btn,
 .staff-reset-btn {
     font-size: 13px;
     font-weight: 700;

@@ -212,11 +212,6 @@
     .bookings-page .booking-filter-actions {
         width: 100%;
     }
-
-    .bookings-page .bookings-pagination {
-        justify-content: center;
-        align-items: center;
-    }
 }
 
 @media (max-width: 480px) {
@@ -228,10 +223,6 @@
 
     .bookings-page .bookings-panel {
         padding: 12px;
-    }
-
-    .bookings-page .bookings-pagination {
-        flex-direction: column;
     }
 }
 
