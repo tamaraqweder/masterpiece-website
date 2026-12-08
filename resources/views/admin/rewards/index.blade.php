@@ -92,12 +92,11 @@
                             <td>
                                 <div class="reward-info">
 
-                                    @if($reward->image)
-                                        <img
-                                            src="{{ asset('storage/' . $reward->image) }}"
-                                            alt="{{ $reward->name }}"
-                                            class="reward-image">
-                                    @endif
+                                    <img
+    src="{{ $reward->image ? asset('storage/' . $reward->image) : asset('images/rewards/default-reward.svg') }}"
+    alt="{{ $reward->name }}"
+    class="reward-image"
+    onerror="this.onerror=null;this.src='{{ asset('images/rewards/default-reward.svg') }}';">
 
                                     <div>
                                         <strong>{{ $reward->name }}</strong>
