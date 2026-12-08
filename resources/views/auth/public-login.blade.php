@@ -207,25 +207,7 @@
 
             </p>
 
-            <!-- Admin Portal Link -->
-
-            <p style="text-align: center;
-                      margin-top: 18px;
-                      padding-top: 15px;
-                      border-top: 1px solid #e6e0d7;">
-
-                <a href="{{ url('/admin/login') }}"
-                   style="font-size: 13px;
-                          font-weight: 600;
-                          color: #657080;"
-                   data-en="Admin Portal"
-                   data-ar="بوابة الإدارة">
-
-                    Admin Portal
-
-                </a>
-
-            </p>
+            
 
             <!-- Footer -->
 
