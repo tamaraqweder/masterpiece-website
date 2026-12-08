@@ -185,10 +185,10 @@
                 <thead>
                     <tr>
                         <th>Name</th>
-                        <th>Description</th>
+                        
                         <th>Price</th>
                         <th>Status</th>
-                        <th>Created At</th>
+                        
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -205,9 +205,7 @@
                                 </strong>
                             </td>
 
-                            <td class="ticket-description mvc-translate">
-                                {{ $ticket->description ?? '-' }}
-                            </td>
+                            
 
                             <td class="ticket-price mvc-price">
                                 {{ number_format($ticket->price, 3) }} JOD
@@ -219,13 +217,15 @@
                                 </span>
                             </td>
 
-                            <td class="mvc-translate">
-                                {{ $ticket->created_at->format('Y-m-d') }}
-                            </td>
+                            
 
                             <td>
 
                                 <div class="ticket-actions">
+    <a href="{{ route('admin.ticket-types.show', $ticket->id) }}"
+       class="ticket-view-btn">
+        View
+    </a>
 
                                     {{-- Edit --}}
 
@@ -250,7 +250,7 @@
                                         @method('PATCH')
 
                                         <button type="submit"
-                                                class="ticket-toggle-btn {{ $ticket->is_active ? 'deactivate-btn' : 'activate-btn' }}">
+                                                class="ticket-toggle-btn {{ $ticket->is_active ? 'deactivate-btn' : 'activate-btn' }}">@if($ticket->is_active)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>@else<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></svg>@endif 
 
                                             {{ $ticket->is_active ? 'Deactivate' : 'Activate' }}
 
@@ -269,9 +269,7 @@
                                         @method('DELETE')
 
                                         <button type="submit"
-                                                class="ticket-delete-btn">
-                                            Delete
-                                        </button>
+                                                class="ticket-delete-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg> Delete</button>
 
                                     </form>
 
@@ -284,7 +282,7 @@
                     @empty
 
                         <tr>
-                            <td colspan="6" class="tickets-empty">
+                            <td colspan="4" class="tickets-empty">
                                 No ticket types found.
                             </td>
                         </tr>

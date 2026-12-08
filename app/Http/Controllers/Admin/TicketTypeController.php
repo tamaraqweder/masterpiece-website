@@ -133,4 +133,11 @@ class TicketTypeController extends Controller
             'Ticket type deleted successfully'
         );
     }
+
+    public function show($id)
+    {
+        $ticket = \App\Models\TicketType::findOrFail($id);
+
+        return view('admin.ticket-types.show', compact('ticket'));
+    }
 }

@@ -140,6 +140,9 @@ Route::middleware(['auth', 'admin'])
         Route::get('/ticket-types', [TicketTypeController::class, 'index'])
             ->name('ticket-types.index');
 
+        Route::get('/ticket-types/{id}', [TicketTypeController::class, 'show'])
+            ->name('ticket-types.show');
+
         Route::post('/ticket-types', [TicketTypeController::class, 'store'])
             ->name('ticket-types.store');
 

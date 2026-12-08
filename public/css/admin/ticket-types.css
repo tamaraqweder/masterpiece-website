@@ -190,140 +190,244 @@
 .tickets-table-wrapper {
     width: 100%;
     overflow-x: auto;
-    border: 1px solid #ECE4D8;
+    border: none;
     border-radius: 12px;
-    scrollbar-width: thin;
-    scrollbar-color: #B9DDF5 #FFF9F0;
 }
 
 .tickets-table {
     width: 100%;
-    border-collapse: collapse;
-    background: white;
+    min-width: 820px;
+    border-collapse: separate;
+    border-spacing: 0 7px;
+    background: transparent;
 }
 
 .tickets-table thead {
-    background: #FFF9F0;
+    background: transparent;
 }
 
-.tickets-table th,
-.tickets-table td {
-    padding: 10px 8px;
+.tickets-table thead th {
+    padding: 8px 14px;
     text-align: start;
+    color: #657080;
+    text-transform: uppercase;
+    letter-spacing: 1.2px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    border: none;
+}
+
+.tickets-table th:nth-child(1) {
+    width: 27%;
+}
+
+.tickets-table th:nth-child(2) {
+    width: 16%;
+}
+
+.tickets-table th:nth-child(3) {
+    width: 15%;
+}
+
+.tickets-table th:last-child {
+    width: 42%;
+    text-align: end;
+}
+
+.tickets-table tbody td {
+    padding: 10px 14px;
     vertical-align: middle;
-    border-bottom: 1px solid #ECE4D8;
-    font-size: 13px;
+    border: none;
+    background: #faf8f3;
+    color: #20354b;
 }
 
-.tickets-table th {
-    font-weight: 800;
-    white-space: nowrap;
+.tickets-table tbody tr:nth-child(odd) td {
+    background: #fffdf8;
 }
 
-.tickets-table td {
-    font-weight: 600;
+.tickets-table tbody tr:hover td {
+    background: #eaf5fc;
 }
 
-.tickets-table tbody tr:hover {
-    background: #F8FBFD;
+.tickets-table tbody td:first-child {
+    border-start-start-radius: 10px;
+    border-end-start-radius: 10px;
+    font-weight: 600 !important;
 }
 
-.tickets-table tbody tr:last-child td {
-    border-bottom: none;
+.tickets-table tbody td:last-child {
+    border-start-end-radius: 10px;
+    border-end-end-radius: 10px;
 }
 
-.ticket-description {
-    max-width: 220px;
-    color: #66707F;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
+.ticket-name-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ticket-name-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #f0ede6;
+    color: #20354b;
+}
+
+.tickets-table tbody tr:nth-child(3n) .ticket-name-icon {
+    background: #dcefff;
+}
+
+.tickets-table tbody tr:nth-child(5n) .ticket-name-icon {
+    background: #fff0c4;
+}
+
+.ticket-name-icon svg {
+    width: 15px;
+    height: 15px;
 }
 
 .ticket-price {
-    color: #286344;
-    font-weight: 800 !important;
-    white-space: nowrap;
-}
-
-.tickets-table td:nth-child(5) {
+    color: #20354b !important;
+    font-weight: 600 !important;
     white-space: nowrap;
 }
 
 .tickets-table .tickets-empty {
     padding: 28px;
     text-align: center;
-    color: #66707F;
+    color: #657080;
 }
-
 
 /* Status */
 
 .ticket-status {
     display: inline-flex;
-    padding: 6px 9px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.ticket-status.status-active {
-    background: #DDF3E5;
-    color: #286344;
-}
-
-.ticket-status.status-inactive {
-    background: #F0F1F3;
-    color: #66707F;
-}
-
-
-/* Actions */
-
-.ticket-actions {
-    display: flex;
     align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-}
-
-.ticket-actions form {
-    margin: 0;
-}
-
-.ticket-actions button {
-    padding: 8px 4px;
+    justify-content: center;
+    gap: 6px;
+    min-width: 72px;
+    padding: 5px 10px;
+    border-radius: 30px;
     font-size: 12px;
-    text-align: center;
+    font-weight: 600;
+    white-space: nowrap;
     box-sizing: border-box;
 }
 
-.ticket-edit-btn {
-    width: 48px;
-    background: #DDEFFA;
-    color: #2F6E9E !important;
+.ticket-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
 }
 
-.ticket-toggle-btn {
-    width: 90px;
+.ticket-status.status-active {
+    background: #20354b;
+    color: #ffffff;
+    border: 1px solid #20354b;
 }
 
-.deactivate-btn {
-    background: #FFF3CF;
-    color: #88631C !important;
+.ticket-status.status-active::before {
+    background: #ffda76;
+    box-shadow: 0 0 0 3px #ffffff20;
 }
 
-.activate-btn {
-    background: #DDF3E5;
-    color: #286344 !important;
+.ticket-status.status-inactive {
+    background: #fffdf8;
+    color: #657080;
+    border: 1px solid #e6e0d7;
 }
 
-.ticket-delete-btn {
-    width: 62px;
-    background: #FCE1DD;
-    color: #A33131 !important;
+.ticket-status.status-inactive::before {
+    border: 1px solid #8c939c;
+    background: transparent;
 }
 
+/* Actions */
+
+.tickets-table .ticket-actions {
+    display: grid;
+    grid-template-columns: 72px 72px 106px 76px;
+    align-items: center;
+    justify-content: end;
+    gap: 6px;
+}
+
+.tickets-table .ticket-actions form {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.tickets-table .ticket-actions button,
+.tickets-table .ticket-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: filter .15s;
+}
+
+.tickets-table .ticket-actions svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+}
+
+.tickets-table .ticket-view-btn {
+    background: #fffdf8;
+    color: #20354b;
+    border-color: #e6e0d7;
+}
+
+.tickets-table .ticket-edit-btn {
+    background: #dcefff;
+    color: #20354b;
+}
+
+.tickets-table .activate-btn {
+    background: #20354b;
+    color: #ffffff;
+}
+
+.tickets-table .activate-btn svg {
+    color: #ffda76;
+}
+
+.tickets-table .deactivate-btn {
+    background: #fff0c4;
+    color: #20354b;
+    border-color: #ffda76;
+}
+
+.tickets-table .ticket-delete-btn {
+    background: #ffe1da;
+    color: #91443b;
+}
+
+.tickets-table .ticket-actions button:hover,
+.tickets-table .ticket-view-btn:hover {
+    filter: brightness(.96);
+}
 
 /* Pagination */
 
@@ -493,7 +597,7 @@
 
 @media (max-width: 992px) {
     .tickets-table {
-        min-width: 850px;
+        min-width: 820px;
     }
 }
 
@@ -528,3 +632,8 @@
         padding: 16px;
     }
 }
+
+
+
+
+
