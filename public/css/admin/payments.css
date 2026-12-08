@@ -1,4 +1,4 @@
-﻿/* Page */
+/* Page */
 
 .payments-page {
     width: 100%;
@@ -145,43 +145,72 @@
 
 /* Table */
 
-.payments-table-wrapper {
+.payments-page .payments-table-wrapper {
     width: 100%;
+    min-width: 0;
     overflow-x: auto;
-    border: 1px solid #ECE4D8;
-    border-radius: 12px;
-    scrollbar-width: thin;
+    border: none;
 }
 
-.payments-table {
+.payments-page .payments-table {
     width: 100%;
-    min-width: 600px;
-    border-collapse: collapse;
-    background: white;
+    min-width: 650px;
+    border-collapse: separate;
+    border-spacing: 0 7px;
+    background: transparent;
 }
 
-.payments-table thead {
-    background: #FFF9F0;
+.payments-page .payments-table thead {
+    background: transparent;
 }
 
-.payments-table th,
-.payments-table td {
-    padding: 12px 16px;
+.payments-page .payments-table thead th {
+    background: transparent;
+    color: #657080;
+    padding: 8px 14px;
     text-align: start;
-    vertical-align: middle;
-    border-bottom: 1px solid #ECE4D8;
+    text-transform: uppercase;
+    letter-spacing: 1.2px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    border: none;
 }
 
-.payments-table th {
+.payments-page .payments-table tbody td {
+    padding: 10px 14px;
+    vertical-align: middle;
+    text-align: start;
+    background: #faf8f3;
+    color: #20354b;
+    border: none;
+}
+
+.payments-page .payments-table tbody tr:nth-child(odd) td {
+    background: #fffdf8;
+}
+
+.payments-page .payments-table tbody tr:hover td {
+    background: #eaf5fc;
+}
+
+.payments-page .payments-table tbody td:first-child {
+    border-start-start-radius: 10px;
+    border-end-start-radius: 10px;
+    font-weight: 600 !important;
     white-space: nowrap;
 }
 
+.payments-page .payments-table tbody td:last-child {
+    border-start-end-radius: 10px;
+    border-end-end-radius: 10px;
+}
+
 .payments-table th:nth-child(1) {
-    width: 26%;
+    width: 30%;
 }
 
 .payments-table th:nth-child(2) {
-    width: 24%;
+    width: 23%;
 }
 
 .payments-table th:nth-child(3) {
@@ -189,75 +218,136 @@
 }
 
 .payments-table th:nth-child(4) {
-    width: 18%;
+    width: 17%;
 }
 
-.payments-table th:nth-child(5) {
-    width: 12%;
+.payments-table th:last-child {
+    width: 10%;
+    text-align: end !important;
 }
 
-.payments-table tbody tr:hover {
-    background: #F8FBFD;
+/* Booking Icon */
+
+.payments-table tbody td:first-child:not([colspan])::before {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    margin-inline-end: 10px;
+    vertical-align: middle;
+    border-radius: 9px;
+    background: #f0ede6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2320354b' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='M3 10h18M7 15h4'/%3E%3C/svg%3E") center / 15px no-repeat;
 }
 
-.payments-table tbody tr:last-child td {
-    border-bottom: none;
+.payments-table tbody tr:nth-child(3n) td:first-child::before {
+    background-color: #dcefff;
 }
 
-.payment-amount {
-    color: #286344;
+.payments-table tbody tr:nth-child(5n) td:first-child::before {
+    background-color: #fff0c4;
+}
+
+.payments-table .payment-amount {
+    color: #20354b;
+    font-weight: 600 !important;
     white-space: nowrap;
 }
 
-.payments-table .admin-actions {
-    justify-content: flex-start;
+/* Actions */
+
+.payments-page .payments-table .admin-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
 }
 
-.payments-table .admin-actions .admin-action-btn {
-    width: 68px;
-    height: 30px;
+.payments-page .payments-table .admin-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 78px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 8px;
+    background: #fffdf8;
+    color: #20354b;
+    border: 1px solid #e6e0d7;
+    font-family: inherit;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-decoration: none;
 }
 
-.payments-table .action-view {
-    background: white;
-    border: 1px solid #dce3e9;
+.payments-table .action-view::before {
+    content: "";
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2320354b' stroke-width='1.7'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.payments-table .payments-empty {
+.payments-table .action-view:hover {
+    background: #edf1f5;
+}
+
+.payments-page .payments-table .payments-empty {
     padding: 28px;
     text-align: center;
-    color: #66707F;
+    color: #657080;
 }
 
 /* Status */
 
-.payment-status {
+.payments-page .payment-status {
     display: inline-flex;
-    padding: 6px 10px;
-    border-radius: 20px;
-    font-size: 12px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 30px;
+    font-size: 12px !important;
     font-weight: 600;
     white-space: nowrap;
 }
 
+.payment-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
 .payments-page .status-paid {
-    background: #DDF3E5;
-    color: #286344;
+    background: #20354b;
+    color: #ffffff;
+}
+
+.payment-status.status-paid::before {
+    background: #ffda76;
+    box-shadow: 0 0 0 3px #ffffff20;
 }
 
 .payments-page .status-pending {
-    background: #FFF3CF;
-    color: #88631C;
+    background: #fff0c4;
+    color: #88631c;
 }
 
 .payments-page .status-failed {
-    background: #FCE1DD;
-    color: #A33131;
+    background: #ffe1da;
+    color: #91443b;
 }
 
 .payments-page .status-cancelled {
-    background: #F0F1F3;
-    color: #66707F;
+    background: #fffdf8;
+    color: #657080;
+    border: 1px solid #e6e0d7;
+}
+
+.payment-status.status-cancelled::before {
+    background: transparent;
+    border: 1px solid #8c939c;
 }
 
 /* Responsive */
