@@ -179,49 +179,7 @@
 
         {{-- Pagination --}}
 
-        <div class="reward-pagination">
-
-            <span>
-                Showing {{ $rewards->firstItem() ?? 0 }}
-                to {{ $rewards->lastItem() ?? 0 }}
-                of {{ $rewards->total() }} rewards
-            </span>
-
-            <div class="reward-pagination-links">
-
-                @if($rewards->onFirstPage())
-                    <span class="disabled">‹</span>
-                @else
-                    <a href="{{ $rewards->previousPageUrl() }}">‹</a>
-                @endif
-
-                @for(
-                    $page = max(1, $rewards->currentPage() - 2);
-                    $page <= min($rewards->lastPage(), $rewards->currentPage() + 2);
-                    $page++
-                )
-
-                    @if($page == $rewards->currentPage())
-                        <span style="background:#6366f1;color:white;">
-                            {{ $page }}
-                        </span>
-                    @else
-                        <a href="{{ $rewards->url($page) }}">
-                            {{ $page }}
-                        </a>
-                    @endif
-
-                @endfor
-
-                @if($rewards->hasMorePages())
-                    <a href="{{ $rewards->nextPageUrl() }}">›</a>
-                @else
-                    <span class="disabled">›</span>
-                @endif
-
-            </div>
-
-        </div>
+        <x-pagination.admin :paginator="$rewards" />
 
     </div>
 

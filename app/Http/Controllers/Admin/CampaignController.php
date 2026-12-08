@@ -15,7 +15,7 @@ class CampaignController extends Controller
     // Display campaigns
     public function index()
     {
-        $campaigns = Campaign::latest()->paginate(5);
+        $campaigns = Campaign::latest()->paginate(in_array(request()->integer("per_page", 5), [5, 10, 25, 50], true) ? request()->integer("per_page", 5) : 5)->withQueryString();
 
         $totalCampaigns = Campaign::count();
 
@@ -56,7 +56,7 @@ class CampaignController extends Controller
 
         $generations = $campaign->aiGenerations()
             ->latest()
-            ->paginate(5);
+            ->paginate(in_array(request()->integer("per_page", 5), [5, 10, 25, 50], true) ? request()->integer("per_page", 5) : 5)->withQueryString();
 
         return view('admin.campaigns.show', compact(
             'campaign',

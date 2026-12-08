@@ -22,7 +22,7 @@
         <form method="GET"
               action="{{ route('admin.users.index') }}"
               id="filterForm"
-              class="users-filters">
+              class="users-filters auto-filter-form">
 
             <div class="filter-field">
                 <label for="search">Search</label>
@@ -89,15 +89,14 @@
                 </select>
             </div>
 
-            <button type="submit" class="apply-btn">
-                Apply
-            </button>
+            
 
             <a href="{{ route('admin.users.index') }}" class="reset-btn">
                 Reset
             </a>
 
-        </form>
+        <input type="hidden" name="per_page" value="{{ request('per_page', 5) }}">
+</form>
 
         <div class="users-table-wrapper">
 
@@ -168,38 +167,7 @@
 
         </div>
 
-        <div class="users-pagination">
-
-            <span id="paginationInfo">
-                Showing {{ $users->firstItem() ?? 0 }}
-                - {{ $users->lastItem() ?? 0 }}
-                of {{ $users->total() }} users
-            </span>
-
-            <div id="paginationLinks">
-
-                @if(!$users->onFirstPage())
-                    <a href="{{ $users->previousPageUrl() }}">Previous</a>
-                @endif
-
-                @for(
-                    $page = max(1, $users->currentPage() - 2);
-                    $page <= min($users->lastPage(), $users->currentPage() + 2);
-                    $page++
-                )
-                    <a href="{{ $users->url($page) }}"
-                       class="{{ $page === $users->currentPage() ? 'active' : '' }}">
-                        {{ $page }}
-                    </a>
-                @endfor
-
-                @if($users->hasMorePages())
-                    <a href="{{ $users->nextPageUrl() }}">Next</a>
-                @endif
-
-            </div>
-
-        </div>
+        <x-pagination.admin :paginator="$users" />
 
     </div>
 

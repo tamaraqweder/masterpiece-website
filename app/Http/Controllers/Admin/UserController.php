@@ -42,7 +42,7 @@ class UserController extends Controller
         $users = $users
             ->orderBy($sortBy, $sortDirection)
             ->orderBy('id', 'desc')
-            ->paginate(5)
+            ->paginate(in_array(request()->integer("per_page", 5), [5, 10, 25, 50], true) ? request()->integer("per_page", 5) : 5)
             ->withQueryString();
 
         return view('admin.users.index', compact(

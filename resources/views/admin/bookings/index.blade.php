@@ -25,7 +25,7 @@
 
         <form method="GET"
               action="{{ route('admin.bookings.index') }}"
-              id="filterForm" class="bookings-filters">
+              id="filterForm" class="bookings-filters auto-filter-form">
 
             <div class="booking-field">
                 <label for="search">Search</label>
@@ -79,14 +79,15 @@
 
             <div class="booking-filter-actions">
 
-                <button type="submit" class="apply-btn">Filter</button>
+                
 
                 <a href="{{ route('admin.bookings.index') }}"
                    class="reset-btn">Reset</a>
 
             </div>
 
-        </form>
+        <input type="hidden" name="per_page" value="{{ request('per_page', 5) }}">
+</form>
 
         <div class="bookings-table-wrapper">
 
@@ -207,30 +208,7 @@
 
         </div>
 
-        <div class="bookings-pagination">
-
-            <span id="paginationInfo">
-                Total bookings: {{ $bookings->total() }}
-            </span>
-
-            <div id="paginationLinks">
-
-                @if($bookings->lastPage() > 1)
-
-                    @for($page = 1; $page <= $bookings->lastPage(); $page++)
-
-                        <a href="{{ $bookings->url($page) }}"
-                           class="{{ $page === $bookings->currentPage() ? 'active' : '' }}">
-                            {{ $page }}
-                        </a>
-
-                    @endfor
-
-                @endif
-
-            </div>
-
-        </div>
+        <x-pagination.admin :paginator="$bookings" />
 
     </div>
 

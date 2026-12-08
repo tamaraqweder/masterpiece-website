@@ -44,7 +44,7 @@ class BookingController extends Controller
             });
         }
 
-        $bookings = $bookings->paginate(5)->withQueryString();
+        $bookings = $bookings->paginate(in_array(request()->integer("per_page", 5), [5, 10, 25, 50], true) ? request()->integer("per_page", 5) : 5)->withQueryString();
 
         return view('admin.bookings.index', compact(
             'bookings',

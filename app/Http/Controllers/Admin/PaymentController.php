@@ -44,7 +44,7 @@ class PaymentController extends Controller
         // Sorting and Pagination
         $payments = $query->orderBy('created_at', $sortDirection)
             ->orderBy('id', $sortDirection)
-            ->paginate(5)
+            ->paginate(in_array(request()->integer("per_page", 5), [5, 10, 25, 50], true) ? request()->integer("per_page", 5) : 5)
             ->withQueryString();
 
         // Statistics

@@ -107,18 +107,7 @@
         </select>
     </div>
 
-    <div class="staff-filter-group">
-    <label for="staff-per-page">Show Entries</label>
-
-    <select name="per_page" id="staff-per-page">
-        @foreach ([5, 10, 25, 50] as $size)
-            <option value="{{ $size }}"
-                @selected($staff->perPage() == $size)>
-                {{ $size }}
-            </option>
-        @endforeach
-    </select>
-</div>
+    <input type="hidden" name="per_page" value="{{ $staff->perPage() }}">
 
     <a href="{{ route('admin.staff.index') }}"
        class="staff-reset-btn">
@@ -135,9 +124,9 @@
                     <tr>
                         <th>Name</th>
                         <th>Email</th>
-                        <th>Phone</th>
+                        
                         <th>Status</th>
-                        <th>Created At</th>
+                        
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -160,7 +149,7 @@
 
                             <td>{{ $user->email }}</td>
 
-                            <td>{{ $user->phone ?? '-' }}</td>
+                            
 
                             <td>
                                 <span class="staff-status status-{{ $user->status }}">
@@ -168,51 +157,54 @@
                                 </span>
                             </td>
 
-                            <td>
-                                {{ $user->created_at->format('Y-m-d') }}
-                            </td>
+                            
 
                           <td>
-    @if ($user->status == 'pending')
+    <div class="admin-actions">
 
-        <div class="staff-actions">
+        <a href="{{ route('admin.staff.show', $user->id) }}"
+           class="admin-action-btn action-view">
+            View
+        </a>
+
+        @if($user->status == 'pending')
 
             <form method="POST"
-                action="{{ route('admin.staff.approve', $user->id) }}">
+                  action="{{ route('admin.staff.approve', $user->id) }}">
 
                 @csrf
                 @method('PATCH')
 
-                <button type="submit" class="staff-approve">
+                <button type="submit"
+                        class="admin-action-btn action-approve">
                     Approve
                 </button>
 
             </form>
 
             <form method="POST"
-                action="{{ route('admin.staff.reject', $user->id) }}">
+                  action="{{ route('admin.staff.reject', $user->id) }}">
 
                 @csrf
                 @method('PATCH')
 
-                <button type="submit" class="staff-reject">
+                <button type="submit"
+                        class="admin-action-btn action-reject">
                     Reject
                 </button>
 
             </form>
 
-        </div>
+        @endif
 
-    @else
-        <span class="staff-no-action">-</span>
-    @endif
+    </div>
 </td>
                         </tr>
 
                     @empty
 
                         <tr>
-                            <td colspan="6" class="staff-empty">
+                            <td colspan="4" class="staff-empty">
                                 No staff members found.
                             </td>
                         </tr>
@@ -238,10 +230,10 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/admin/staff-requests.css') }}">
-<link rel="stylesheet" href="{{ asset('css/admin/pagination.css') }}">
+
 @endpush
 
 @push('scripts')
-    <script src="{{ asset('js/admin/auto-filters.js') }}" defer></script>
+    
     <script src="{{ asset('js/admin/staff-requests.js') }}" defer></script>
 @endpush

@@ -23,6 +23,8 @@
     @include('layouts.dashboard.partials.shell-styles')
 
     @stack('styles')
+    <link rel="stylesheet" href="{{ asset('css/admin/details.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/pagination.css') }}">
 
     <script src="{{ asset('js/admin/language-init.js') }}"></script>
 
@@ -65,6 +67,7 @@
     @include('layouts.dashboard.partials.shell-script')
 
     @stack('scripts')
+    <script src="{{ asset('js/admin/auto-filters.js') }}" defer></script>
 
     <script src="{{ asset('js/admin/language.js') }}" defer></script>
 

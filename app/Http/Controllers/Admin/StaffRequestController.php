@@ -60,6 +60,14 @@ return view('admin.staff-requests.index', compact(
 ));
 }
 
+public function show($id)
+{
+    $staff = User::where('role', 'staff')
+        ->findOrFail($id);
+
+    return view('admin.staff-requests.show', compact('staff'));
+}
+
 public function approve($id)
 {
     $staff = User::where('role', 'staff')

@@ -104,7 +104,7 @@
 
             <form method="GET"
                   action="{{ route('admin.time-slots.index') }}"
-                  id="filterForm" class="slots-filters">
+                  id="filterForm" class="slots-filters auto-filter-form">
 
                 <div class="slot-field">
                     <label for="filterDate">Date</label>
@@ -138,13 +138,14 @@
                 </div>
 
                 <div class="slot-form-actions">
-                    <button type="submit" class="apply-btn">Filter</button>
+                    
 
                     <a href="{{ route('admin.time-slots.index') }}"
                        class="reset-btn">Reset</a>
                 </div>
 
-            </form>
+            <input type="hidden" name="per_page" value="{{ request('per_page', 5) }}">
+</form>
 
             <div class="slots-table-wrapper">
 
@@ -242,30 +243,7 @@
 
             </div>
 
-            <div class="slots-pagination">
-
-                <span id="paginationInfo">
-                    Total time slots: {{ $timeSlots->total() }}
-                </span>
-
-                <div id="paginationLinks">
-
-                    @if($timeSlots->lastPage() > 1)
-
-                        @for($page = 1; $page <= $timeSlots->lastPage(); $page++)
-
-                            <a href="{{ $timeSlots->url($page) }}"
-                               class="{{ $page === $timeSlots->currentPage() ? 'active' : '' }}">
-                                {{ $page }}
-                            </a>
-
-                        @endfor
-
-                    @endif
-
-                </div>
-
-            </div>
+            <x-pagination.admin :paginator="$timeSlots" />
 
         </div>
 

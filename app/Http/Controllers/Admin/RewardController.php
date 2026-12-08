@@ -10,7 +10,7 @@ class RewardController extends Controller
 {
     public function index()
     {
-        $rewards = Reward::orderBy('level')->paginate(5);
+        $rewards = Reward::orderBy('level')->paginate(in_array(request()->integer("per_page", 5), [5, 10, 25, 50], true) ? request()->integer("per_page", 5) : 5)->withQueryString();
 
         $totalRewards = Reward::count();
 

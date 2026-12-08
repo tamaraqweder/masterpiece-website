@@ -57,7 +57,7 @@
 
         <form method="GET"
               action="{{ route('admin.payments.index') }}"
-              class="payments-filters">
+              class="payments-filters auto-filter-form">
 
             <div class="payment-filter-group">
                 <label>Search</label>
@@ -115,16 +115,15 @@
                 </select>
             </div>
 
-            <button type="submit" class="payment-filter-btn">
-                Apply
-            </button>
+            
 
             <a href="{{ route('admin.payments.index') }}"
                class="payment-reset-btn mvc-translate">
                 Reset
             </a>
 
-        </form>
+        <input type="hidden" name="per_page" value="{{ request('per_page', 5) }}">
+</form>
 
 
         {{-- Payments Table --}}
@@ -208,53 +207,7 @@
 
       {{-- Pagination --}}
 
-@if($payments->hasPages())
-
-    <div class="payments-pagination">
-
-        <p class="payments-pagination-info">
-            Showing {{ $payments->firstItem() }}
-            to {{ $payments->lastItem() }}
-            of {{ $payments->total() }} results
-        </p>
-
-        <div class="payments-pagination-links">
-
-            {{-- Previous --}}
-
-            @if($payments->onFirstPage())
-                <span class="pagination-disabled">Previous</span>
-            @else
-                <a href="{{ $payments->previousPageUrl() }}">Previous</a>
-            @endif
-
-            {{-- Page Numbers --}}
-
-            @for($page = max(1, $payments->currentPage() - 2);
-                 $page <= min($payments->lastPage(), $payments->currentPage() + 2);
-                 $page++)
-
-                @if($page == $payments->currentPage())
-                    <span class="pagination-active">{{ $page }}</span>
-                @else
-                    <a href="{{ $payments->url($page) }}">{{ $page }}</a>
-                @endif
-
-            @endfor
-
-            {{-- Next --}}
-
-            @if($payments->hasMorePages())
-                <a href="{{ $payments->nextPageUrl() }}">Next</a>
-            @else
-                <span class="pagination-disabled">Next</span>
-            @endif
-
-        </div>
-
-    </div>
-
-@endif
+<x-pagination.admin :paginator="$payments" />
 
 
 

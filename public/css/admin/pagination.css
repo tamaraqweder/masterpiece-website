@@ -66,3 +66,27 @@ a.admin-page-link:hover {
         justify-content: center;
     }
 }
+.admin-page-size {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.admin-page-size label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #657080;
+}
+
+.admin-page-size select {
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #e6e0d7;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #20354b;
+    cursor: pointer;
+}
+

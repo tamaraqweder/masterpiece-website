@@ -155,7 +155,7 @@ class DashboardController extends Controller
         $recentBookings = $recentBookingsQuery
             ->orderBy('created_at', $sort)
             ->orderBy('id', $sort)
-            ->paginate(5)
+            ->paginate(in_array(request()->integer("per_page", 5), [5, 10, 25, 50], true) ? request()->integer("per_page", 5) : 5)
             ->withQueryString();
 
 

@@ -27,7 +27,7 @@ class TimeSlotController extends Controller
             $timeSlots->where('status', $request->status);
         }
 
-        $timeSlots = $timeSlots->paginate(5)->withQueryString();
+        $timeSlots = $timeSlots->paginate(in_array(request()->integer("per_page", 5), [5, 10, 25, 50], true) ? request()->integer("per_page", 5) : 5)->withQueryString();
 
         return view('admin.time-slots.index', compact(
             'timeSlots',

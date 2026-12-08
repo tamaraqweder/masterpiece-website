@@ -125,6 +125,9 @@ Route::middleware(['auth', 'admin'])
         Route::get('/staff-requests', [StaffRequestController::class, 'index'])
             ->name('staff.index');
 
+        Route::get('/staff-requests/{id}', [StaffRequestController::class, 'show'])
+            ->name('staff.show');
+
         Route::patch('/staff-requests/{id}/approve', [StaffRequestController::class, 'approve'])
             ->name('staff.approve');
 

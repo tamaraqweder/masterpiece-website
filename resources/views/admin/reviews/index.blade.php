@@ -64,7 +64,7 @@
         {{-- Filters --}}
         <form method="GET"
               action="{{ route('admin.reviews.index') }}"
-              class="staff-filters">
+              class="staff-filters auto-filter-form">
 
             <div class="staff-filter-group">
 
@@ -91,16 +91,15 @@
 
             </div>
 
-            <button type="submit" class="staff-filter-btn">
-                Apply
-            </button>
+            
 
             <a href="{{ route('admin.reviews.index') }}"
                class="staff-reset-btn">
                 Reset
             </a>
 
-        </form>
+        <input type="hidden" name="per_page" value="{{ request('per_page', 5) }}">
+</form>
 
         {{-- Reviews Table --}}
         <div class="staff-table-wrapper">
@@ -239,53 +238,7 @@
         </div>
 
         {{-- Pagination --}}
-        <div class="reviews-pagination">
-
-            <span class="pagination-info">
-                Showing {{ $reviews->firstItem() ?? 0 }}
-                to {{ $reviews->lastItem() ?? 0 }}
-                of {{ $reviews->total() }} reviews
-            </span>
-
-            <div class="pagination-buttons">
-
-                @if ($reviews->onFirstPage())
-
-                    <span class="pagination-disabled">
-                        Previous
-                    </span>
-
-                @else
-
-                    <a href="{{ $reviews->previousPageUrl() }}">
-                        Previous
-                    </a>
-
-                @endif
-
-                <span class="pagination-current">
-                    {{ $reviews->currentPage() }}
-                    /
-                    {{ $reviews->lastPage() }}
-                </span>
-
-                @if ($reviews->hasMorePages())
-
-                    <a href="{{ $reviews->nextPageUrl() }}">
-                        Next
-                    </a>
-
-                @else
-
-                    <span class="pagination-disabled">
-                        Next
-                    </span>
-
-                @endif
-
-            </div>
-
-        </div>
+        <x-pagination.admin :paginator="$reviews" />
 
     </div>
 

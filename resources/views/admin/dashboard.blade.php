@@ -54,7 +54,7 @@
 
     <form method="GET"
           action="{{ route('admin.dashboard') }}"
-          class="museum-dashboard-filter">
+          class="museum-dashboard-filter auto-filter-form">
 
         <input type="hidden" name="search" value="{{ $search }}">
         <input type="hidden" name="status" value="{{ $status }}">
@@ -77,11 +77,10 @@
 
         </select>
 
-        <button type="submit" class="museum-filter-apply">
-            Apply
-        </button>
+        
 
-    </form>
+    <input type="hidden" name="per_page" value="{{ request('per_page', 5) }}">
+</form>
 
 
     {{-- Statistics Cards --}}
@@ -357,7 +356,7 @@
 
         <form method="GET"
               action="{{ route('admin.dashboard') }}#recent-bookings"
-              class="museum-bookings-filter">
+              class="museum-bookings-filter auto-filter-form">
 
             <input type="hidden"
                    name="period"
@@ -428,9 +427,7 @@
             </div>
 
 
-            <button type="submit" class="museum-filter-apply">
-                Apply
-            </button>
+            
 
             <a class="museum-filter-reset"
                href="{{ route('admin.dashboard', ['period' => $period]) }}#recent-bookings">
@@ -439,7 +436,8 @@
 
             </a>
 
-        </form>
+        <input type="hidden" name="per_page" value="{{ request('per_page', 5) }}">
+</form>
 
 
         {{-- Bookings Table --}}
@@ -550,101 +548,7 @@
 
         {{-- Pagination --}}
 
-        <div class="museum-pagination">
-
-            <div class="museum-pagination-info">
-
-                @if ($recentBookings->count())
-
-                    Showing {{ $recentBookings->firstItem() }}
-                    –
-                    {{ $recentBookings->lastItem() }}
-                    of {{ $recentBookings->total() }} bookings
-
-                @else
-
-                    No bookings on this page.
-
-                @endif
-
-            </div>
-
-            @if ($recentBookings->hasPages())
-
-                <nav class="museum-pagination-links"
-                     aria-label="Bookings pagination">
-
-
-                    {{-- Previous Page --}}
-
-                    @if ($recentBookings->onFirstPage())
-
-                        <span class="museum-page-disabled"
-                              aria-disabled="true">
-                            ‹
-                        </span>
-
-                    @else
-
-                        <a href="{{ $recentBookings->previousPageUrl() }}#recent-bookings">
-                            ‹
-                        </a>
-
-                    @endif
-
-
-                    {{-- Page Numbers --}}
-
-                    @for (
-                        $page = max(1, $recentBookings->currentPage() - 2);
-                        $page <= min($recentBookings->lastPage(), $recentBookings->currentPage() + 2);
-                        $page++
-                    )
-
-                        @if ($page == $recentBookings->currentPage())
-
-                            <span class="museum-page-active"
-                                  aria-current="page">
-
-                                {{ $page }}
-
-                            </span>
-
-                        @else
-
-                            <a href="{{ $recentBookings->url($page) }}#recent-bookings">
-
-                                {{ $page }}
-
-                            </a>
-
-                        @endif
-
-                    @endfor
-
-
-                    {{-- Next Page --}}
-
-                    @if ($recentBookings->hasMorePages())
-
-                        <a href="{{ $recentBookings->nextPageUrl() }}#recent-bookings">
-                            ›
-                        </a>
-
-                    @else
-
-                        <span class="museum-page-disabled"
-                              aria-disabled="true">
-                            ›
-                        </span>
-
-                    @endif
-
-                </nav>
-
-            @endif
-
-        </div>
+        <x-pagination.admin :paginator="$recentBookings" />
 
     </div>
 

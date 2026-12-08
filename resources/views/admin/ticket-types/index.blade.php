@@ -87,7 +87,7 @@
 
         <form method="GET"
               action="{{ route('admin.ticket-types.index') }}"
-              class="tickets-filters">
+              class="tickets-filters auto-filter-form">
 
             <div class="ticket-filter-group">
 
@@ -165,16 +165,15 @@
 
             </div>
 
-            <button type="submit" class="ticket-filter-btn">
-                Apply
-            </button>
+            
 
             <a href="{{ route('admin.ticket-types.index') }}"
                class="ticket-reset-btn mvc-translate">
                 Reset
             </a>
 
-        </form>
+        <input type="hidden" name="per_page" value="{{ request('per_page', 5) }}">
+</form>
 
 
         {{-- Table --}}
@@ -301,79 +300,7 @@
 
         {{-- Pagination --}}
 
-       @if($ticketTypes->hasPages())
-
-    <div class="tickets-pagination">
-
-        <p class="tickets-pagination-info">
-            Showing {{ $ticketTypes->firstItem() }}
-            to {{ $ticketTypes->lastItem() }}
-            of {{ $ticketTypes->total() }} results
-        </p>
-
-        <div class="tickets-pagination-links">
-
-            {{-- Previous --}}
-
-            @if($ticketTypes->onFirstPage())
-
-                <span class="pagination-disabled">
-                    Previous
-                </span>
-
-            @else
-
-                <a href="{{ $ticketTypes->previousPageUrl() }}">
-                    Previous
-                </a>
-
-            @endif
-
-
-            {{-- Page Numbers --}}
-
-            @for($page = max(1, $ticketTypes->currentPage() - 2);
-                 $page <= min($ticketTypes->lastPage(), $ticketTypes->currentPage() + 2);
-                 $page++)
-
-                @if($page == $ticketTypes->currentPage())
-
-                    <span class="pagination-active">
-                        {{ $page }}
-                    </span>
-
-                @else
-
-                    <a href="{{ $ticketTypes->url($page) }}">
-                        {{ $page }}
-                    </a>
-
-                @endif
-
-            @endfor
-
-
-            {{-- Next --}}
-
-            @if($ticketTypes->hasMorePages())
-
-                <a href="{{ $ticketTypes->nextPageUrl() }}">
-                    Next
-                </a>
-
-            @else
-
-                <span class="pagination-disabled">
-                    Next
-                </span>
-
-            @endif
-
-        </div>
-
-    </div>
-
-@endif
+       <x-pagination.admin :paginator="$ticketTypes" />
 
     </div>
 

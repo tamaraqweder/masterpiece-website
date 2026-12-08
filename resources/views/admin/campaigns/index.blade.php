@@ -1,4 +1,4 @@
-﻿@extends('layouts.dashboard')
+@extends('layouts.dashboard')
 
 @section('title', 'AI Campaign Studio')
 
@@ -218,9 +218,7 @@
 
         </div>
 
-        <div class="campaign-pagination">
-            {{ $campaigns->links() }}
-        </div>
+        <x-pagination.admin :paginator="$campaigns" />
 
     </div>
 

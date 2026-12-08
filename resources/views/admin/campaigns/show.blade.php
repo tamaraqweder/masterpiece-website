@@ -519,9 +519,7 @@
 
         </div>
 
-        <div class="campaign-pagination">
-            {{ $generations->links() }}
-        </div>
+        <x-pagination.admin :paginator="$generations" />
 
     </div>
 
