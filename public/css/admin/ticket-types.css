@@ -429,65 +429,6 @@
     filter: brightness(.96);
 }
 
-/* Pagination */
-
-.tickets-pagination {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 16px;
-}
-
-.tickets-pagination-info {
-    font-size: 13px;
-    color: #66707F;
-    font-weight: 600;
-    margin: 0;
-}
-
-.tickets-pagination-links {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.tickets-pagination-links a,
-.tickets-pagination-links span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 36px;
-    height: 36px;
-    padding: 0 12px;
-    border: 1px solid #ECE4D8;
-    border-radius: 9px;
-    color: #243247;
-    background: white;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    box-sizing: border-box;
-}
-
-.tickets-pagination-links a:hover {
-    background: #B9DDF5;
-}
-
-.tickets-pagination-links .pagination-active {
-    background: #243247;
-    color: white;
-}
-
-.tickets-pagination-links .pagination-disabled {
-    background: #F5F5F5;
-    color: #A0A6AE;
-    cursor: not-allowed;
-}
-
-
 /* Messages */
 
 .tickets-page .mvc-success,
@@ -610,9 +551,6 @@
         flex-wrap: wrap;
     }
 
-    .tickets-pagination {
-        justify-content: center;
-    }
 }
 
 @media (max-width: 480px) {
