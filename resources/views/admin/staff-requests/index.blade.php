@@ -58,7 +58,7 @@
 
         <form method="GET"
       action="{{ route('admin.staff.index') }}"
-      class="staff-filters">
+      class="staff-filters auto-filter-form">
 
     <div class="staff-filter-group">
         <label>Search</label>
@@ -107,9 +107,18 @@
         </select>
     </div>
 
-    <button type="submit" class="staff-filter-btn">
-        Apply
-    </button>
+    <div class="staff-filter-group">
+    <label for="staff-per-page">Show Entries</label>
+
+    <select name="per_page" id="staff-per-page">
+        @foreach ([5, 10, 25, 50] as $size)
+            <option value="{{ $size }}"
+                @selected($staff->perPage() == $size)>
+                {{ $size }}
+            </option>
+        @endforeach
+    </select>
+</div>
 
     <a href="{{ route('admin.staff.index') }}"
        class="staff-reset-btn">
@@ -218,7 +227,7 @@
 
         {{-- Pagination --}}
         <div class="staff-pagination">
-            {{ $staff->links() }}
+            <x-pagination.admin :paginator="$staff" />
         </div>
 
     </div>
@@ -229,8 +238,10 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/admin/staff-requests.css') }}">
+<link rel="stylesheet" href="{{ asset('css/admin/pagination.css') }}">
 @endpush
 
 @push('scripts')
+    <script src="{{ asset('js/admin/auto-filters.js') }}" defer></script>
     <script src="{{ asset('js/admin/staff-requests.js') }}" defer></script>
 @endpush
