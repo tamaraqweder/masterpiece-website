@@ -106,10 +106,10 @@
                     <tr>
                         <th>Name</th>
                         <th>Email</th>
-                        <th>Phone</th>
+                        
                         <th>Role</th>
                         <th>Status</th>
-                        <th>Created At</th>
+                        
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -119,9 +119,16 @@
                     @forelse($users as $user)
 
                         <tr>
-                            <td>{{ $user->name }}</td>
+                            <td>
+    <div class="user-name">
+        <div class="user-avatar">
+            {{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}
+        </div>
+        <strong>{{ $user->name }}</strong>
+    </div>
+</td>
                             <td>{{ $user->email }}</td>
-                            <td>{{ $user->phone ?? '-' }}</td>
+                            
 
                             <td>
                                 <span class="user-role">
@@ -135,28 +142,48 @@
                                 </span>
                             </td>
 
-                            <td>{{ $user->created_at?->format('Y-m-d') }}</td>
+                            
 
                             <td>
-                                <form method="POST"
+    <div class="admin-actions">
+
+        <a href="{{ route('admin.users.show', $user->id) }}"
+           class="admin-action-btn action-view"
+           title="View User" aria-label="View User">
+
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+
+            View
+        </a>
+
+        <form method="POST"
                                       class="delete-user-form"
                                       action="{{ route('admin.users.destroy', $user->id) }}">
 
                                     @csrf
                                     @method('DELETE')
 
-                                    <button type="submit" class="delete-btn">
-                                        Delete
+                                    <button type="submit" class="delete-btn admin-action-btn action-delete"
+       title="Delete User" aria-label="Delete User">
+
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 6h18M8 6V4h8v2M5 6l1 14h12l1-14M10 10v6M14 10v6"/>
+    </svg>
                                     </button>
 
                                 </form>
-                            </td>
+
+    </div>
+</td>
                         </tr>
 
                     @empty
 
                         <tr>
-                            <td colspan="7">No users found.</td>
+                            <td colspan="5">No users found.</td>
                         </tr>
 
                     @endforelse

@@ -116,6 +116,9 @@ Route::middleware(['auth', 'admin'])
         Route::get('/users', [UserController::class, 'index'])
             ->name('users.index');
 
+        Route::get('/users/{id}', [UserController::class, 'show'])
+            ->name('users.show');
+
         Route::delete('/users/{id}', [UserController::class, 'destroy'])
             ->name('users.destroy');
 

@@ -55,6 +55,14 @@ class UserController extends Controller
         ));
     }
 
+    public function show($id)
+    {
+        $user = User::whereIn('role', ['visitor', 'staff'])
+            ->findOrFail($id);
+
+        return view('admin.users.show', compact('user'));
+    }
+
     public function destroy($id)
     {
         $user = User::whereIn('role', ['visitor', 'staff'])

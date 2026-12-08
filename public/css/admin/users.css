@@ -135,116 +135,6 @@
 
 
 /* ==============================
-   Users Table
-============================== */
-
-.users-table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-    border: 1px solid var(--nx-border, #e5e5e5);
-    border-radius: 12px;
-}
-
-.users-table {
-    width: 100%;
-    border-collapse: collapse;
-    white-space: nowrap;
-    text-align: left;
-    font-size: 13px;
-}
-
-.users-table thead {
-    background: rgba(128, 128, 128, 0.08);
-}
-
-.users-table th {
-    padding: 16px 14px;
-    font-weight: 600;
-    font-size: 12px;
-    border-bottom: 1px solid var(--nx-border, #e5e5e5);
-}
-
-.users-table td {
-    padding: 16px 14px;
-    border-bottom: 1px solid var(--nx-border, #eeeeee);
-    vertical-align: middle;
-}
-
-.users-table tbody tr:last-child td {
-    border-bottom: none;
-}
-
-.users-table tbody tr:hover {
-    background: rgba(128, 128, 128, 0.04);
-}
-
-.users-table td[colspan] {
-    text-align: center;
-    padding: 35px;
-    color: #888;
-}
-
-
-/* ==============================
-   User Status
-============================== */
-
-.user-status {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: capitalize;
-}
-
-.status-active {
-    background: #e0f2e9;
-    color: #17613f;
-}
-
-.status-pending {
-    background: #fff3d6;
-    color: #946200;
-}
-
-.status-rejected {
-    background: #ffebe7;
-    color: #a52d20;
-}
-
-
-/* ==============================
-   Delete Button
-============================== */
-
-.delete-btn {
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-    background: #ffebe7;
-    color: #a52d20;
-    border: 1px solid #f04432;
-}
-
-.delete-btn:hover {
-    background: #f04432;
-    color: white;
-}
-
-.delete-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-
-/* ==============================
    Pagination
 ============================== */
 
@@ -451,78 +341,6 @@
     background: #F6EFE4;
 }
 
-/* Table */
-
-.users-table-wrapper {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    overflow-x: auto;
-    border: 1px solid #ECE4D8;
-    border-radius: 14px;
-}
-
-.users-table {
-    width: 100%;
-    min-width: 700px;
-    text-align: start;
-}
-
-.users-table thead,
-.users-table th {
-    background: #FFF9F0;
-    color: #243247;
-}
-
-.users-table th,
-.users-table td {
-    padding: 12px;
-    text-align: start;
-    border-color: #ECE4D8;
-}
-
-.users-table tbody tr:hover {
-    background: #F2F8FC;
-}
-
-.users-table td[colspan] {
-    padding: 24px;
-    text-align: center;
-    color: #66707F;
-}
-
-/* Status */
-
-.users-page .status-active {
-    background: #BCE5D0;
-    color: #17613F;
-}
-
-.users-page .status-pending {
-    background: #FFF1C9;
-    color: #856000;
-}
-
-.users-page .status-rejected {
-    background: #FFE3DD;
-    color: #A52D20;
-}
-
-/* Delete */
-
-.users-page .delete-btn {
-    background: #FFF0EC;
-    color: #B9503C;
-    border: 1px solid #FFB5A7;
-    border-radius: 10px;
-    padding: 7px 12px;
-}
-
-.users-page .delete-btn:hover:not(:disabled) {
-    background: #B9503C;
-    color: #FFFFFF;
-}
-
 /* Pagination */
 
 .users-pagination {
@@ -619,10 +437,7 @@
     margin-bottom: 16px;
 }
 
-.users-page .status-inactive {
-    background: #F6EFE4;
-    color: #66707F;
-}
+
 
 .users-page #paginationLinks {
     display: flex;
@@ -655,3 +470,261 @@
     text-align: start;
 }
 
+
+
+/* Unified Users Table */
+
+.users-page .users-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border: none;
+}
+
+.users-page .users-table {
+    display: table;
+    width: 100%;
+    min-width: 700px;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0 5px;
+    background: transparent;
+    font-family: inherit;
+}
+
+.users-page .users-table thead {
+    display: table-header-group;
+    background: transparent;
+}
+
+.users-page .users-table tbody {
+    display: table-row-group;
+}
+
+.users-page .users-table tr {
+    display: table-row;
+    height: auto;
+}
+
+.users-page .users-table th {
+    display: table-cell;
+    padding: 8px 12px;
+    background: transparent;
+    color: #657080;
+    font-family: inherit;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    text-align: start;
+    white-space: nowrap;
+    border: none;
+}
+
+.users-page .users-table td {
+    display: table-cell;
+    padding: 8px 12px;
+    background: #faf8f3;
+    color: #20354b;
+    font-family: inherit;
+    font-size: 14px !important;
+    font-weight: 500;
+    text-align: start;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+    border: none;
+}
+
+.users-page .users-table tbody tr:hover td {
+    background: #eaf5fc;
+}
+
+.users-page .users-table td:first-child {
+    border-start-start-radius: 10px;
+    border-end-start-radius: 10px;
+}
+
+.users-page .users-table td:last-child {
+    border-start-end-radius: 10px;
+    border-end-end-radius: 10px;
+}
+
+.users-page .users-table th:nth-child(1) {
+    width: 25%;
+}
+
+.users-page .users-table th:nth-child(2) {
+    width: 29%;
+}
+
+.users-page .users-table th:nth-child(3) {
+    width: 12%;
+}
+
+.users-page .users-table th:nth-child(4) {
+    width: 17%;
+}
+
+.users-page .users-table th:nth-child(5) {
+    width: 17%;
+}
+
+/* User Name and Avatar */
+
+.users-page .user-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.users-page .user-name strong {
+    color: #20354b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.users-page .user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 7px;
+    background: #dcefff;
+    color: #20354b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.users-page .admin-details-header .user-avatar {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    font-size: 22px;
+    border-radius: 12px;
+}
+
+/* Status */
+
+.users-page .user-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 30px;
+    font-size: 12px !important;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.users-page .user-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.users-page .user-status.status-active {
+    background: #20354b;
+    color: #ffffff;
+}
+
+.users-page .user-status.status-active::before {
+    background: #ffda76;
+}
+
+.users-page .user-status.status-pending {
+    background: #fff0c4;
+    color: #88631c;
+}
+
+.users-page .user-status.status-rejected {
+    background: #ffe1da;
+    color: #91443b;
+}
+
+.users-page .user-status.status-inactive {
+    background: #f0f1f3;
+    color: #657080;
+}
+
+/* Actions */
+
+.users-page .users-table .admin-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 5px;
+}
+
+.users-page .users-table .admin-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.users-page .users-table .admin-actions .admin-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    gap: 5px;
+    padding: 0;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px !important;
+    font-weight: 600;
+    box-sizing: border-box;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.users-page .users-table .admin-actions .action-view {
+    width: 65px;
+    min-width: 65px;
+    background: #ffffff;
+    color: #20354b;
+    border: 1px solid #e6e0d7;
+}
+
+.users-page .users-table .admin-actions .action-delete {
+    width: 30px;
+    min-width: 30px;
+    background: #ffe1da;
+    color: #91443b;
+    border: none;
+}
+
+.users-page .users-table .admin-action-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.users-page .users-table .admin-action-btn:hover {
+    opacity: .85;
+}
+
+.users-page .users-table .admin-action-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.users-page .users-table td[colspan] {
+    padding: 28px;
+    text-align: center;
+    color: #657080;
+}
+
+@media (max-width: 768px) {
+    .users-page .users-table td::before {
+        display: none;
+    }
+}
+
+/* End Unified Users Table */
