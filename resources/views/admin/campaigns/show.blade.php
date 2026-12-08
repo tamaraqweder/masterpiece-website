@@ -462,7 +462,7 @@
 
                 <tbody>
 
-                    @forelse($generations as $generation)
+                    @foreach($generations as $generation)
 
                         @php
                             $data = json_decode($generation->generated_text, true);
@@ -622,15 +622,7 @@
 
                         </tr>
 
-                    @empty
-
-                        <tr>
-                            <td colspan="4" class="studio-empty">
-                                No AI content generated yet.
-                            </td>
-                        </tr>
-
-                    @endforelse
+                    @endforeach
 
                 </tbody>
 
