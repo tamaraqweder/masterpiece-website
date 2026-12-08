@@ -6,8 +6,7 @@
 
 <div id="cmj-promo-popup"
      data-campaign-id="{{ $popupCampaign->id }}"
-     role="dialog"
-     aria-modal="true"
+     role="region"
      aria-labelledby="cmj-promo-title"
      hidden>
 
@@ -15,28 +14,41 @@
 
         <button type="button"
                 class="promo-close"
-                aria-label="Close">
+                aria-label="Close advertisement">
             &times;
         </button>
 
-        <div class="promo-image">
+        <button type="button"
+                class="promo-toggle"
+                aria-expanded="false"
+                aria-controls="cmj-promo-details">
 
-            <img src="{{ asset('storage/' . $popupCampaign->poster_image) }}"
-                 alt="{{ $popupCampaign->title }}">
-
-        </div>
-
-        <div class="promo-content">
-
-            <span class="promo-label">
-                Latest Campaign
+            <span class="promo-image">
+                <img src="{{ asset('storage/' . $popupCampaign->poster_image) }}"
+                     alt="{{ $popupCampaign->title }}">
             </span>
 
-            <h2 class="promo-title"
-                id="cmj-promo-title"
-                dir="auto">
-                {{ $popupCampaign->title }}
-            </h2>
+            <span class="promo-summary">
+
+                <span class="promo-label">What's New</span>
+
+                <span class="promo-title"
+                      id="cmj-promo-title"
+                      dir="auto">
+                    {{ $popupCampaign->title }}
+                </span>
+
+                <span class="promo-more">
+                    Discover More &#8593;
+                </span>
+
+            </span>
+
+        </button>
+
+        <div class="promo-content"
+             id="cmj-promo-details"
+             hidden>
 
             <p class="promo-caption" dir="auto">
                 {{ $popupCampaign->ai_content['caption'] ?? '' }}

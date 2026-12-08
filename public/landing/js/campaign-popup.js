@@ -6,51 +6,57 @@
 
         if (!popup) return;
 
-        const campaignId = popup.dataset.campaignId;
-        const storageKey = 'cmj_campaign_seen_' + campaignId;
+        const storageKey =
+            'cmj_campaign_closed_' + popup.dataset.campaignId;
 
         try {
             if (sessionStorage.getItem(storageKey)) return;
         } catch (error) {}
 
         const closeButton = popup.querySelector('.promo-close');
+        const toggleButton = popup.querySelector('.promo-toggle');
         const bookButton = popup.querySelector('.promo-book');
+        const details = popup.querySelector('.promo-content');
+        const moreText = popup.querySelector('.promo-more');
 
-        let previousFocus;
+        function togglePopup() {
+
+            const expanded = popup.classList.toggle('expanded');
+
+            details.hidden = !expanded;
+
+            toggleButton.setAttribute(
+                'aria-expanded',
+                String(expanded)
+            );
+
+            moreText.textContent = expanded
+                ? 'Show Less ↓'
+                : 'Discover More ↑';
+        }
 
         function closePopup() {
+
             popup.hidden = true;
 
-            if (previousFocus) {
-                previousFocus.focus();
-            }
+            try {
+                sessionStorage.setItem(storageKey, 'true');
+            } catch (error) {}
         }
+
+        toggleButton.addEventListener('click', togglePopup);
 
         closeButton.addEventListener('click', closePopup);
 
         bookButton.addEventListener('click', closePopup);
 
-        popup.addEventListener('click', function (event) {
-            if (event.target === popup) {
-                closePopup();
-            }
-        });
-
         document.addEventListener('keydown', function (event) {
-            if (popup.hidden) return;
-
-            if (event.key === 'Escape') {
+            if (
+                !popup.hidden &&
+                event.key === 'Escape' &&
+                popup.contains(document.activeElement)
+            ) {
                 closePopup();
-            }
-
-            if (event.key === 'Tab') {
-                if (event.shiftKey && document.activeElement === closeButton) {
-                    event.preventDefault();
-                    bookButton.focus();
-                } else if (!event.shiftKey && document.activeElement === bookButton) {
-                    event.preventDefault();
-                    closeButton.focus();
-                }
             }
         });
 
@@ -62,14 +68,7 @@
                 return;
             }
 
-            previousFocus = document.activeElement;
-
             popup.hidden = false;
-            closeButton.focus();
-
-            try {
-                sessionStorage.setItem(storageKey, 'true');
-            } catch (error) {}
 
         }, 3000);
     }
