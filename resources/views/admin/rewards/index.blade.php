@@ -71,109 +71,143 @@
 
             <table class="staff-table">
 
-                <thead>
-                    <tr>
-                        <th>Reward</th>
-                        <th>Level</th>
-                        <th>Points</th>
-                        <th>Type</th>
-                        <th>Quantity</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
+    <thead>
+        <tr>
+            <th>Reward</th>
+            <th>Points</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
 
-                <tbody>
+    <tbody>
 
-                    @forelse($rewards as $reward)
+        @forelse($rewards as $reward)
 
-                        <tr>
+            <tr>
 
-                            <td>
-                                <div class="reward-info">
+                <td>
+                    <div class="reward-info">
 
-                                    <img
-    src="{{ $reward->image ? asset('storage/' . $reward->image) : asset('images/rewards/default-reward.svg') }}"
-    alt="{{ $reward->name }}"
-    class="reward-image"
-    onerror="this.onerror=null;this.src='{{ asset('images/rewards/default-reward.svg') }}';">
+                        <img
+                            src="{{ $reward->image ? asset('storage/' . $reward->image) : asset('images/rewards/default-reward.svg') }}"
+                            alt="{{ $reward->name }}"
+                            class="reward-image"
+                            onerror="this.onerror=null;this.src='{{ asset('images/rewards/default-reward.svg') }}';">
 
-                                    <div>
-                                        <strong>{{ $reward->name }}</strong>
-                                        <small>{{ $reward->description }}</small>
-                                    </div>
+                        <strong>{{ $reward->name }}</strong>
 
-                                </div>
-                            </td>
+                    </div>
+                </td>
 
-                            <td>{{ $reward->level }}</td>
+                <td>
+                    <span class="reward-points">
+                        {{ $reward->required_points }}
+                    </span>
+                </td>
 
-                            <td>{{ $reward->required_points }}</td>
+                <td>
+                    {{ ucfirst($reward->reward_type) }}
+                </td>
 
-                            <td>{{ ucfirst($reward->reward_type) }}</td>
+                <td>
+                    <span class="staff-status {{ $reward->is_active ? 'status-active' : 'status-inactive' }}">
+                        {{ $reward->is_active ? 'Active' : 'Inactive' }}
+                    </span>
+                </td>
 
-                            <td>{{ $reward->quantity ?? '—' }}</td>
+                <td>
 
-                            <td>
-                                <span class="staff-status {{ $reward->is_active ? 'status-active' : 'status-inactive' }}">
-                                    {{ $reward->is_active ? 'Active' : 'Inactive' }}
-                                </span>
-                            </td>
+                    <div class="staff-actions">
 
-                            <td>
+                        <a href="{{ route('admin.rewards.show', $reward->id) }}"
+                           class="reward-view-btn">
 
-                                <div class="staff-actions">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.7"
+                                 aria-hidden="true">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
 
-                                    <button type="button"
-                                        class="reward-edit-btn"
-                                        onclick="document.getElementById('editReward{{ $reward->id }}').showModal()">
-                                        Edit
-                                    </button>
+                            View
+                        </a>
 
-                                    <form method="POST"
-                                        action="{{ route('admin.rewards.status', $reward->id) }}">
+                        <button type="button"
+                                class="reward-edit-btn"
+                                onclick="document.getElementById('editReward{{ $reward->id }}').showModal()">
 
-                                        @csrf
-                                        @method('PATCH')
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.7"
+                                 aria-hidden="true">
+                                <path d="m16 3 5 5L9 20l-6 1 1-6zM13 6l5 5"/>
+                            </svg>
 
-                                        <button type="submit" class="reward-status-btn">
-                                            {{ $reward->is_active ? 'Deactivate' : 'Activate' }}
-                                        </button>
+                            Edit
+                        </button>
 
-                                    </form>
+                        <form method="POST"
+                              action="{{ route('admin.rewards.status', $reward->id) }}">
 
-                                    <form method="POST"
-                                        action="{{ route('admin.rewards.destroy', $reward->id) }}"
-                                        onsubmit="return confirm('Are you sure you want to delete this reward?')">
+                            @csrf
+                            @method('PATCH')
 
-                                        @csrf
-                                        @method('DELETE')
+                            <button type="submit"
+                                    class="reward-status-btn {{ $reward->is_active ? 'reward-deactivate' : 'reward-activate' }}">
 
-                                        <button type="submit" class="reward-delete-btn">
-                                            Delete
-                                        </button>
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="1.7"
+                                     aria-hidden="true">
+                                    <path d="M12 2v10M6 5a9 9 0 1 0 12 0"/>
+                                </svg>
 
-                                    </form>
+                                {{ $reward->is_active ? 'Deactivate' : 'Activate' }}
 
-                                </div>
+                            </button>
 
-                            </td>
+                        </form>
 
-                        </tr>
+                        <form method="POST"
+                              action="{{ route('admin.rewards.destroy', $reward->id) }}"
+                              onsubmit="return confirm('Are you sure you want to delete this reward?')">
 
-                    @empty
+                            @csrf
+                            @method('DELETE')
 
-                        <tr>
-                            <td colspan="7" class="reward-empty">
-                                No rewards found.
-                            </td>
-                        </tr>
+                            <button type="submit" class="reward-delete-btn">
 
-                    @endforelse
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="1.7"
+                                     aria-hidden="true">
+                                    <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>
+                                </svg>
 
-                </tbody>
+                                Delete
 
-            </table>
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        @empty
+
+            <tr>
+                <td colspan="5" class="reward-empty">
+                    No rewards found.
+                </td>
+            </tr>
+
+        @endforelse
+
+    </tbody>
+
+</table>
 
         </div>
 

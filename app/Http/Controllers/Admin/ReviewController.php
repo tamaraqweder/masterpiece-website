@@ -98,4 +98,12 @@ class ReviewController extends Controller
 
         return back()->with('success', 'Review rejected successfully.');
     }
+
+    public function show($id)
+    {
+        $review = Review::with(['user', 'booking', 'admin'])
+            ->findOrFail($id);
+
+        return view('admin.reviews.show', compact('review'));
+    }
 }

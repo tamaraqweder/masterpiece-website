@@ -92,35 +92,67 @@
 
 .rewards-page .staff-table-wrapper {
     width: 100%;
-    max-width: 100%;
     min-width: 0;
     overflow-x: auto;
+    border: none;
 }
 
 .rewards-page .staff-table {
     width: 100%;
-    min-width: 650px;
-    border-collapse: collapse;
+    min-width: 820px;
     table-layout: auto;
+    border-collapse: separate;
+    border-spacing: 0 7px;
+    background: transparent;
 }
 
-.rewards-page .staff-table th {
-    background: var(--nx-disabled-bg);
-    color: #243247;
-    padding: 13px 10px;
+.rewards-page .staff-table thead th {
+    background: transparent;
+    color: #657080;
+    padding: 8px 12px;
     text-align: start;
-    font-size: 13px;
-    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    border: none;
     white-space: nowrap;
-    border-bottom: 1px solid #ECE4D8;
 }
 
-.rewards-page .staff-table td {
-    padding: 14px 10px;
-    border-bottom: 1px solid #ECE4D8;
-    color: #243247;
-    font-size: 13px;
+.rewards-page .staff-table tbody td {
+    padding: 10px 12px;
     vertical-align: middle;
+    text-align: start;
+    background: #faf8f3;
+    color: #20354b;
+    border: none;
+}
+
+.rewards-page .staff-table tbody tr:nth-child(odd) td {
+    background: #fffdf8;
+}
+
+.rewards-page .staff-table tbody tr:hover td {
+    background: #eaf5fc;
+}
+
+.rewards-page .staff-table tbody td:first-child {
+    border-start-start-radius: 10px;
+    border-end-start-radius: 10px;
+}
+
+.rewards-page .staff-table tbody td:last-child {
+    border-start-end-radius: 10px;
+    border-end-end-radius: 10px;
+}
+
+.rewards-page .staff-table th:first-child {
+    width: 30%;
+}
+
+.rewards-page .staff-table th:last-child {
+    width: 330px;
+    text-align: end;
 }
 
 /* Reward Information */
@@ -129,33 +161,28 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    min-width: 120px;
+    min-width: 0;
 }
 
 .rewards-page .reward-image {
-    width: 42px;
-    height: 42px;
+    width: 34px;
+    height: 34px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 9px;
     flex-shrink: 0;
 }
 
 .rewards-page .reward-info strong {
-    display: block;
-    font-size: 14px;
-    font-weight: 700;
-    color: #243247;
-    margin-bottom: 4px;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 600;
+    color: #20354b;
+    overflow-wrap: anywhere;
 }
 
-.rewards-page .reward-info small {
-    display: block;
-    color: #66707F;
-    font-size: 12px;
-    max-width: 150px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+.rewards-page .reward-points {
+    font-weight: 600;
+    color: #20354b;
 }
 
 /* Status */
@@ -163,87 +190,171 @@
 .rewards-page .staff-status {
     display: inline-flex;
     align-items: center;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
+    justify-content: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 30px;
+    font-size: 12px !important;
+    font-weight: 600;
     white-space: nowrap;
+}
+
+.rewards-page .staff-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
 }
 
 .rewards-page .status-active {
-    background: #BCE5D0;
-    color: #243247;
+    background: #20354b;
+    color: #ffffff;
+}
+
+.rewards-page .status-active::before {
+    background: #ffda76;
+    box-shadow: 0 0 0 3px #ffffff20;
 }
 
 .rewards-page .status-inactive {
-    background: #FFB5A7;
-    color: #243247;
+    background: #fffdf8;
+    color: #657080;
+    border: 1px solid #e6e0d7;
 }
 
-/* Buttons */
-
-.rewards-page .reward-add-btn,
-.rewards-page .reward-edit-btn,
-.rewards-page .reward-status-btn,
-.rewards-page .reward-delete-btn {
-    border: none;
-    border-radius: 9px;
-    padding: 8px 12px;
-    font-size: 12px;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    white-space: nowrap;
-    color: #243247;
-    transition: 0.2s;
+.rewards-page .status-inactive::before {
+    border: 1px solid #8c939c;
 }
+
+/* Add Button */
 
 .rewards-page .reward-add-btn {
     background: #B9DDF5;
+    color: #20354b;
+    border: none;
+    border-radius: 9px;
     padding: 11px 18px;
+    font-family: inherit;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
 }
 
 .rewards-page .reward-add-btn:hover {
     background: #9CCCEB;
 }
 
-.rewards-page .reward-edit-btn {
-    background: #B9DDF5;
-}
+/* Actions */
 
-.rewards-page .reward-status-btn {
-    background: #BCE5D0;
-}
-
-.rewards-page .reward-delete-btn {
-    background: #FFB5A7;
-}
-
-.rewards-page .reward-edit-btn:hover,
-.rewards-page .reward-status-btn:hover,
-.rewards-page .reward-delete-btn:hover {
-    filter: brightness(0.96);
-}
-
-.rewards-page .staff-actions {
+.rewards-page .staff-table .staff-actions {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
     gap: 6px;
 }
 
 .rewards-page .staff-actions form {
     margin: 0;
+    padding: 0;
+}
+
+.rewards-page .staff-table .reward-view-btn,
+.rewards-page .staff-table .reward-edit-btn,
+.rewards-page .staff-table .reward-status-btn,
+.rewards-page .staff-table .reward-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0 9px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.rewards-page .staff-actions svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+}
+
+.rewards-page .staff-table .reward-view-btn {
+    width: 65px;
+    background: #fffdf8;
+    color: #20354b;
+    border-color: #e6e0d7;
+}
+
+.rewards-page .staff-table .reward-edit-btn {
+    width: 60px;
+    background: #dcefff;
+    color: #20354b;
+}
+
+.rewards-page .staff-table .reward-status-btn {
+    width: 104px;
+}
+
+.rewards-page .staff-table .reward-activate {
+    background: #20354b;
+    color: #ffffff;
+}
+
+.rewards-page .reward-activate svg {
+    color: #ffda76;
+}
+
+.rewards-page .staff-table .reward-deactivate {
+    background: #fff0c4;
+    color: #88631c;
+}
+
+.rewards-page .staff-table .reward-delete-btn {
+    width: 75px;
+    background: #ffe1da;
+    color: #91443b;
+}
+
+.rewards-page .staff-actions button:hover,
+.rewards-page .reward-view-btn:hover {
+    filter: brightness(.96);
 }
 
 /* Empty State */
 
-.rewards-page .reward-empty {
+.rewards-page .staff-table td.reward-empty {
+    padding: 28px;
     text-align: center;
-    padding: 40px !important;
-    color: #66707F !important;
+    color: #657080;
+}
+
+/* Details */
+
+.rewards-page .reward-details-image {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.reward-full-description {
+    grid-column: 1 / -1;
+}
+
+.reward-full-description strong {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
 }
 
 /* Messages */
@@ -268,58 +379,6 @@
 
 .rewards-page .reward-error p {
     margin: 4px 0;
-}
-
-/* Pagination */
-
-.rewards-page .reward-pagination {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding-top: 16px;
-    color: #66707F;
-    font-size: 13px;
-}
-
-.rewards-page .reward-pagination-links {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.rewards-page .reward-pagination-links a,
-.rewards-page .reward-pagination-links span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 34px;
-    height: 34px;
-    padding: 0 8px;
-    box-sizing: border-box;
-    border: 1px solid #ECE4D8;
-    border-radius: 8px;
-    background: #FFFFFF;
-    color: #243247;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.rewards-page .reward-pagination-links a:hover {
-    background: #B9DDF5;
-}
-
-.rewards-page .reward-pagination-links span:not(.disabled) {
-    background: #B9DDF5 !important;
-    color: #243247 !important;
-    border-color: #B9DDF5;
-}
-
-.rewards-page .reward-pagination-links .disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
 }
 
 /* Modal */
@@ -429,10 +488,7 @@
         align-items: flex-start;
     }
 
-    .rewards-page .reward-pagination {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+    
 }
 
 @media (max-width: 480px) {

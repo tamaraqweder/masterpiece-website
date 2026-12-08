@@ -100,4 +100,11 @@ class RewardController extends Controller
 
         return back()->with('success', 'Reward deleted successfully.');
     }
+
+    public function show($id)
+    {
+        $reward = Reward::findOrFail($id);
+
+        return view('admin.rewards.show', compact('reward'));
+    }
 }

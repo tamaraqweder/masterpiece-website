@@ -106,134 +106,126 @@
 
             <table class="staff-table">
 
-                <thead>
-                    <tr>
-                        <th>Visitor</th>
-                        <th>Booking</th>
-                        <th>Rating</th>
-                        <th>Comment</th>
-                        <th>Status</th>
-                        <th>Date</th>
-                        <th>Reviewed By</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
+    <thead>
+        <tr>
+            <th>Visitor</th>
+            <th>Rating</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
 
-                <tbody>
+    <tbody>
 
-                    @forelse ($reviews as $review)
+        @forelse ($reviews as $review)
 
-                        <tr>
+            <tr>
 
-                            {{-- Visitor --}}
-                            <td>
-                                <div class="staff-name">
+                <td>
+                    <div class="staff-name">
 
-                                    <div class="staff-avatar">
-                                        {{ mb_strtoupper(mb_substr($review->user?->name ?? '?', 0, 1)) }}
-                                    </div>
+                        <div class="staff-avatar">
+                            {{ mb_strtoupper(mb_substr($review->user?->name ?? '?', 0, 1)) }}
+                        </div>
 
-                                    <strong>
-                                        {{ $review->user?->name ?? '-' }}
-                                    </strong>
+                        <strong>
+                            {{ $review->user?->name ?? 'Unknown Visitor' }}
+                        </strong>
 
-                                </div>
-                            </td>
+                    </div>
+                </td>
 
-                            {{-- Booking --}}
-                            <td>
-                                #{{ $review->booking_id }}
-                            </td>
+                <td>
+                    <span class="review-stars"
+                          title="{{ $review->rating }}/5">
+                        {{ str_repeat('★', $review->rating) }}
+                    </span>
+                </td>
 
-                            {{-- Rating --}}
-                            <td>
-                                <span class="review-stars">
-                                    {{ str_repeat('★', $review->rating) }}
-                                </span>
-                            </td>
+                <td>
+                    <span class="staff-status status-{{ $review->approval_status === 'approved' ? 'active' : $review->approval_status }}">
+                        {{ ucfirst($review->approval_status) }}
+                    </span>
+                </td>
 
-                            {{-- Comment --}}
-                            <td class="review-comment">
-                                {{ $review->review_comment ?? '-' }}
-                            </td>
+                <td>
 
-                            {{-- Status --}}
-                            <td>
-                                <span class="staff-status status-{{ $review->approval_status == 'approved' ? 'active' : $review->approval_status }}">
+                    <div class="staff-actions">
 
-                                    {{ ucfirst($review->approval_status) }}
+                        <a href="{{ route('admin.reviews.show', $review->id) }}"
+                           class="review-view-btn">
 
-                                </span>
-                            </td>
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.7"
+                                 aria-hidden="true">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
 
-                            {{-- Date --}}
-                            <td class="review-date">
-                                {{ $review->review_date?->format('Y-m-d') ?? '-' }}
-                            </td>
+                            View
+                        </a>
 
-                            {{-- Admin --}}
-                            <td>
-                                {{ $review->admin?->name ?? '-' }}
-                            </td>
+                        @if ($review->approval_status === 'pending')
 
-                            {{-- Actions --}}
-                            <td>
+                            <form method="POST"
+                                  action="{{ route('admin.reviews.approve', $review->id) }}">
 
-                                @if ($review->approval_status == 'pending')
+                                @csrf
+                                @method('PATCH')
 
-                                    <div class="staff-actions">
+                                <button type="submit" class="staff-approve">
 
-                                        <form method="POST"
-                                              action="{{ route('admin.reviews.approve', $review->id) }}">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="2"
+                                         aria-hidden="true">
+                                        <path d="m5 12 4 4L19 6"/>
+                                    </svg>
 
-                                            @csrf
-                                            @method('PATCH')
+                                    Approve
+                                </button>
 
-                                            <button type="submit"
-                                                    class="staff-approve">
-                                                Approve
-                                            </button>
+                            </form>
 
-                                        </form>
+                            <form method="POST"
+                                  action="{{ route('admin.reviews.reject', $review->id) }}">
 
-                                        <form method="POST"
-                                              action="{{ route('admin.reviews.reject', $review->id) }}">
+                                @csrf
+                                @method('PATCH')
 
-                                            @csrf
-                                            @method('PATCH')
+                                <button type="submit" class="staff-reject">
 
-                                            <button type="submit"
-                                                    class="staff-reject">
-                                                Reject
-                                            </button>
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="2"
+                                         aria-hidden="true">
+                                        <path d="m6 6 12 12M18 6 6 18"/>
+                                    </svg>
 
-                                        </form>
+                                    Reject
+                                </button>
 
-                                    </div>
+                            </form>
 
-                                @else
+                        @endif
 
-                                    <span class="staff-no-action">-</span>
+                    </div>
 
-                                @endif
+                </td>
 
-                            </td>
+            </tr>
 
-                        </tr>
+        @empty
 
-                    @empty
+            <tr>
+                <td colspan="4" class="staff-empty">
+                    No reviews found.
+                </td>
+            </tr>
 
-                        <tr>
-                            <td colspan="8" class="staff-empty">
-                                No reviews found.
-                            </td>
-                        </tr>
+        @endforelse
 
-                    @endforelse
+    </tbody>
 
-                </tbody>
-
-            </table>
+</table>
 
         </div>
 

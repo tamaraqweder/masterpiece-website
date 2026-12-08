@@ -204,10 +204,16 @@ Route::middleware(['auth', 'admin'])
             ->name('reviews.reject');
 
 
+            Route::get('/reviews/{id}', [ReviewController::class, 'show'])
+    ->name('reviews.show');
+
         // Rewards
 
         Route::get('/rewards', [RewardController::class, 'index'])
             ->name('rewards.index');
+
+        Route::get('/rewards/{id}', [RewardController::class, 'show'])
+            ->name('rewards.show');
 
         Route::post('/rewards', [RewardController::class, 'store'])
             ->name('rewards.store');
