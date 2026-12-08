@@ -1,32 +1,4 @@
-document.addEventListener('DOMContentLoaded', function () {
-
-    document.querySelectorAll('.view-btn[data-dialog]')
-        .forEach(function (button) {
-
-            button.addEventListener('click', function () {
-
-                const modal = document.getElementById(
-                    button.dataset.dialog
-                );
-
-                if (modal && !modal.open) {
-                    modal.showModal();
-                }
-
-            });
-
-        });
-
-    document.querySelectorAll('[data-close-dialog]')
-        .forEach(function (button) {
-
-            button.addEventListener('click', function () {
-
-                button.closest('dialog').close();
-
-            });
-
-        });
+﻿document.addEventListener('DOMContentLoaded', function () {
 
     document.querySelectorAll('.cancel-booking-form')
         .forEach(function (form) {

@@ -70,4 +70,12 @@ class PaymentController extends Controller
             'failedPayments'
         ));
     }
+
+    public function show($id)
+    {
+        $payment = Payment::with('booking.user')
+            ->findOrFail($id);
+
+        return view('admin.payments.show', compact('payment'));
+    }
 }

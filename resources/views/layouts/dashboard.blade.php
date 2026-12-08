@@ -30,6 +30,7 @@
 
     <link rel="stylesheet" href="{{ asset('css/admin/dashboard-language.css') }}">
 
+<link rel="stylesheet" href="{{ asset('css/admin/tables.css') }}">
 </head>
 
 <body class="nx-shell-body">

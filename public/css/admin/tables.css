@@ -1,0 +1,36 @@
+﻿/* Unified Admin Table Typography */
+
+table,
+table th,
+table td,
+table button,
+table a {
+    font-family: inherit !important;
+}
+
+table thead th {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: normal !important;
+}
+
+table tbody td {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+}
+
+table tbody td strong {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+table tbody td [class*="status-"] {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+table tbody td button,
+table tbody td a.admin-action-btn {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}

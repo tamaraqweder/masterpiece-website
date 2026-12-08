@@ -1,4 +1,4 @@
-@extends('layouts.dashboard')
+﻿@extends('layouts.dashboard')
 
 @section('title', 'Payments')
 
@@ -6,15 +6,10 @@
 
 <div class="payments-page">
 
-    {{-- Page Header --}}
-
     <div class="nx-page-header">
         <h1>Payments</h1>
         <p>View and manage museum payments.</p>
     </div>
-
-
-    {{-- Statistics --}}
 
     <div class="payments-stats">
 
@@ -42,18 +37,12 @@
 
     </div>
 
-
-    {{-- Payments Panel --}}
-
     <div class="payments-panel">
 
         <div class="payments-panel-header">
             <h3>All Payments</h3>
             <p>View payment transactions and their status.</p>
         </div>
-
-
-        {{-- Filters --}}
 
         <form method="GET"
               action="{{ route('admin.payments.index') }}"
@@ -69,6 +58,7 @@
             </div>
 
             <div class="payment-filter-group">
+
                 <label>Status</label>
 
                 <select name="status">
@@ -79,25 +69,27 @@
 
                         <option value="{{ $item }}"
                             @selected($status === $item)>
-
                             {{ ucfirst($item) }}
-
                         </option>
 
                     @endforeach
 
                 </select>
+
             </div>
 
             <div class="payment-filter-group">
+
                 <label>Date</label>
 
                 <input type="date"
                        name="date"
                        value="{{ $date }}">
+
             </div>
 
             <div class="payment-filter-group">
+
                 <label>Sort By</label>
 
                 <select name="sortDirection">
@@ -113,20 +105,19 @@
                     </option>
 
                 </select>
+
             </div>
 
-            
+            <input type="hidden"
+                   name="per_page"
+                   value="{{ $payments->perPage() }}">
 
             <a href="{{ route('admin.payments.index') }}"
                class="payment-reset-btn mvc-translate">
                 Reset
             </a>
 
-        <input type="hidden" name="per_page" value="{{ request('per_page', 5) }}">
-</form>
-
-
-        {{-- Payments Table --}}
+        </form>
 
         <div class="payments-table-wrapper">
 
@@ -134,12 +125,10 @@
 
                 <thead>
                     <tr>
-                        <th>Booking Number</th>
-                        <th>Visitor Name</th>
+                        <th>Booking No.</th>
+                        <th>Visitor</th>
                         <th>Amount</th>
-                        <th>Currency</th>
                         <th>Status</th>
-                        <th>Paid At</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -150,39 +139,43 @@
 
                         <tr>
 
-                            <td>
-                                {{ $payment->booking?->booking_number ?? '-' }}
+                            <td title="{{ $payment->booking?->booking_number }}">
+
+                                {{ $payment->booking
+                                    ? \Illuminate\Support\Str::limit($payment->booking->booking_number, 12)
+                                    : 'Not available' }}
+
                             </td>
 
                             <td>
-                                {{ $payment->booking?->user?->name ?? '-' }}
+                                {{ $payment->booking?->user?->name ?? 'Not available' }}
                             </td>
 
-                            <td class="payment-amount mvc-translate">
+                            <td class="payment-amount mvc-price">
+
                                 {{ number_format($payment->amount, 3) }}
-                            </td>
-
-                            <td class="mvc-translate">
                                 {{ $payment->currency }}
+
                             </td>
 
                             <td>
+
                                 <span class="payment-status mvc-translate status-{{ $payment->status }}">
                                     {{ ucfirst($payment->status) }}
                                 </span>
-                            </td>
 
-                            <td class="mvc-translate">
-                                {{ $payment->paid_at?->format('Y-m-d H:i') ?? '-' }}
                             </td>
 
                             <td>
 
-                                <button type="button"
-                                        class="payment-view-btn"
-                                        data-dialog="payment-{{ $payment->id }}">
-                                    View
-                                </button>
+                                <div class="admin-actions">
+
+                                    <a href="{{ route('admin.payments.show', $payment->id) }}"
+                                       class="admin-action-btn action-view">
+                                        View
+                                    </a>
+
+                                </div>
 
                             </td>
 
@@ -191,7 +184,7 @@
                     @empty
 
                         <tr>
-                            <td colspan="7" class="payments-empty">
+                            <td colspan="5" class="payments-empty">
                                 No payments found.
                             </td>
                         </tr>
@@ -204,106 +197,14 @@
 
         </div>
 
-
-      {{-- Pagination --}}
-
-<x-pagination.admin :paginator="$payments" />
-
-
+        <x-pagination.admin :paginator="$payments" />
 
     </div>
-
-
-    {{-- Payment Details --}}
-
-    @foreach($payments as $payment)
-
-        <dialog id="payment-{{ $payment->id }}"
-                class="payment-modal">
-
-            <div class="payment-modal-header">
-                <h2>Payment Details</h2>
-
-                <button type="button"
-                        class="payment-close-btn"
-                        aria-label="Close">
-                    &times;
-                </button>
-            </div>
-
-            <div class="payment-details">
-
-                <div class="payment-detail-item">
-                    <label>Payment ID</label>
-                    <span>{{ $payment->id }}</span>
-                </div>
-
-                <div class="payment-detail-item">
-                    <label>Booking Number</label>
-                    <span>
-                        {{ $payment->booking?->booking_number ?? '-' }}
-                    </span>
-                </div>
-
-                <div class="payment-detail-item">
-                    <label>Visitor Name</label>
-                    <span>
-                        {{ $payment->booking?->user?->name ?? '-' }}
-                    </span>
-                </div>
-
-                <div class="payment-detail-item">
-                    <label>Amount</label>
-                    <span class="mvc-price">
-                        {{ number_format($payment->amount, 3) }}
-                        {{ $payment->currency }}
-                    </span>
-                </div>
-
-                <div class="payment-detail-item">
-                    <label>Status</label>
-                    <span class="mvc-translate">
-                        {{ ucfirst($payment->status) }}
-                    </span>
-                </div>
-
-                <div class="payment-detail-item">
-                    <label>Stripe Payment ID</label>
-                    <span>
-                        {{ $payment->stripe_payment_intent_id ?? '-' }}
-                    </span>
-                </div>
-
-                <div class="payment-detail-item">
-                    <label>Paid At</label>
-                    <span class="mvc-translate">
-                        {{ $payment->paid_at?->format('Y-m-d H:i') ?? '-' }}
-                    </span>
-                </div>
-
-                <div class="payment-detail-item">
-                    <label>Created At</label>
-                    <span class="mvc-translate">
-                        {{ $payment->created_at->format('Y-m-d H:i') }}
-                    </span>
-                </div>
-
-            </div>
-
-        </dialog>
-
-    @endforeach
 
 </div>
 
 @endsection
 
-
 @push('styles')
-    <link rel="stylesheet"
-          href="{{ asset('css/admin/payments.css') }}">
-@endpush
-
-@push('scripts')
-    <script src="{{ asset('js/admin/payments.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('css/admin/payments.css') }}">
 @endpush

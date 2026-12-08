@@ -173,6 +173,9 @@ Route::middleware(['auth', 'admin'])
         Route::get('/bookings', [BookingController::class, 'index'])
             ->name('bookings.index');
 
+        Route::get('/bookings/{id}', [BookingController::class, 'show'])
+            ->name('bookings.show');
+
         Route::patch('/bookings/{id}/cancel', [BookingController::class, 'cancel'])
             ->name('bookings.cancel');
 
@@ -181,6 +184,9 @@ Route::middleware(['auth', 'admin'])
 
         Route::get('/payments', [PaymentController::class, 'index'])
             ->name('payments.index');
+
+        Route::get('/payments/{id}', [PaymentController::class, 'show'])
+            ->name('payments.show');
 
 
         // Reviews

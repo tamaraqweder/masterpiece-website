@@ -52,7 +52,15 @@ class BookingController extends Controller
         ));
     }
 
-    public function cancel($id)
+    public function show($id)
+    {
+        $booking = Booking::with(['user', 'timeSlot'])
+            ->findOrFail($id);
+
+        return view('admin.bookings.show', compact('booking'));
+    }
+
+public function cancel($id)
 {
     $updated = DB::transaction(function () use ($id) {
 

@@ -1,4 +1,4 @@
-@extends('layouts.dashboard')
+﻿@extends('layouts.dashboard')
 
 @section('title', 'Manage Bookings')
 
@@ -25,11 +25,13 @@
 
         <form method="GET"
               action="{{ route('admin.bookings.index') }}"
-              id="filterForm" class="bookings-filters auto-filter-form">
+              id="filterForm"
+              class="bookings-filters auto-filter-form">
 
             <div class="booking-field">
                 <label for="search">Search</label>
-                <input type="text" id="search"
+                <input type="text"
+                       id="search"
                        name="search"
                        value="{{ request('search') }}"
                        placeholder="Booking number or visitor name">
@@ -37,57 +39,61 @@
 
             <div class="booking-field">
                 <label for="filterDate">Visit Date</label>
-                <input type="date" id="filterDate"
-                       name="date" value="{{ request('date') }}">
+                <input type="date"
+                       id="filterDate"
+                       name="date"
+                       value="{{ request('date') }}">
             </div>
 
             <div class="booking-field">
-
                 <label for="filterStatus">Status</label>
 
                 <select id="filterStatus" name="status">
 
                     <option value="">All Statuses</option>
 
-                    @foreach(['confirmed', 'waiting', 'inside', 'completed', 'cancelled', 'absent'] as $status)
+                    @foreach(['pending', 'confirmed', 'waiting', 'inside', 'completed', 'cancelled', 'absent'] as $status)
 
                         <option value="{{ $status }}"
-                                @selected(request('status') === $status)>
+                            @selected(request('status') === $status)>
                             {{ ucfirst($status) }}
                         </option>
 
                     @endforeach
 
                 </select>
-
             </div>
 
             <div class="booking-field">
-
                 <label for="sortDirection">Sort By</label>
 
                 <select id="sortDirection" name="sortDirection">
-                    <option value="desc" @selected($sortDirection === 'desc')>
+
+                    <option value="desc"
+                        @selected($sortDirection === 'desc')>
                         Newest First
                     </option>
-                    <option value="asc" @selected($sortDirection === 'asc')>
+
+                    <option value="asc"
+                        @selected($sortDirection === 'asc')>
                         Oldest First
                     </option>
-                </select>
 
+                </select>
             </div>
+
+            <input type="hidden"
+                   name="per_page"
+                   value="{{ $bookings->perPage() }}">
 
             <div class="booking-filter-actions">
-
-                
-
                 <a href="{{ route('admin.bookings.index') }}"
-                   class="reset-btn">Reset</a>
-
+                   class="reset-btn">
+                    Reset
+                </a>
             </div>
 
-        <input type="hidden" name="per_page" value="{{ request('per_page', 5) }}">
-</form>
+        </form>
 
         <div class="bookings-table-wrapper">
 
@@ -97,13 +103,9 @@
                     <tr>
                         <th>Booking No.</th>
                         <th>Visitor</th>
-                        <th>Date</th>
-                        <th>Start Time</th>
-                        <th>End Time</th>
-                        <th>Visitors</th>
-                        <th>Total Price</th>
+                        <th>Visit Date</th>
                         <th>Status</th>
-                        <th>Actions</th>
+                        <th class="admin-actions-cell">Actions</th>
                     </tr>
                 </thead>
 
@@ -111,50 +113,25 @@
 
                     @forelse($bookings as $booking)
 
-                        @php
-                            $slot = $booking->timeSlot;
-
-                            $start = $slot?->start_at
-                                ? \Carbon\Carbon::parse($slot->start_at)
-                                : null;
-
-                            $end = $slot?->end_at
-                                ? \Carbon\Carbon::parse($slot->end_at)
-                                : null;
-                        @endphp
-
                         <tr>
 
-                            <td data-label="Booking No.">
-                                {{ $booking->booking_number }}
+                            <td data-label="Booking No."
+                                title="{{ $booking->booking_number }}">
+
+                                {{ \Illuminate\Support\Str::limit($booking->booking_number, 12) }}
+
                             </td>
 
                             <td data-label="Visitor">
-                                {{ $booking->user?->name ?? '-' }}
+                                {{ $booking->user?->name ?? 'Not available' }}
                             </td>
 
-                            <td data-label="Date">
-                                {{ $start?->format('d/m/Y') ?? '-' }}
-                            </td>
+                            <td data-label="Visit Date">
 
-                            <td data-label="Start Time">
-                                {{ $start?->format('h:i A') ?? '-' }}
-                            </td>
+                                {{ $booking->timeSlot?->start_at
+                                    ? \Carbon\Carbon::parse($booking->timeSlot->start_at)->format('d/m/Y')
+                                    : 'Not available' }}
 
-                            <td data-label="End Time">
-                                {{ $end?->format('h:i A') ?? '-' }}
-
-                                @if($start && $end && !$start->isSameDay($end))
-                                    - {{ $end->format('d/m/Y') }}
-                                @endif
-                            </td>
-
-                            <td data-label="Visitors">
-                                {{ $booking->visitor_count }}
-                            </td>
-
-                            <td data-label="Total Price" class="mvc-price">
-                                {{ number_format($booking->total_price, 3) }} JOD
                             </td>
 
                             <td data-label="Status">
@@ -165,30 +142,35 @@
 
                             </td>
 
-                            <td data-label="Actions" class="booking-actions">
+                            <td data-label="Actions"
+                                class="admin-actions-cell">
 
-                                <button type="button"
-                                        class="view-btn"
-                                        data-dialog="booking-{{ $booking->id }}">
-                                    View
-                                </button>
+                                <div class="admin-actions">
 
-                                @if(in_array($booking->status, ['confirmed', 'waiting']))
+                                    <a href="{{ route('admin.bookings.show', $booking->id) }}"
+                                       class="admin-action-btn action-view">
+                                        View
+                                    </a>
 
-                                    <form method="POST"
-                                          class="cancel-booking-form"
-                                          action="{{ route('admin.bookings.cancel', $booking->id) }}">
+                                    @if(in_array($booking->status, ['confirmed', 'waiting']))
 
-                                        @csrf
-                                        @method('PATCH')
+                                        <form method="POST"
+                                              class="cancel-booking-form"
+                                              action="{{ route('admin.bookings.cancel', $booking->id) }}">
 
-                                        <button type="submit" class="cancel-btn">
-                                            Cancel
-                                        </button>
+                                            @csrf
+                                            @method('PATCH')
 
-                                    </form>
+                                            <button type="submit"
+                                                    class="admin-action-btn action-reject">
+                                                Cancel
+                                            </button>
 
-                                @endif
+                                        </form>
+
+                                    @endif
+
+                                </div>
 
                             </td>
 
@@ -197,7 +179,7 @@
                     @empty
 
                         <tr>
-                            <td colspan="9">No bookings found.</td>
+                            <td colspan="5">No bookings found.</td>
                         </tr>
 
                     @endforelse
@@ -212,89 +194,14 @@
 
     </div>
 
-    @foreach($bookings as $booking)
-
-        @php
-            $slot = $booking->timeSlot;
-
-            $start = $slot?->start_at
-                ? \Carbon\Carbon::parse($slot->start_at)
-                : null;
-
-            $end = $slot?->end_at
-                ? \Carbon\Carbon::parse($slot->end_at)
-                : null;
-
-            $details = [
-                'Booking Number' => $booking->booking_number,
-                'Visitor Name' => $booking->user?->name,
-                'Email' => $booking->user?->email,
-                'Phone' => $booking->user?->phone,
-                'Visit Date' => $start?->format('d/m/Y'),
-                'Start Time' => $start?->format('h:i A'),
-                'End Date' => $end?->format('d/m/Y'),
-                'End Time' => $end?->format('h:i A'),
-                'Visitor Count' => $booking->visitor_count,
-                'Total Price' => number_format($booking->total_price, 3).' JOD',
-                'Status' => ucfirst($booking->status),
-                'Check-in Time' => $booking->check_in_time?->format('d/m/Y h:i A'),
-                'Entry Time' => $booking->entry_time?->format('d/m/Y h:i A'),
-                'Completion Time' => $booking->completion_time?->format('d/m/Y h:i A'),
-                'Cancellation Time' => $booking->cancellation_time?->format('d/m/Y h:i A'),
-            ];
-        @endphp
-
-        <dialog id="booking-{{ $booking->id }}" class="booking-modal">
-
-            <div class="booking-modal-header">
-
-                <h3>Booking Details</h3>
-
-                <button type="button"
-                        class="modal-close"
-                        data-close-dialog
-                        aria-label="Close">&times;</button>
-
-            </div>
-
-            <div class="booking-details">
-
-                @foreach($details as $label => $value)
-
-                    <div class="booking-detail-item">
-
-                        <span>{{ $label }}</span>
-
-                        <strong class="{{ in_array($label, ['Status', 'Total Price']) ? 'mvc-translate' : '' }}">
-                            {{ $value ?? '-' }}
-                        </strong>
-
-                    </div>
-
-                @endforeach
-
-            </div>
-
-            <div class="booking-modal-footer">
-
-                <button type="button" class="reset-btn" data-close-dialog>
-                    Close
-                </button>
-
-            </div>
-
-        </dialog>
-
-    @endforeach
-
 </div>
 
 @endsection
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('css/admin/bookings.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/bookings.css') }}">
 @endpush
 
 @push('scripts')
-<script src="{{ asset('js/admin/bookings.js') }}" defer></script>
+    <script src="{{ asset('js/admin/bookings.js') }}" defer></script>
 @endpush

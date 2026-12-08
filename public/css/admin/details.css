@@ -108,3 +108,8 @@
 .admin-actions .admin-action-btn {
     width: 82px;
 }
+
+.admin-actions-cell {
+    text-align: center;
+    width: 200px;
+}
