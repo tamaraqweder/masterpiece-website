@@ -33,6 +33,7 @@ use App\Http\Controllers\Staff\QRScannerController;
 use App\Http\Controllers\Staff\QueueController;
 use App\Http\Controllers\Staff\BookingController as StaffBookingController;
 use App\Http\Controllers\Staff\RewardController as StaffRewardController;
+use App\Http\Controllers\Staff\ProfileController as StaffProfileController;
 // Landing Page
 
 Route::get('/museum', [LandingController::class, 'index'])
@@ -422,6 +423,16 @@ Route::get('/rewards/search', [StaffRewardController::class, 'search'])
 
     Route::patch('/rewards/{id}/receive', [StaffRewardController::class, 'markAsReceived'])
         ->name('rewards.receive');
+
+
+        Route::get('/profile', [StaffProfileController::class, 'index'])
+    ->name('profile.index');
+
+Route::put('/profile', [StaffProfileController::class, 'update'])
+    ->name('profile.update');
+
+Route::put('/profile/password', [StaffProfileController::class, 'updatePassword'])
+    ->name('profile.password');
 
     });
 

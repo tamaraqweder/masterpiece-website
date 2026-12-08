@@ -53,6 +53,11 @@
                 Reward Redemption
             </a>
 
+            <a href="{{ route('staff.profile.index') }}"
+               class="{{ request()->routeIs('staff.profile.*') ? 'active' : '' }}">
+                My Profile
+            </a>
+
         </nav>
 
         <form action="{{ route('logout') }}"
@@ -69,6 +74,7 @@
 
     </aside>
 
+
     <main class="main-content">
 
         <header class="topbar">
@@ -81,12 +87,17 @@
             <div class="staff-account">
 
                 <div class="avatar">
+
                     {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
+
                 </div>
 
                 <div>
+
                     <strong>{{ auth()->user()->name }}</strong>
+
                     <p>Staff Member</p>
+
                 </div>
 
             </div>
@@ -94,7 +105,9 @@
         </header>
 
         <div class="page-content">
+
             @yield('content')
+
         </div>
 
     </main>
