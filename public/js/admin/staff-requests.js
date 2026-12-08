@@ -1,10 +1,10 @@
-document.querySelectorAll('.staff-actions form').forEach(form => {
+document.querySelectorAll('.staff-table .admin-actions form').forEach(form => {
 
     form.addEventListener('submit', function (event) {
 
         const isArabic = localStorage.getItem('sq_lang') === 'ar';
 
-        const isApprove = form.querySelector('.staff-approve');
+        const isApprove = form.querySelector('.action-approve');
 
         let message;
 
