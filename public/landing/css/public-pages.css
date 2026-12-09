@@ -463,3 +463,503 @@ html[lang="ar"] .cmj-about .about-kicker {
         transition: none !important;
     }
 }
+
+/* =====================================
+   CMJ Q - Exhibitions Page
+   ===================================== */
+
+.cmj-exhibitions {
+    background: #fff9f0;
+    color: #243247;
+    overflow: hidden;
+}
+
+.cmj-exhibitions .ex-hero {
+    padding: calc(var(--nav-h) + 35px) 0 50px;
+}
+
+.cmj-exhibitions .ex-hero-panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #243247;
+    color: white;
+    border-radius: 38px;
+    overflow: hidden;
+    min-height: 480px;
+}
+
+.cmj-exhibitions .ex-hero-copy {
+    padding: clamp(30px, 5vw, 65px);
+    position: relative;
+    z-index: 2;
+    animation: about-enter .8s ease both;
+}
+
+.cmj-exhibitions .ex-kicker {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    margin-bottom: 18px;
+    color: #2f6e9e;
+}
+
+.cmj-exhibitions .ex-hero-copy .ex-kicker {
+    color: #ffda76;
+}
+
+.cmj-exhibitions .ex-hero-copy h1 {
+    font-size: clamp(38px, 5vw, 70px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.cmj-exhibitions .ex-hero-copy p {
+    color: #d6dfe9;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.cmj-exhibitions .ex-hero-photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 45% 0 0 45%;
+    margin: 16px;
+}
+
+.cmj-exhibitions .ex-hero-photo .media {
+    position: absolute;
+    inset: 0;
+}
+
+.cmj-exhibitions .ex-count {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.cmj-exhibitions .ex-count strong {
+    color: #ffda76;
+    font-size: 48px;
+    line-height: 1;
+}
+
+.cmj-exhibitions .ex-count span {
+    color: #d6dfe9;
+    font-size: 15px;
+}
+
+.cmj-exhibitions .ex-explore-btn {
+    background: #ffda76;
+    color: #243247;
+    padding: 13px 25px;
+}
+
+.cmj-exhibitions .ex-hero-star {
+    position: absolute;
+    inset-inline-end: 20px;
+    bottom: 10px;
+    font-size: 110px;
+    line-height: 1;
+    color: #ffda76;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Gallery heading */
+
+.cmj-exhibitions .ex-discovery {
+    padding: 35px 0 80px;
+}
+
+.cmj-exhibitions .ex-section-heading h2,
+.cmj-exhibitions .ex-facilities h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+}
+
+.cmj-exhibitions .ex-section-heading {
+    margin-bottom: 30px;
+}
+
+/* Search */
+
+.cmj-exhibitions .ex-search-box {
+    background: white;
+    border: 1px solid #ece4d8;
+    padding: 22px;
+    border-radius: 26px;
+    margin-bottom: 24px;
+}
+
+.cmj-exhibitions .ex-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f6efe4;
+    border-radius: 16px;
+    padding: 5px 16px;
+}
+
+.cmj-exhibitions .ex-search > .ic {
+    color: #66707f;
+}
+
+.cmj-exhibitions .ex-search input {
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    min-height: 48px;
+}
+
+.cmj-exhibitions .ex-search:focus-within {
+    outline: 2px solid #2f6e9e;
+}
+
+.cmj-exhibitions .ex-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.cmj-exhibitions .ex-filters .chip {
+    border: 1px solid #ece4d8;
+    background: #fff9f0;
+    color: #243247;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .25s, transform .25s;
+}
+
+.cmj-exhibitions .ex-filters .chip:hover {
+    background: #b9ddf5;
+}
+
+.cmj-exhibitions .ex-filters .chip.on {
+    background: #243247;
+    border-color: #243247;
+    color: white;
+}
+
+.cmj-exhibitions .ex-results {
+    font-size: 14px;
+    color: #66707f;
+    margin-bottom: 18px;
+}
+
+/* Exhibition cards */
+
+.cmj-exhibitions .ex-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.cmj-exhibitions .ex-gallery > .empty {
+    grid-column: 1 / -1;
+}
+
+.cmj-exhibitions .ex-gallery-card {
+    position: relative;
+    border-radius: 26px;
+    background: white;
+    box-shadow: 0 8px 25px #2432470b;
+    overflow: hidden;
+    border: 1px solid #ece4d8;
+    transition: transform .35s, box-shadow .35s;
+}
+
+.cmj-exhibitions .ex-gallery-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 35px #24324718;
+}
+
+.cmj-exhibitions .ex-gallery-card .gal-art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: hsl(var(--h) 65% 85%);
+}
+
+.cmj-exhibitions .ex-gallery-card .gal-art .media {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+}
+
+.cmj-exhibitions .ex-gallery-card .media img {
+    transition: transform .6s;
+}
+
+.cmj-exhibitions .ex-gallery-card:hover .media img {
+    transform: scale(1.07);
+}
+
+.cmj-exhibitions .ex-gallery-card .gal-ic {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #243247;
+}
+
+.cmj-exhibitions .ex-gallery-card .gal-ic .ic {
+    width: 85px;
+    height: 85px;
+    stroke-width: 1.4;
+}
+
+.cmj-exhibitions .ex-gallery-card .media.loaded + .gal-ic {
+    display: none;
+}
+
+.cmj-exhibitions .ex-category {
+    position: absolute;
+    top: 15px;
+    inset-inline-start: 15px;
+    z-index: 3;
+    background: #ffffffed;
+    color: #243247;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cmj-exhibitions .ex-gallery-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 22px;
+    width: 100%;
+    flex: 1;
+}
+
+.cmj-exhibitions .ex-gallery-info b {
+    display: block;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.cmj-exhibitions .ex-gallery-info small {
+    display: block;
+    color: #66707f;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.cmj-exhibitions .ex-arrow {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border-radius: 50%;
+    background: #fff9f0;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    transition: background .25s, color .25s;
+}
+
+.cmj-exhibitions .ex-gallery-card:hover .ex-arrow {
+    background: #243247;
+    color: white;
+}
+
+/* Facilities */
+
+.cmj-exhibitions .ex-facilities {
+    padding: 65px 0 80px;
+    background: white;
+    border-radius: 45px 45px 0 0;
+}
+
+.cmj-exhibitions .ex-facilities-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: 20px;
+    margin-top: 32px;
+}
+
+.cmj-exhibitions .ex-facility {
+    position: relative;
+    min-height: 260px;
+    background: #ffda76;
+    border-radius: 26px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.cmj-exhibitions .ex-facility:nth-child(2) {
+    background: #bce5d0;
+}
+
+.cmj-exhibitions .ex-facility-icon {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+    background: #ffffff80;
+}
+
+.cmj-exhibitions .ex-facility-icon .ic {
+    width: 32px;
+    height: 32px;
+}
+
+.cmj-exhibitions .ex-facility h3 {
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.cmj-exhibitions .ex-outdoor {
+    background: #243247;
+    justify-content: flex-end;
+    color: white;
+}
+
+.cmj-exhibitions .ex-outdoor .media {
+    position: absolute;
+    inset: 0;
+}
+
+.cmj-exhibitions .ex-outdoor::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 20%,
+        #243247dd 100%
+    );
+}
+
+.cmj-exhibitions .ex-outdoor h3 {
+    position: relative;
+    z-index: 2;
+}
+
+/* Arabic */
+
+html[lang="ar"] .cmj-exhibitions .ex-hero-copy h1 {
+    letter-spacing: 0;
+    line-height: 1.4;
+}
+
+html[lang="ar"] .cmj-exhibitions .ex-kicker {
+    letter-spacing: 0;
+}
+
+html[dir="rtl"] .cmj-exhibitions .ex-hero-photo {
+    border-radius: 0 45% 45% 0;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .cmj-exhibitions .ex-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cmj-exhibitions .ex-hero-copy {
+        padding: 35px;
+    }
+}
+
+@media (max-width: 720px) {
+    .cmj-exhibitions .ex-hero-panel {
+        grid-template-columns: 1fr;
+        border-radius: 26px;
+    }
+
+    .cmj-exhibitions .ex-hero-copy {
+        padding: 28px;
+    }
+
+    .cmj-exhibitions .ex-hero-photo,
+    html[dir="rtl"] .cmj-exhibitions .ex-hero-photo {
+        height: 260px;
+        border-radius: 24px;
+    }
+
+    .cmj-exhibitions .ex-hero-star {
+        font-size: 65px;
+    }
+
+    .cmj-exhibitions .ex-gallery {
+        gap: 14px;
+    }
+
+    .cmj-exhibitions .ex-gallery-info {
+        padding: 15px;
+    }
+
+    .cmj-exhibitions .ex-gallery-info b {
+        font-size: 16px;
+    }
+
+    .cmj-exhibitions .ex-facilities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cmj-exhibitions .ex-facility {
+        min-height: 220px;
+    }
+
+    .cmj-exhibitions .ex-category {
+        font-size: 10px;
+        top: 8px;
+        inset-inline-start: 8px;
+    }
+}
+
+@media (max-width: 440px) {
+    .cmj-exhibitions .ex-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* CMJ Q - Facilities Photos */
+
+.cmj-exhibitions .ex-facilities-grid .ex-facility:nth-child(1) {
+    background:
+        linear-gradient(180deg, transparent 20%, #152338dd 100%),
+        url('/landing/images/facilities/restaurant.png') center/cover no-repeat;
+    color: #fff;
+}
+
+.cmj-exhibitions .ex-facilities-grid .ex-facility:nth-child(2) {
+    background:
+        linear-gradient(180deg, transparent 20%, #152338dd 100%),
+        url('/landing/images/facilities/shop.png') center/cover no-repeat;
+    color: #fff;
+}
+
+.cmj-exhibitions .ex-facilities-grid .ex-facility:nth-child(1) h3,
+.cmj-exhibitions .ex-facilities-grid .ex-facility:nth-child(2) h3 {
+    color: #fff;
+}
+
+.cmj-exhibitions .ex-facilities-grid .ex-facility {
+    overflow: hidden;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.cmj-exhibitions .ex-facilities-grid .ex-facility:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 35px #24324726;
+}

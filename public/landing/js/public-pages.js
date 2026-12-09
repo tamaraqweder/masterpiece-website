@@ -160,32 +160,224 @@
   });
   V.exhibitions = () => {
     const cats = Object.keys(SQ.galleryCats);
+
     return {
-      html: `${head(t('exhibitions_title'), t('exhibitions_lead'))}
-      <section class="band"><div class="wrap">
-        <div class="toolbar"><input type="search" id="ex-q" placeholder="${e(t('search_galleries'))}" aria-label="${e(t('search_galleries'))}">
-        <div class="chips" id="ex-cats"><button class="chip on" data-cat="">${e(t('all'))}</button>${cats.map(c => `<button class="chip" data-cat="${c}">${e(SQ.galleryCats[c][ar() ? 1 : 0])}</button>`).join('')}</div></div>
-        <div class="grid g4 ex-grid" id="ex-grid"></div>
-        <h3 style="margin-top:40px">${e(t('facilities'))}</h3><div class="pill-list">${[['The Restaurant', 'المطعم'], ['The Museum’s Shop', 'دكّان المتحف'], ['Outdoor Play Area', 'منطقة اللعب الخارجية']].map(f => `<span class="pill">${e(ar() ? f[1] : f[0])}</span>`).join('')}</div>
-      </div></section>`,
+      html: `
+      <div class="cmj-exhibitions">
+
+        <section class="ex-hero">
+          <div class="wrap">
+            <div class="ex-hero-panel">
+
+              <div class="ex-hero-copy">
+                <span class="ex-kicker">
+                  ${ar() ? 'عالم من الاكتشاف' : 'A WORLD OF DISCOVERY'} ✳
+                </span>
+
+                <h1>${ar()
+                  ? 'ماذا ستكتشف<br>اليوم؟'
+                  : 'What will you<br>discover today?'}
+                </h1>
+
+                <p>${e(t('exhibitions_lead'))}</p>
+
+                <div class="ex-count">
+                  <strong>${SQ.exhibitions.length}</strong>
+                  <span>${e(t('nav_exhibitions'))}</span>
+                </div>
+
+                <a class="btn ex-explore-btn" href="#exhibitions"
+                   id="ex-explore">
+                  ${ar() ? 'ابدأ الاستكشاف' : 'Start exploring'}
+                </a>
+              </div>
+
+              <div class="ex-hero-photo">
+                ${U().media('exhibits', SQ.config.museum.name_en, '', {})}
+              </div>
+
+              <span class="ex-hero-star" aria-hidden="true">✳</span>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="ex-discovery" id="ex-discovery">
+          <div class="wrap">
+
+            <div class="ex-section-heading">
+              <span class="ex-kicker">CMJ ✳</span>
+              <h2>${e(t('exhibitions_title'))}</h2>
+            </div>
+
+            <div class="ex-search-box">
+              <div class="ex-search">
+                ${U().icon('search')}
+                <input type="search" id="ex-q"
+                  placeholder="${e(t('search_galleries'))}"
+                  aria-label="${e(t('search_galleries'))}">
+              </div>
+
+              <div class="ex-filters" id="ex-cats">
+                <button class="chip on" data-cat=""
+                  aria-pressed="true">
+                  ${e(t('all'))}
+                </button>
+
+                ${cats.map(c => `
+                  <button class="chip" data-cat="${e(c)}"
+                    aria-pressed="false">
+                    ${e(SQ.galleryCats[c][ar() ? 1 : 0])}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="ex-results" id="ex-results"
+                 aria-live="polite"></div>
+
+            <div class="ex-gallery" id="ex-grid"></div>
+
+          </div>
+        </section>
+
+        <section class="ex-facilities">
+          <div class="wrap">
+
+            <span class="ex-kicker">CMJ ✳</span>
+            <h2>${e(t('facilities'))}</h2>
+
+            <div class="ex-facilities-grid">
+
+              <article class="ex-facility">
+                <span class="ex-facility-icon">
+                  ${U().icon('heart')}
+                </span>
+                <h3>${ar() ? 'المطعم' : 'The Restaurant'}</h3>
+              </article>
+
+              <article class="ex-facility">
+                <span class="ex-facility-icon">
+                  ${U().icon('cart')}
+                </span>
+                <h3>${ar() ? 'دكّان المتحف' : 'The Museum’s Shop'}</h3>
+              </article>
+
+              <article class="ex-facility ex-outdoor">
+                ${U().media('outdoor', ar()
+                  ? 'منطقة اللعب الخارجية'
+                  : 'Outdoor Play Area', '', {})}
+                <h3>${ar()
+                  ? 'منطقة اللعب الخارجية'
+                  : 'Outdoor Play Area'}</h3>
+              </article>
+
+            </div>
+          </div>
+        </section>
+
+      </div>`,
+
       mount() {
         let cat = '';
+
         const draw = () => {
-          const q = document.getElementById('ex-q').value.trim().toLowerCase();
-          const list = SQ.exhibitions.filter(g => (!cat || g.cat === cat) && (!q || g.name.toLowerCase().includes(q) || g.name_ar.includes(q)));
-          document.getElementById('ex-grid').innerHTML = list.length ? list.map(g => {
-            SQ.config.media['ex-' + g.slug] = SQ.config.media['ex-' + g.slug] || { local: `assets/images/exhibits/${g.slug}.jpg`, label: g.name, label_ar: g.name_ar, tone: ['sky', 'sun', 'mint', 'coral'][g.slug.length % 4], source: 'Add official gallery photo' };
-            return `<button class="ex-card" data-ex="${g.slug}" style="--h:${g.hue}"><span class="gal-art">${U().media('ex-' + g.slug, g.name, 'fill', { icon: g.icon })}<span class="gal-ic">${U().icon(g.icon)}</span></span><span class="ex-txt"><small>${e(SQ.galleryCats[g.cat][ar() ? 1 : 0])}</small><b>${e(ar() ? g.name_ar : g.name)}</b><span>${e(ar() ? g.name : g.name_ar)}</span></span></button>`;
-          }).join('') : U().empty(t('no_results'));
+          const q = document.getElementById('ex-q')
+            .value.trim().toLowerCase();
+
+          const list = SQ.exhibitions.filter(g =>
+            (!cat || g.cat === cat) &&
+            (!q ||
+              g.name.toLowerCase().includes(q) ||
+              g.name_ar.includes(q))
+          );
+
+          document.getElementById('ex-results').textContent =
+            ar()
+              ? `${list.length} من المعروضات`
+              : `${list.length} exhibitions`;
+
+          document.getElementById('ex-grid').innerHTML =
+            list.length ? list.map(g => {
+
+              SQ.config.media['ex-' + g.slug] =
+                SQ.config.media['ex-' + g.slug] || {
+                  local: `/landing/images/exhibits/${g.slug}.jpg`,
+                  label: g.name,
+                  label_ar: g.name_ar,
+                  tone: ['sky', 'sun', 'mint', 'coral'][g.slug.length % 4],
+                  source: 'Add official gallery photo'
+                };
+
+              return `
+                <button class="ex-card ex-gallery-card"
+                  data-ex="${e(g.slug)}"
+                  style="--h:${g.hue}">
+
+                  <span class="gal-art">
+                    ${U().media('ex-' + g.slug, g.name,
+                      'fill', { icon: g.icon })}
+
+                    <span class="gal-ic">
+                      ${U().icon(g.icon)}
+                    </span>
+
+                    <span class="ex-category">
+                      ${e(SQ.galleryCats[g.cat][ar() ? 1 : 0])}
+                    </span>
+                  </span>
+
+                  <span class="ex-gallery-info">
+                    <span>
+                      <b>${e(ar() ? g.name_ar : g.name)}</b>
+                      <small>${e(ar() ? g.name : g.name_ar)}</small>
+                    </span>
+
+                    <span class="ex-arrow" aria-hidden="true">
+                      ${ar() ? '↖' : '↗'}
+                    </span>
+                  </span>
+
+                </button>`;
+
+            }).join('') : U().empty(t('no_results'));
         };
+
         document.getElementById('ex-q').oninput = draw;
-        document.getElementById('ex-cats').onclick = ev => { const b = ev.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; document.querySelectorAll('#ex-cats .chip').forEach(c => c.classList.toggle('on', c === b)); draw(); };
-        document.getElementById('ex-grid').onclick = ev => { const b = ev.target.closest('[data-ex]'); if (b) SQ.showExhibit(b.dataset.ex); };
+
+        document.getElementById('ex-cats').onclick = ev => {
+          const b = ev.target.closest('[data-cat]');
+
+          if (!b) return;
+
+          cat = b.dataset.cat;
+
+          document.querySelectorAll('#ex-cats .chip')
+            .forEach(c => {
+              c.classList.toggle('on', c === b);
+              c.setAttribute('aria-pressed', String(c === b));
+            });
+
+          draw();
+        };
+
+        document.getElementById('ex-grid').onclick = ev => {
+          const b = ev.target.closest('[data-ex]');
+
+          if (b) SQ.showExhibit(b.dataset.ex);
+        };
+
+        document.getElementById('ex-explore').onclick = ev => {
+          ev.preventDefault();
+
+          document.getElementById('ex-discovery')
+            .scrollIntoView({ block: 'start' });
+        };
+
         draw();
-      },
+      }
     };
   };
-
   const hoursTable = () => SQ.config.museum.hours.map(h => `<div class="card hours"><h3>${U().icon('clock')}${e(t(h.k))}</h3>${h.range ? `<p class="muted" dir="ltr" style="text-align:start">${e(h.range)}</p>` : ''}<dl class="kv">${h.rows.map(r => `<dt>${e(t(r[0]))}</dt><dd class="nowrap" dir="ltr" style="text-align:start">${r[1] === 'closed' ? e(t('closed')) : e(r[1])}</dd>`).join('')}</dl></div>`).join('');
 
   V.plan = () => ({
