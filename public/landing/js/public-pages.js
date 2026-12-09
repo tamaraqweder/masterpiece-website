@@ -737,23 +737,358 @@
     };
   };
   V.faq = () => ({
-    html: `${head(t('faq_title'))}<section class="band"><div class="wrap faq">${SQ.faq.map((f, i) => `<details class="card" ${i === 0 ? 'open' : ''}><summary><b>${e(ar() ? f[1] : f[0])}</b>${U().icon('plus')}</summary><p>${e(ar() ? f[3] : f[2])}</p></details>`).join('')}</div></section>`,
-  });
+    html: `
+      <div class="cmj-faq">
 
+        <section class="faq-hero">
+          <div class="wrap">
+            <div class="faq-hero-panel">
+
+              <div class="faq-hero-copy">
+                <span class="faq-kicker">CMJ Q</span>
+
+                <h1>${ar()
+                  ? 'كيف يمكننا مساعدتك؟'
+                  : 'How Can We Help You?'}</h1>
+
+                <p>${ar()
+                  ? 'إجابات على الأسئلة الأكثر شيوعاً حول زيارتك للمتحف.'
+                  : 'Find answers to frequently asked questions about your museum visit.'}</p>
+
+                <div class="faq-search-box">
+                  ${U().icon('search')}
+
+                  <input
+                    id="faq-search"
+                    type="search"
+                    aria-label="${ar() ? 'البحث عن سؤال' : 'Search questions'}"
+                    placeholder="${ar()
+                      ? 'ابحث عن سؤال...'
+                      : 'Search for a question...'}"
+                  >
+                </div>
+              </div>
+
+              <div class="faq-hero-art" aria-hidden="true">
+                <div class="faq-bubble faq-bubble-one">?</div>
+                <div class="faq-bubble faq-bubble-two">!</div>
+                <div class="faq-bubble faq-bubble-three">?</div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="faq-section">
+          <div class="wrap">
+
+            <span class="faq-kicker">CMJ Q</span>
+
+            <h2>${ar()
+              ? 'الأسئلة الشائعة'
+              : 'Frequently Asked Questions'}</h2>
+
+            <div class="faq-list">
+
+              ${SQ.faq.map((f, i) => `
+                <details class="faq-item" ${i === 0 ? 'open' : ''}>
+
+                  <summary>
+
+                    <span class="faq-number">
+                      ${String(i + 1).padStart(2, '0')}
+                    </span>
+
+                    <h3>${e(ar() ? f[1] : f[0])}</h3>
+
+                    <span class="faq-toggle">
+                      ${U().icon('plus')}
+                    </span>
+
+                  </summary>
+
+                  <div class="faq-answer">
+                    <p>${e(ar() ? f[3] : f[2])}</p>
+                  </div>
+
+                </details>
+              `).join('')}
+
+              <div id="faq-no-results" class="faq-no-results" hidden>
+                ${ar()
+                  ? 'لم يتم العثور على نتائج.'
+                  : 'No matching questions found.'}
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="faq-section faq-bottom">
+          <div class="wrap">
+
+            <div class="faq-cta">
+
+              <div>
+                <span class="faq-kicker">CMJ Q</span>
+
+                <h2>${ar()
+                  ? 'هل لديك سؤال آخر؟'
+                  : 'Still Have a Question?'}</h2>
+
+                <p>${ar()
+                  ? 'يسعدنا مساعدتك والإجابة عن استفساراتك.'
+                  : 'We are happy to help with your questions.'}</p>
+              </div>
+
+              <a class="btn primary" href="#contact">
+                ${ar() ? 'تواصل معنا' : 'Contact Us'}
+              </a>
+
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    `,
+
+    mount() {
+
+      const search = document.getElementById('faq-search');
+
+      const items = document.querySelectorAll(
+        '.cmj-faq .faq-item'
+      );
+
+      const noResults = document.getElementById(
+        'faq-no-results'
+      );
+
+      search.addEventListener('input', () => {
+
+        const query = search.value.trim().toLowerCase();
+
+        let visible = 0;
+
+        items.forEach(item => {
+
+          const match = item.textContent
+            .toLowerCase()
+            .includes(query);
+
+          item.hidden = !match;
+
+          if (match) {
+            visible++;
+          }
+
+        });
+
+        noResults.hidden = visible !== 0;
+
+      });
+
+      items.forEach(item => {
+
+        item.addEventListener('toggle', () => {
+
+          if (item.open) {
+
+            items.forEach(other => {
+
+              if (other !== item) {
+                other.open = false;
+              }
+
+            });
+
+          }
+
+        });
+
+      });
+
+    }
+
+  });
   V.contact = () => {
     const M = SQ.config.museum;
+
     return {
-      html: `${head(t('contact_title'), t('contact_lead'))}
-      <section class="band"><div class="wrap grid g2">
-        <div class="card"><dl class="kv"><dt>${e(t('phone'))}</dt><dd dir="ltr" style="text-align:start"><a href="${M.phoneHref}">${e(M.phone)}</a></dd><dt>${e(t('address'))}</dt><dd>${e(ar() ? M.address_ar : M.address_en)}</dd><dt>${e(t('official_site'))}</dt><dd><a href="${M.website}" target="_blank" rel="noopener">cmj.jo</a></dd></dl>
-          <div class="row" style="margin-top:20px"><a class="btn primary" href="${M.maps}" target="_blank" rel="noopener">${U().icon('map')}${e(t('directions'))}</a></div>
-          <h3 style="margin-top:24px">${e(t('follow'))}</h3><div class="socials dark">${Object.entries(M.social).map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${k}">${U().icon(k === 'x' ? 'xsoc' : k)}</a>`).join('')}</div></div>
-        <form class="card form" id="contact-form" novalidate><h3>${e(t('contact_form'))}</h3>
-          <label>${e(t('your_name'))}<input name="name" required autocomplete="name"></label><label>${e(t('email'))}<input name="email" type="email" required autocomplete="email"></label>
-          <label>${e(t('message'))}<textarea name="message" rows="4" required></textarea></label><button class="btn primary">${e(t('send'))}</button>${U().demoTag()}</form>
-      </div></section>`,
-      mount() { const f = document.getElementById('contact-form'); f.onsubmit = ev => { ev.preventDefault(); U().toast(SQ.lang === 'ar' ? 'إرسال الرسائل غير متاح بعد' : 'Message sending is not available yet'); }; },
+      html: `
+      <div class="cmj-contact">
+
+        <section class="contact-hero">
+          <div class="wrap">
+            <div class="contact-hero-panel">
+
+              <div class="contact-hero-copy">
+
+                <span class="contact-kicker">CMJ Q</span>
+
+                <h1>${ar()
+                  ? 'خلينا على تواصل'
+                  : "Let's Stay in Touch"}</h1>
+
+                <p>${ar()
+                  ? 'يسعدنا تواصلكم معنا واستقبال استفساراتكم حول زيارة المتحف.'
+                  : 'We would love to hear from you and help you plan your museum visit.'}</p>
+
+                <a class="btn primary" href="${M.phoneHref}">
+                  ${U().icon('phone')}
+                  ${ar() ? 'اتصل بنا' : 'Call Us'}
+                </a>
+
+              </div>
+
+              <div class="contact-hero-image">
+                ${U().media('exhibits', 'Museum', 'fill')}
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="contact-section">
+          <div class="wrap">
+
+            <span class="contact-kicker">CMJ Q</span>
+
+            <h2>${ar() ? 'تواصل معنا' : 'Get in Touch'}</h2>
+
+            <div class="contact-grid">
+
+              <article class="contact-card contact-blue">
+
+                <div class="contact-icon">
+                  ${U().icon('phone')}
+                </div>
+
+                <h3>${e(t('phone'))}</h3>
+
+                <p dir="ltr">
+                  <a href="${M.phoneHref}">
+                    ${e(M.phone)}
+                  </a>
+                </p>
+
+                <a class="contact-link" href="${M.phoneHref}">
+                  ${ar() ? 'اتصل الآن' : 'Call Now'}
+                </a>
+
+              </article>
+
+              <article class="contact-card contact-yellow">
+
+                <div class="contact-icon">
+                  ${U().icon('map')}
+                </div>
+
+                <h3>${e(t('address'))}</h3>
+
+                <p>${e(ar() ? M.address_ar : M.address_en)}</p>
+
+                <a class="contact-link"
+                   href="${M.maps}"
+                   target="_blank"
+                   rel="noopener">
+                  ${e(t('directions'))}
+                </a>
+
+              </article>
+
+              <article class="contact-card contact-green">
+
+                <div class="contact-icon">
+                  ${U().icon('info')}
+                </div>
+
+                <h3>${e(t('official_site'))}</h3>
+
+                <p>cmj.jo</p>
+
+                <a class="contact-link"
+                   href="${M.website}"
+                   target="_blank"
+                   rel="noopener">
+                  ${ar() ? 'زيارة الموقع' : 'Visit Website'}
+                </a>
+
+              </article>
+
+            </div>
+
+          </div>
+        </section>
+
+        <section class="contact-section contact-social-section">
+          <div class="wrap">
+
+            <div class="contact-social-panel">
+
+              <div>
+
+                <span class="contact-kicker">CMJ Q</span>
+
+                <h2>${ar()
+                  ? 'تابع مغامراتنا'
+                  : 'Follow Our Adventures'}</h2>
+
+                <p>${ar()
+                  ? 'تابع المتحف على منصات التواصل الاجتماعي.'
+                  : 'Stay connected with the museum on social media.'}</p>
+
+              </div>
+
+              <div class="contact-socials">
+
+                ${Object.entries(M.social).map(([k, u]) => `
+                  <a href="${u}"
+                     target="_blank"
+                     rel="noopener"
+                     aria-label="${e(k)}"
+                     title="${e(k)}">
+
+                    ${U().icon(k === 'x' ? 'xsoc' : k)}
+
+                  </a>
+                `).join('')}
+
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        <section class="contact-section contact-bottom">
+          <div class="wrap">
+
+            <div class="contact-cta">
+
+              <div>
+
+                <h2>${ar()
+                  ? 'هل لديك استفسار؟'
+                  : 'Have a Question?'}</h2>
+
+                <p>${ar()
+                  ? 'اطلع على إجابات الأسئلة الشائعة.'
+                  : 'Explore answers to frequently asked questions.'}</p>
+
+              </div>
+
+              <a class="btn primary" href="#faq">
+                ${ar() ? 'الأسئلة الشائعة' : 'Explore FAQs'}
+              </a>
+
+            </div>
+
+          </div>
+        </section>
+
+      </div>`
     };
   };
-
 })();

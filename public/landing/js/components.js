@@ -116,7 +116,7 @@
 
   function navbar(route) {
     const me = null;
-    const links = [['about', 'nav_about'], ['exhibitions', 'nav_exhibitions'], ['plan', 'nav_plan'], ['tickets', 'nav_tickets'], ['contact', 'nav_contact']];
+    const links = [['about', 'nav_about'], ['exhibitions', 'nav_exhibitions'], ['plan', 'nav_plan'], ['tickets', 'nav_tickets'], ['faq', 'nav_faq'], ['contact', 'nav_contact']];
     return `<header class="nav ${route === 'home' ? 'on-story' : ''}" id="nav"><div class="nav-in">${brand()}
       <nav class="nav-links" id="nav-links" aria-label="Main">${links.map(([r, k]) => `<a href="#${r}" class="${route === r ? 'on' : ''}">${esc(t(k))}</a>`).join('')}</nav>
       <div class="nav-tools">${langSwitch()}${me ? bell() : ''}
