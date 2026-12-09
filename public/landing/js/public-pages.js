@@ -380,15 +380,219 @@
   };
   const hoursTable = () => SQ.config.museum.hours.map(h => `<div class="card hours"><h3>${U().icon('clock')}${e(t(h.k))}</h3>${h.range ? `<p class="muted" dir="ltr" style="text-align:start">${e(h.range)}</p>` : ''}<dl class="kv">${h.rows.map(r => `<dt>${e(t(r[0]))}</dt><dd class="nowrap" dir="ltr" style="text-align:start">${r[1] === 'closed' ? e(t('closed')) : e(r[1])}</dd>`).join('')}</dl></div>`).join('');
 
-  V.plan = () => ({
-    html: `${head(t('plan_title'), t('hours_note'))}
-    <section class="band"><div class="wrap"><h2>${e(t('hours_title'))}</h2><div class="grid g4">${hoursTable()}</div>
-      <p class="muted" style="margin-top:12px">${U().icon('info')} ${e(t('hours_note'))} · <a href="${SQ.config.museum.visitPage}" target="_blank" rel="noopener">cmj.jo/visit-us</a></p>
-      <div class="grid g2" style="margin-top:36px"><div class="card"><h3>${U().icon('shield')}${e(t('rules_title'))}</h3><ul class="rules">${SQ.rules.map(r => `<li>${e(ar() ? r[1] : r[0])}</li>`).join('')}</ul></div>
-      <div class="card"><h3>${U().icon('map')}${e(t('address'))}</h3><p>${e(ar() ? SQ.config.museum.address_ar : SQ.config.museum.address_en)}</p><p dir="ltr" style="text-align:start">${U().icon('phone')} ${e(SQ.config.museum.phone)}</p>
-        <div class="row"><a class="btn primary" href="${SQ.config.museum.maps}" target="_blank" rel="noopener">${U().icon('map')}${e(t('directions'))}</a><a class="btn ghost" href="#book">${e(t('nav_book'))}</a></div></div></div></div></section>`,
-  });
+  V.plan = () => {
+    const M = SQ.config.museum;
 
+    return {
+      html: `
+      <div class="cmj-plan">
+
+        <section class="plan-hero">
+          <div class="wrap">
+            <div class="plan-hero-panel">
+
+              <div class="plan-hero-copy">
+                <span class="plan-kicker">CMJ ✳</span>
+
+                <h1>${ar() ? 'خطط لزيارتك' : 'Plan Your Visit'}</h1>
+
+                <p>${ar()
+                  ? 'استعد ليوم مليء بالمرح والاكتشاف والتعلم في متحف الأطفال الأردني.'
+                  : 'Get ready for a day full of fun, discovery and learning at the Children’s Museum Jordan.'}</p>
+
+                <div class="plan-actions">
+                  <a class="btn primary" href="#book">
+                    ${e(t('nav_book'))}
+                  </a>
+
+                  <a class="btn ghost" href="${M.maps}"
+                     target="_blank" rel="noopener">
+                    ${U().icon('map')}
+                    ${e(t('directions'))}
+                  </a>
+                </div>
+              </div>
+
+              <div class="plan-hero-image">
+                ${U().media('exhibits', 'Museum', 'fill')}
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="plan-section">
+          <div class="wrap">
+
+            <span class="plan-kicker">CMJ ✳</span>
+
+            <h2>${e(t('hours_title'))}</h2>
+
+            <div class="plan-hours-grid">
+
+              ${M.hours.map((h, i) => `
+                <article class="plan-hours-card plan-color-${i}">
+
+                  <div class="plan-icon">
+                    ${U().icon('clock')}
+                  </div>
+
+                  <h3>${e(t(h.k))}</h3>
+
+                  ${h.range ? `
+                    <p class="plan-range" dir="ltr">
+                      ${e(h.range)}
+                    </p>
+                  ` : ''}
+
+                  <dl class="plan-hours-list">
+                    ${h.rows.map(r => `
+                      <div class="plan-hours-row">
+                        <dt>${e(t(r[0]))}</dt>
+                        <dd dir="ltr">
+                          ${r[1] === 'closed'
+                            ? e(t('closed'))
+                            : e(r[1])}
+                        </dd>
+                      </div>
+                    `).join('')}
+                  </dl>
+
+                </article>
+              `).join('')}
+
+            </div>
+
+            <div class="plan-note">
+              ${U().icon('info')}
+
+              <span>
+                ${e(t('hours_note'))}
+                <a href="${M.visitPage}"
+                   target="_blank" rel="noopener">
+                  cmj.jo
+                </a>
+              </span>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="plan-section plan-guidelines">
+          <div class="wrap">
+
+            <span class="plan-kicker">CMJ ✳</span>
+
+            <h2>${e(t('rules_title'))}</h2>
+
+            <div class="plan-rules-grid">
+
+              ${SQ.rules.map((r, i) => `
+                <article class="plan-rule">
+
+                  <div class="plan-rule-number">
+                    ${String(i + 1).padStart(2, '0')}
+                  </div>
+
+                  <div class="plan-rule-content">
+                    ${U().icon('shield')}
+                    <p>${e(ar() ? r[1] : r[0])}</p>
+                  </div>
+
+                </article>
+              `).join('')}
+
+            </div>
+
+          </div>
+        </section>
+
+        <section class="plan-section">
+          <div class="wrap">
+
+            <div class="plan-location">
+
+              <div class="plan-location-copy">
+
+                <span class="plan-kicker">CMJ ✳</span>
+
+                <h2>${ar() ? 'كيف تصل إلينا؟' : 'Find Your Way'}</h2>
+
+                <div class="plan-location-item">
+                  <div class="plan-icon">
+                    ${U().icon('map')}
+                  </div>
+
+                  <div>
+                    <b>${e(t('address'))}</b>
+                    <p>${e(ar() ? M.address_ar : M.address_en)}</p>
+                  </div>
+                </div>
+
+                <div class="plan-location-item">
+                  <div class="plan-icon">
+                    ${U().icon('phone')}
+                  </div>
+
+                  <div>
+                    <b>${e(t('phone'))}</b>
+                    <p dir="ltr">
+                      <a href="${M.phoneHref}">
+                        ${e(M.phone)}
+                      </a>
+                    </p>
+                  </div>
+                </div>
+
+                <a class="btn primary" href="${M.maps}"
+                   target="_blank" rel="noopener">
+                  ${e(t('directions'))}
+                </a>
+
+              </div>
+
+              <div class="plan-location-art">
+                <span>✳</span>
+                <div class="plan-map-icon">
+                  ${U().icon('map')}
+                </div>
+                <h3>${ar() ? 'عمّان، الأردن' : 'Amman, Jordan'}</h3>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        <section class="plan-section plan-last-section">
+          <div class="wrap">
+
+            <div class="plan-cta">
+
+              <div>
+                <span class="plan-kicker">CMJ ✳</span>
+
+                <h2>${ar()
+                  ? 'جاهزون للمغامرة؟'
+                  : 'Ready for an Adventure?'}</h2>
+
+                <p>${ar()
+                  ? 'ابدأ رحلتك في عالم من الاكتشاف والمرح.'
+                  : 'Start your journey into a world of discovery and fun.'}</p>
+              </div>
+
+              <a class="btn primary" href="#book">
+                ${e(t('nav_book'))}
+              </a>
+
+            </div>
+
+          </div>
+        </section>
+
+      </div>`
+    };
+  };
   V.tickets = () => {
     const rows = [['t_members', null], ['t_resident', 3.5], ['t_nonresident', 5], ['t_infant', null], ['t_groups', 3], ['t_schools', 3]];
     return {

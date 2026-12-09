@@ -963,3 +963,476 @@ html[dir="rtl"] .cmj-exhibitions .ex-hero-photo {
     transform: translateY(-6px);
     box-shadow: 0 18px 35px #24324726;
 }
+
+
+/* CMJ Q - Plan Your Visit Page */
+
+.cmj-plan {
+    background: #fffdf8;
+    overflow: hidden;
+}
+
+.cmj-plan .plan-hero {
+    padding: calc(var(--nav-h, 72px) + 45px) 0 30px;
+}
+
+.cmj-plan .plan-hero-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 460px;
+    background: #b9ddf5;
+    border-radius: 36px;
+    overflow: hidden;
+}
+
+.cmj-plan .plan-hero-copy {
+    padding: clamp(30px, 5vw, 70px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.cmj-plan .plan-kicker {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #2f6e9e;
+    margin-bottom: 16px;
+}
+
+.cmj-plan h1 {
+    font-size: clamp(42px, 6vw, 82px);
+    line-height: 1.05;
+    letter-spacing: -3px;
+    margin: 0 0 24px;
+    color: #243247;
+}
+
+.cmj-plan h2 {
+    font-size: clamp(30px, 4vw, 50px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin: 0 0 30px;
+}
+
+.cmj-plan .plan-hero-copy p {
+    font-size: 17px;
+    line-height: 1.9;
+    max-width: 470px;
+    margin-bottom: 30px;
+}
+
+.cmj-plan .plan-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cmj-plan .plan-hero-image {
+    position: relative;
+    min-height: 350px;
+    overflow: hidden;
+    border-radius: 45% 0 0 45%;
+}
+
+.cmj-plan .plan-hero-image .media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.cmj-plan .plan-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cmj-plan .plan-section {
+    padding: clamp(40px, 6vw, 85px) 0;
+}
+
+.cmj-plan .plan-hours-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.cmj-plan .plan-hours-card {
+    padding: 26px;
+    border-radius: 26px;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.cmj-plan .plan-hours-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px #24324718;
+}
+
+.cmj-plan .plan-color-0 {
+    background: #b9ddf5;
+}
+
+.cmj-plan .plan-color-1 {
+    background: #ffda76;
+}
+
+.cmj-plan .plan-color-2 {
+    background: #bce5d0;
+}
+
+.cmj-plan .plan-color-3 {
+    background: #ffb5a7;
+}
+
+.cmj-plan .plan-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: #ffffff80;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.cmj-plan .plan-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.cmj-plan .plan-hours-card h3 {
+    font-size: 22px;
+    margin: 20px 0 10px;
+}
+
+.cmj-plan .plan-range {
+    font-size: 13px;
+    opacity: .8;
+    text-align: start;
+}
+
+.cmj-plan .plan-hours-list {
+    margin-top: 20px;
+}
+
+.cmj-plan .plan-hours-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px 0;
+    border-bottom: 1px solid #24324720;
+    font-size: 13px;
+}
+
+.cmj-plan .plan-hours-row:last-child {
+    border-bottom: 0;
+}
+
+.cmj-plan .plan-hours-row dd {
+    margin: 0;
+    font-weight: 800;
+}
+
+.cmj-plan .plan-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    background: #f4efe6;
+    border-radius: 16px;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.cmj-plan .plan-note svg {
+    flex-shrink: 0;
+}
+
+.cmj-plan .plan-note a {
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+.cmj-plan .plan-guidelines {
+    background: #f7f1e7;
+}
+
+.cmj-plan .plan-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.cmj-plan .plan-rule {
+    position: relative;
+    padding: 28px;
+    min-height: 180px;
+    background: #fff;
+    border-radius: 24px;
+    border: 1px solid #ece4d8;
+    overflow: hidden;
+    transition: transform .3s;
+}
+
+.cmj-plan .plan-rule:hover {
+    transform: translateY(-5px);
+}
+
+.cmj-plan .plan-rule-number {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 18px;
+    font-size: 68px;
+    font-weight: 900;
+    color: #f0e9dd;
+    line-height: 1;
+}
+
+.cmj-plan .plan-rule-content {
+    position: relative;
+    z-index: 1;
+}
+
+.cmj-plan .plan-rule-content svg {
+    width: 30px;
+    height: 30px;
+    color: #2c7a57;
+    margin-bottom: 15px;
+}
+
+.cmj-plan .plan-rule-content p {
+    line-height: 1.8;
+    font-weight: 600;
+    margin: 0;
+}
+
+.cmj-plan .plan-location {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #fff;
+    border: 1px solid #ece4d8;
+    border-radius: 32px;
+    overflow: hidden;
+}
+
+.cmj-plan .plan-location-copy {
+    padding: clamp(25px, 4vw, 55px);
+}
+
+.cmj-plan .plan-location-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.cmj-plan .plan-location-item .plan-icon {
+    background: #e6f3fb;
+    color: #2f6e9e;
+}
+
+.cmj-plan .plan-location-item p {
+    margin: 5px 0 0;
+    line-height: 1.7;
+    text-align: start;
+}
+
+.cmj-plan .plan-location-art {
+    position: relative;
+    background: #bce5d0;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.cmj-plan .plan-location-art > span {
+    position: absolute;
+    font-size: 400px;
+    color: #ffffff35;
+    line-height: 1;
+}
+
+.cmj-plan .plan-map-icon {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    background: #fff9f0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 15px 40px #24324715;
+}
+
+.cmj-plan .plan-map-icon svg {
+    width: 65px;
+    height: 65px;
+    color: #2c7a57;
+}
+
+.cmj-plan .plan-location-art h3 {
+    position: relative;
+    font-size: 26px;
+    margin-top: 25px;
+}
+
+.cmj-plan .plan-last-section {
+    padding-top: 0;
+}
+
+.cmj-plan .plan-cta {
+    background: #243247;
+    color: #fff;
+    padding: clamp(30px, 5vw, 65px);
+    border-radius: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.cmj-plan .plan-cta .plan-kicker {
+    color: #ffda76;
+}
+
+.cmj-plan .plan-cta h2 {
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.cmj-plan .plan-cta p {
+    color: #ffffffb5;
+    margin: 0;
+}
+
+.cmj-plan .plan-cta .btn {
+    background: #ffda76;
+    color: #243247;
+    border-color: #ffda76;
+}
+
+html[dir="rtl"] .cmj-plan .plan-hero-image {
+    border-radius: 0 45% 45% 0;
+}
+
+html[lang="ar"] .cmj-plan h1,
+html[lang="ar"] .cmj-plan h2,
+html[lang="ar"] .cmj-plan .plan-kicker {
+    letter-spacing: 0;
+    line-height: 1.4;
+}
+
+@media (max-width: 1100px) {
+    .cmj-plan .plan-hours-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .cmj-plan .plan-hero-panel,
+    .cmj-plan .plan-location {
+        grid-template-columns: 1fr;
+    }
+
+    .cmj-plan .plan-hero-image,
+    html[dir="rtl"] .cmj-plan .plan-hero-image {
+        min-height: 260px;
+        border-radius: 24px;
+    }
+
+    .cmj-plan .plan-rules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cmj-plan .plan-location-art {
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cmj-plan .plan-hours-grid,
+    .cmj-plan .plan-rules-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cmj-plan .plan-rule {
+        min-height: 145px;
+    }
+
+    .cmj-plan .plan-cta .btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cmj-plan * {
+        transition: none !important;
+    }
+}
+
+
+/* CMJ Q - Opening Hours Alignment Fix */
+
+.cmj-plan .plan-hours-grid {
+    align-items: start;
+    gap: 18px;
+}
+
+.cmj-plan .plan-hours-card {
+    padding: 24px;
+    min-height: 290px;
+    height: auto;
+}
+
+.cmj-plan .plan-hours-card h3 {
+    font-size: 21px;
+    margin: 16px 0 8px;
+}
+
+.cmj-plan .plan-range {
+    margin: 0;
+    font-size: 13px;
+}
+
+.cmj-plan .plan-hours-list {
+    margin: 18px 0 0;
+}
+
+.cmj-plan .plan-hours-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 10px 0;
+}
+
+.cmj-plan .plan-hours-row dt {
+    font-size: 13px;
+}
+
+.cmj-plan .plan-hours-row dd {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.cmj-plan .plan-hours-card:hover {
+    transform: none;
+}
+
+.cmj-plan .plan-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+}
+
+@media (max-width: 480px) {
+    .cmj-plan .plan-hours-card {
+        min-height: auto;
+    }
+}
