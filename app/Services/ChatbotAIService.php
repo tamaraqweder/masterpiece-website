@@ -71,6 +71,109 @@ class ChatbotAIService
 
             'booking_url' => '/visitor/booking',
 
+            'system_information' => [
+                'CMJ Q is a graduation project, not the official museum booking system.',
+                'Booking availability and ticket prices come from the CMJ Q database.',
+                'For real museum tickets, use https://cmjportal.com/',
+            ],
+
+            'opening_hours' => [
+                'timezone' => 'Asia/Amman',
+
+                'winter' => [
+                    'period' => 'September 1 to May 31',
+                    'Sunday, Monday, Wednesday' => '09:00 - 17:00',
+                    'Tuesday' => 'Closed',
+                    'Thursday to Saturday' => '10:00 - 18:00',
+                ],
+
+                'summer' => [
+                    'period' => 'June 1 to August 31',
+                    'daily' => '10:00 - 19:00',
+                ],
+
+                'ramadan' => '09:30 - 15:30 daily',
+
+                'open_day' => 'First Saturday, 10:15 - 17:30',
+
+                'note' => 'Opening hours may change. Check the official website before visiting.',
+            ],
+
+            'exhibitions' => [
+                'Air and Flight',
+                'Math',
+                'Electricity and Magnets',
+                'Stars and Space',
+                'Light and Optics',
+                'Tech & Communications',
+                'Fitness',
+                'Machines',
+                'The Human Body',
+                'Ancient Times',
+                'Water & Energy',
+                'Express Yourself',
+                'Biodiversity in Jordan',
+                'Construction',
+                'Garage',
+                'The Police Station',
+                'The Bank',
+                'The Supermarket',
+                'Once Upon a Shape',
+                'The Tinkering Studio',
+                'Climbing',
+                'Library',
+                'The Secret Garden',
+                'The Art Studio',
+                'Tiny Tots Space',
+            ],
+
+            'visit_rules' => [
+                'Children must be accompanied by a parent or authorised adult at all times.',
+                'Running in exhibit halls is not allowed.',
+                'Food and drinks are allowed only in designated areas.',
+                'Smoking is prohibited everywhere, including outdoor areas.',
+                'Respect other visitors and take care of the exhibits.',
+                'Avoid bringing personal belongings; the museum is not responsible for lost items.',
+            ],
+
+            'faq' => [
+                [
+                    'question' => 'Do I need to book in advance?',
+                    'answer' => 'CMJ Q allows visitors to reserve a time slot in advance. Real museum tickets are available through the official ticket portal.',
+                ],
+                [
+                    'question' => 'Does one booking cover my whole family?',
+                    'answer' => 'Yes. One booking number and one QR code cover the whole group. Capacity is counted per visitor.',
+                ],
+                [
+                    'question' => 'When is the museum closed?',
+                    'answer' => 'The museum is closed on Tuesdays during winter. Opening hours may change.',
+                ],
+                [
+                    'question' => 'Do children under one need a ticket?',
+                    'answer' => 'Admission is free, but children under one still count toward slot capacity.',
+                ],
+                [
+                    'question' => 'What happens to passport points?',
+                    'answer' => 'Points accumulate and are not spent. Rewards unlock automatically at the required milestones.',
+                ],
+                [
+                    'question' => 'Is CMJ Q the official booking system?',
+                    'answer' => 'No. CMJ Q is a graduation project. Real tickets are available through official museum channels.',
+                ],
+            ],
+
+            'contact' => [
+                'phone' => '+962 6 541 1479',
+                'address' => 'King Abdullah II St, C208, Amman, Jordan',
+                'website' => 'https://cmj.jo/',
+                'visit_page' => 'https://cmj.jo/visit-us/',
+                'official_tickets' => 'https://cmjportal.com/',
+                'facebook' => 'https://www.facebook.com/ChildrensMuseumJO/',
+                'instagram' => 'https://www.instagram.com/childrenmuseum/',
+                'youtube' => 'https://www.youtube.com/childrensmuseumjo',
+            ],
+
             'programs' => [
                 'Families and schools',
                 'Outreach',
@@ -151,6 +254,21 @@ class ChatbotAIService
 
             If information is unavailable, explain that politely
             and refer visitors to the official museum website.
+
+            Distinguish CMJ Q project bookings from official museum tickets.
+
+            Museum opening hours are in Asia/Amman local time.
+
+            Database slot times use the timezone supplied
+            in the database context. Clearly label that timezone.
+            Do not assume database times are Jordan local times.
+
+            Do not claim that opening hours are verified live.
+
+            Do not invent exhibition descriptions or activities
+            that are not included in the supplied information.
+
+            Format ticket prices naturally, for example 3.5 JOD.
 
             Keep answers clear, friendly and concise.
         ";
