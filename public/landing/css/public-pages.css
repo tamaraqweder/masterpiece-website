@@ -1436,3 +1436,356 @@ html[lang="ar"] .cmj-plan .plan-kicker {
         min-height: auto;
     }
 }
+
+
+/* CMJ Q - Dynamic Tickets Page */
+
+.cmj-tickets {
+    background: #fffdf8;
+    overflow: hidden;
+}
+
+.cmj-tickets .tickets-hero {
+    padding: calc(var(--nav-h, 72px) + 45px) 0 30px;
+}
+
+.cmj-tickets .tickets-hero-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #ffda76;
+    border-radius: 36px;
+    min-height: 420px;
+    overflow: hidden;
+}
+
+.cmj-tickets .tickets-hero-copy {
+    padding: clamp(30px, 5vw, 65px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.cmj-tickets .tickets-kicker {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #2f6e9e;
+    margin-bottom: 16px;
+}
+
+.cmj-tickets h1 {
+    font-size: clamp(40px, 5.5vw, 78px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    color: #243247;
+    margin: 0 0 24px;
+}
+
+.cmj-tickets h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    margin: 0 0 16px;
+}
+
+.cmj-tickets .tickets-hero-copy p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.cmj-tickets .tickets-hero-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 340px;
+    overflow: hidden;
+    background: #f6c85e;
+}
+
+.cmj-tickets .tickets-decoration {
+    position: absolute;
+    font-size: 450px;
+    color: #ffffff35;
+    line-height: 1;
+}
+
+.cmj-tickets .tickets-sample {
+    position: relative;
+    width: 75%;
+    max-width: 340px;
+    padding: 32px;
+    border-radius: 22px;
+    background: #243247;
+    color: white;
+    transform: rotate(-9deg);
+    box-shadow: 0 24px 45px #24324740;
+    transition: transform .35s ease;
+}
+
+.cmj-tickets .tickets-sample:hover {
+    transform: rotate(0);
+}
+
+.cmj-tickets .tickets-sample > span {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #ffda76;
+}
+
+.cmj-tickets .tickets-sample h2 {
+    color: white;
+    font-size: 35px;
+    margin: 20px 0 10px;
+}
+
+.cmj-tickets .tickets-sample p {
+    font-size: 13px;
+    color: #ffffffb5;
+}
+
+.cmj-tickets .tickets-barcode {
+    height: 45px;
+    margin-top: 30px;
+    background: repeating-linear-gradient(
+        90deg,
+        white 0px,
+        white 3px,
+        transparent 3px,
+        transparent 6px,
+        white 6px,
+        white 8px,
+        transparent 8px,
+        transparent 13px
+    );
+}
+
+.cmj-tickets .tickets-section {
+    padding: clamp(40px, 6vw, 85px) 0;
+}
+
+.cmj-tickets .tickets-section-lead {
+    color: #66707f;
+    margin-bottom: 32px;
+}
+
+.cmj-tickets .tickets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.cmj-tickets .ticket-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border-radius: 26px;
+    color: #243247;
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.cmj-tickets .ticket-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 35px #24324720;
+}
+
+.cmj-tickets .ticket-color-0 {
+    background: #bce5d0;
+}
+
+.cmj-tickets .ticket-color-1 {
+    background: #b9ddf5;
+}
+
+.cmj-tickets .ticket-color-2 {
+    background: #ffda76;
+}
+
+.cmj-tickets .ticket-color-3 {
+    background: #ffb5a7;
+}
+
+.cmj-tickets .ticket-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cmj-tickets .ticket-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    background: #ffffff85;
+    border-radius: 16px;
+}
+
+.cmj-tickets .ticket-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.cmj-tickets .ticket-free-label {
+    padding: 7px 14px;
+    background: #243247;
+    color: white;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.cmj-tickets .ticket-card h3 {
+    font-size: 24px;
+    margin: 22px 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.cmj-tickets .ticket-description {
+    font-size: 14px;
+    line-height: 1.8;
+    flex: 1;
+    margin-bottom: 24px;
+    overflow-wrap: anywhere;
+}
+
+.cmj-tickets .ticket-divider {
+    position: relative;
+    border-top: 2px dashed #24324735;
+    margin: 12px -28px 24px;
+}
+
+.cmj-tickets .ticket-divider::before,
+.cmj-tickets .ticket-divider::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: #fffdf8;
+    border-radius: 50%;
+    top: -13px;
+}
+
+.cmj-tickets .ticket-divider::before {
+    left: -12px;
+}
+
+.cmj-tickets .ticket-divider::after {
+    right: -12px;
+}
+
+.cmj-tickets .ticket-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.cmj-tickets .ticket-price strong {
+    font-size: 42px;
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+.cmj-tickets .ticket-price span {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.cmj-tickets .ticket-book-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: #243247;
+    color: white;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cmj-tickets .ticket-book-btn:hover {
+    background: #3b506a;
+    color: white;
+}
+
+.cmj-tickets .tickets-bottom {
+    padding-top: 0;
+}
+
+.cmj-tickets .tickets-cta {
+    background: #243247;
+    color: white;
+    border-radius: 32px;
+    padding: clamp(28px, 5vw, 60px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.cmj-tickets .tickets-cta h2 {
+    color: white;
+}
+
+.cmj-tickets .tickets-cta .tickets-kicker {
+    color: #ffda76;
+}
+
+.cmj-tickets .tickets-cta p {
+    color: #ffffffb5;
+    margin: 0;
+}
+
+.cmj-tickets .tickets-cta .btn {
+    background: #ffda76;
+    color: #243247;
+    border-color: #ffda76;
+}
+
+html[dir="rtl"] .cmj-tickets h1,
+html[dir="rtl"] .cmj-tickets h2,
+html[dir="rtl"] .cmj-tickets .tickets-kicker {
+    letter-spacing: 0;
+    line-height: 1.4;
+}
+
+@media (max-width: 1000px) {
+    .cmj-tickets .tickets-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .cmj-tickets .tickets-hero-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .cmj-tickets .tickets-hero-art {
+        min-height: 280px;
+    }
+}
+
+@media (max-width: 500px) {
+    .cmj-tickets .tickets-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cmj-tickets .ticket-card {
+        padding: 24px;
+    }
+
+    .cmj-tickets .ticket-divider {
+        margin-inline: -24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cmj-tickets * {
+        transition: none !important;
+    }
+}

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Campaign;
+use App\Models\TicketType;
 
 class LandingController extends Controller
 {
@@ -22,6 +23,13 @@ class LandingController extends Controller
             ->latest()
             ->get();
 
-        return view('landing', compact('campaigns'));
+        $ticketTypes = TicketType::where('is_active', true)
+            ->orderBy('price')
+            ->get(['id', 'name', 'description', 'price']);
+
+        return view('landing', compact(
+            'campaigns',
+            'ticketTypes'
+        ));
     }
 }

@@ -24,6 +24,10 @@
 
   <script src="{{ asset('landing/js/vendor/qr-encoder.js') }}"></script>
   <script src="{{ asset('landing/js/config.js') }}"></script>
+
+  <script>
+      SQ.ticketTypes = {{ \Illuminate\Support\Js::from($ticketTypes) }};
+  </script>
   <script src="{{ asset('landing/js/i18n.js') }}"></script>
   <script src="{{ asset('landing/js/landing-data.js') }}"></script>
   <script src="{{ asset('landing/js/components.js') }}"></script>

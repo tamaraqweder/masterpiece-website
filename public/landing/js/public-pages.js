@@ -594,16 +594,148 @@
     };
   };
   V.tickets = () => {
-    const rows = [['t_members', null], ['t_resident', 3.5], ['t_nonresident', 5], ['t_infant', null], ['t_groups', 3], ['t_schools', 3]];
+    const tickets = SQ.ticketTypes || [];
+    const bookingUrl = '/visitor/booking';
+
     return {
-      html: `${head(t('tickets_title'), t('tickets_lead'))}
-      <section class="band"><div class="wrap"><div class="card"><div class="table-wrap"><table class="stack"><thead><tr><th>${e(t('nav_tickets'))}</th><th class="num">${e(t('amount'))}</th></tr></thead><tbody>
-        ${rows.map(r => `<tr><td data-l="${e(t('nav_tickets'))}">${e(t(r[0]))}</td><td class="num" data-l="${e(t('amount'))}"><b>${r[1] == null ? e(t('t_free')) : U().money(r[1])}</b> ${r[1] == null ? '' : `<small class="muted">${e(t('t_per'))}</small>`}</td></tr>`).join('')}
-      </tbody></table></div><p class="muted" style="margin-top:14px">${U().icon('info')} ${e(t('t_groups_note'))}</p></div>
-      <div class="notice warn" style="margin-top:20px">${U().icon('info')}<span>${e(t('s9_project'))} <a href="${SQ.config.museum.ticketsPortal}" target="_blank" rel="noopener">cmjportal.com</a></span></div></div></section>`,
+      html: `
+      <div class="cmj-tickets">
+
+        <section class="tickets-hero">
+          <div class="wrap">
+            <div class="tickets-hero-panel">
+
+              <div class="tickets-hero-copy">
+                <span class="tickets-kicker">CMJ ✳</span>
+
+                <h1>${ar()
+                  ? 'تذكرتك إلى عالم المرح'
+                  : 'Your Ticket to Adventure'}</h1>
+
+                <p>${ar()
+                  ? 'استمتع بتجربة مليئة بالاكتشاف والتعلم والمرح.'
+                  : 'Discover a world of learning, creativity and fun.'}</p>
+
+                <a class="btn primary" href="${bookingUrl}">
+                  ${e(t('nav_book'))}
+                </a>
+              </div>
+
+              <div class="tickets-hero-art">
+                <div class="tickets-decoration">✳</div>
+
+                <div class="tickets-sample">
+                  <span>CMJ Q</span>
+                  <h2>${ar() ? 'تذكرة دخول' : 'ADMIT ONE'}</h2>
+                  <p>Children's Museum Jordan</p>
+                  <div class="tickets-barcode" aria-hidden="true"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="tickets-section">
+          <div class="wrap">
+
+            <span class="tickets-kicker">CMJ ✳</span>
+
+            <h2>${ar() ? 'تذاكر الدخول' : 'Admission Tickets'}</h2>
+
+            <p class="tickets-section-lead">
+              ${ar()
+                ? 'اختر التذاكر المناسبة لزيارتك القادمة.'
+                : 'Explore the available tickets for your next visit.'}
+            </p>
+
+            <div class="tickets-grid">
+
+              ${tickets.length ? tickets.map((ticket, i) => {
+
+                const free = Number(ticket.price) === 0;
+
+                return `
+                  <article class="ticket-card ticket-color-${i % 4}">
+
+                    <div class="ticket-card-top">
+
+                      <div class="ticket-icon">
+                        ${U().icon(free ? 'star' : 'users')}
+                      </div>
+
+                      ${free ? `
+                        <span class="ticket-free-label">
+                          ${ar() ? 'مجاني' : 'FREE'}
+                        </span>
+                      ` : ''}
+
+                    </div>
+
+                    <h3>${e(ticket.name)}</h3>
+
+                    <p class="ticket-description">
+                      ${e(ticket.description || '')}
+                    </p>
+
+                    <div class="ticket-divider"></div>
+
+                    <div class="ticket-price">
+                      ${free ? `
+                        <strong>${ar() ? 'مجاني' : 'Free'}</strong>
+                      ` : `
+                        <strong dir="ltr">
+                          ${Number(ticket.price).toFixed(3).replace(/\.?0+$/, '')}
+                        </strong>
+                        <span>${ar() ? 'د.أ' : 'JOD'}</span>
+                      `}
+                    </div>
+
+                    <a class="ticket-book-btn" href="${bookingUrl}">
+                      ${ar() ? 'احجز زيارتك' : 'Book Your Visit'}
+                      <span>${ar() ? '←' : '→'}</span>
+                    </a>
+
+                  </article>
+                `;
+
+              }).join('') : U().empty(
+                ar()
+                  ? 'لا توجد تذاكر متاحة حالياً'
+                  : 'No tickets available at the moment'
+              )}
+
+            </div>
+          </div>
+        </section>
+
+        <section class="tickets-section tickets-bottom">
+          <div class="wrap">
+            <div class="tickets-cta">
+
+              <div>
+                <span class="tickets-kicker">CMJ ✳</span>
+
+                <h2>${ar()
+                  ? 'خطط ليومك معنا'
+                  : 'Make the Most of Your Visit'}</h2>
+
+                <p>${ar()
+                  ? 'تعرف على أوقات الدوام وتعليمات الزيارة.'
+                  : 'Explore opening hours and visitor guidelines.'}</p>
+              </div>
+
+              <a class="btn primary" href="#plan">
+                ${ar() ? 'خطط لزيارتك' : 'Plan Your Visit'}
+              </a>
+
+            </div>
+          </div>
+        </section>
+
+      </div>`
     };
   };
-
   V.faq = () => ({
     html: `${head(t('faq_title'))}<section class="band"><div class="wrap faq">${SQ.faq.map((f, i) => `<details class="card" ${i === 0 ? 'open' : ''}><summary><b>${e(ar() ? f[1] : f[0])}</b>${U().icon('plus')}</summary><p>${e(ar() ? f[3] : f[2])}</p></details>`).join('')}</div></section>`,
   });
