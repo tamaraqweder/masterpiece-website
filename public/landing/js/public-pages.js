@@ -11,17 +11,153 @@
   const V = SQ.views = SQ.views || {};
 
   V.about = () => ({
-    html: `${head(t('about_title'), t('about_lead'), t('brand_sub'))}
-    <section class="band"><div class="wrap grid g2" style="align-items:center">
-      <div class="card" style="padding:0;overflow:hidden">${U().media('exhibits', SQ.config.museum.name_en, '', {})}</div>
-      <div><p class="lead">${e(t('about_p2'))}</p>
-        <h3>${e(t('programs'))}</h3><div class="pill-list">${SQ.programs.map(p => `<span class="pill">${e(ar() ? p[1] : p[0])}</span>`).join('')}</div>
-        <p class="muted" style="margin-top:18px">${U().icon('globe')} <a href="${SQ.config.museum.website}" target="_blank" rel="noopener">${e(t('official_site'))}</a></p></div></div></section>
-    <section class="band" style="padding-top:0"><div class="wrap grid g3">
-      ${[['star', SQ.exhibitions.length + '', t('nav_exhibitions')], ['calendar', '2007', ar() ? 'سنة الافتتاح' : 'Opened'], ['map', ar() ? 'عمّان' : 'Amman', t('address')]].map(x => U().statCard(x[2], x[1], x[0])).join('')}
-    </div></section>`,
-  });
+    html: `
+    <div class="cmj-about">
 
+      <section class="about-hero">
+        <div class="wrap about-hero-grid">
+
+          <div class="about-intro">
+            <span class="about-kicker">
+              <span class="about-spark">✳</span>
+              ${e(t('brand_sub'))}
+            </span>
+
+            <h1>${ar()
+              ? 'عقول صغيرة.<br><em>اكتشافات كبيرة.</em>'
+              : 'Little minds.<br><em>Big discoveries.</em>'}
+            </h1>
+
+            <p>${e(t('about_lead'))}</p>
+
+            <a class="btn primary lg" href="#exhibitions">
+              ${e(t('nav_exhibitions'))}
+              ${U().icon('star')}
+            </a>
+          </div>
+
+          <div class="about-hero-art">
+            <span class="about-shape shape-one"></span>
+            <span class="about-shape shape-two"></span>
+
+            <div class="about-main-photo">
+              ${U().media('exhibits', SQ.config.museum.name_en, '', {})}
+            </div>
+
+            <div class="about-photo-label">
+              ${U().icon('star')}
+              <span>${ar() ? 'نتعلم من خلال اللعب' : 'Learning through play'}</span>
+            </div>
+
+            <span class="about-decoration">✳</span>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="about-numbers">
+        <div class="wrap about-number-grid">
+
+          <article class="about-number sky">
+            ${U().icon('star')}
+            <strong>${SQ.exhibitions.length}</strong>
+            <span>${e(t('nav_exhibitions'))}</span>
+          </article>
+
+          <article class="about-number sun">
+            ${U().icon('calendar')}
+            <strong>2007</strong>
+            <span>${ar() ? 'سنة الافتتاح' : 'Year opened'}</span>
+          </article>
+
+          <article class="about-number mint">
+            ${U().icon('map')}
+            <strong>${ar() ? 'عمّان' : 'Amman'}</strong>
+            <span>${ar() ? 'الأردن' : 'Jordan'}</span>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="about-story">
+        <div class="wrap about-story-grid">
+
+          <div class="about-story-photo">
+            ${U().media('outdoor', ar() ? 'منطقة اللعب الخارجية' : 'Outdoor Play Area', '', {})}
+          </div>
+
+          <div class="about-story-text">
+            <span class="about-kicker">
+              ${ar() ? 'قصتنا' : 'Our story'}
+            </span>
+
+            <h2>${e(t('about_title'))}</h2>
+
+            <p>${e(t('about_p2'))}</p>
+
+            <a class="btn ghost" href="${SQ.config.museum.website}"
+               target="_blank" rel="noopener">
+              ${U().icon('globe')}
+              ${e(t('official_site'))}
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="about-programs">
+        <div class="wrap">
+
+          <div class="about-section-title">
+            <span class="about-kicker">✳ CMJ</span>
+            <h2>${e(t('programs'))}</h2>
+          </div>
+
+          <div class="about-program-grid">
+
+            ${SQ.programs.map((p, i) => `
+              <article class="about-program-card">
+                <span class="program-number">
+                  ${String(i + 1).padStart(2, '0')}
+                </span>
+
+                <div class="program-icon">
+                  ${U().icon(['heart','globe','book','cpu','star','map','shapes','sun'][i % 8])}
+                </div>
+
+                <h3>${e(ar() ? p[1] : p[0])}</h3>
+              </article>
+            `).join('')}
+
+          </div>
+        </div>
+      </section>
+
+      <section class="about-mobile">
+        <div class="wrap about-mobile-grid">
+
+          <div class="about-mobile-text">
+            <span class="about-kicker">CMJ ✳</span>
+
+            <h2>${ar()
+              ? 'متحف الأطفال المتنقل'
+              : 'Mobile Children’s Museum'}
+            </h2>
+
+            <a class="btn primary" href="#plan">
+              ${e(t('plan_title'))}
+            </a>
+          </div>
+
+          <div class="about-mobile-photo">
+            ${U().media('mobile', ar() ? 'متحف الأطفال المتنقل' : 'Mobile Children’s Museum', '', {})}
+          </div>
+
+        </div>
+      </section>
+
+    </div>`
+  });
   V.exhibitions = () => {
     const cats = Object.keys(SQ.galleryCats);
     return {
