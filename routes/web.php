@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\RewardController;
 use App\Http\Controllers\Admin\CampaignController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\CampaignLinkController;
 use App\Http\Controllers\Visitor\HomeController as VisitorHomeController;
 use App\Http\Controllers\Visitor\BookingController as VisitorBookingController;
@@ -34,6 +35,13 @@ use App\Http\Controllers\Staff\QueueController;
 use App\Http\Controllers\Staff\BookingController as StaffBookingController;
 use App\Http\Controllers\Staff\RewardController as StaffRewardController;
 use App\Http\Controllers\Staff\ProfileController as StaffProfileController;
+
+// AI Chatbot
+
+Route::post('/chatbot/chat', [ChatbotController::class, 'chat'])
+    ->middleware('throttle:10,1')
+    ->name('chatbot.chat');
+
 // Landing Page
 
 Route::get('/museum', [LandingController::class, 'index'])
