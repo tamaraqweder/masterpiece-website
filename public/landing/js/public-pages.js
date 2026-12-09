@@ -121,9 +121,22 @@
                   ${String(i + 1).padStart(2, '0')}
                 </span>
 
-                <div class="program-icon">
-                  ${U().icon(['heart','globe','book','cpu','star','map','shapes','sun'][i % 8])}
-                </div>
+                <div class="program-photo">
+    <img
+        src="/landing/images/programs/${[
+            'families.jpg',
+            'outreach.jpg',
+            'academy.jpg',
+            'online.png',
+            'birthdays.jpg',
+            'mobile.jpg',
+            'consultancy.jpg',
+            'children-month.png'
+        ][i]}"
+        alt="${e(ar() ? p[1] : p[0])}"
+        loading="lazy"
+    >
+</div>
 
                 <h3>${e(ar() ? p[1] : p[0])}</h3>
               </article>
