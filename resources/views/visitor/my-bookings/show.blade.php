@@ -432,22 +432,37 @@
     @endif
 
 
-    <!-- Continue Payment -->
+    <!-- Payment deadline notice -->
+@if($booking->status === 'pending'
+    && $booking->payment_expires_at
+    && $booking->payment_expires_at->gt(now())
+    && !$booking->payments->contains('status', 'paid'))
 
-    @if($booking->status === 'pending'
-        && $booking->payment_expires_at
-        && $booking->payment_expires_at->gte(now()->addMinutes(31)))
+    <div class="payment-deadline-notice"
+         style="margin: 15px 0; padding: 14px; border-radius: 8px; background: #fff4df; color: #76521b; line-height: 1.7;"
+         data-en="Please complete your payment within 45 minutes of booking. If the deadline expires without payment, your booking will be automatically cancelled and the reserved seats will become available again."
+         data-ar="يرجى إتمام الدفع خلال 45 دقيقة من وقت الحجز. إذا انتهت المهلة دون إتمام الدفع، سيتم إلغاء الحجز تلقائياً وإتاحة المقاعد لزوار آخرين.">
+        Please complete your payment within 45 minutes of booking.
+        If the deadline expires without payment, your booking will be automatically cancelled and the reserved seats will become available again.
+    </div>
+@endif
 
-        <a href="{{ route('visitor.booking.checkout', $booking->id) }}"
-           class="booking-btn"
-           data-en="Continue Payment"
-           data-ar="متابعة الدفع">
+<!-- Pay Now -->
+@if($booking->status === 'pending'
+    && $booking->payments->contains('status', 'pending')
+    && $booking->payment_expires_at
+    && $booking->payment_expires_at->gt(now()))
 
-            Continue Payment
+    <a href="{{ route('visitor.booking.checkout', $booking->id) }}"
+       class="booking-btn"
+       data-en="Pay Now"
+       data-ar="ادفع الآن">
 
-        </a>
+        Pay Now
 
-    @endif
+    </a>
+
+@endif
 
 
     <!-- Cancel Booking -->

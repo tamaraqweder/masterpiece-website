@@ -9,6 +9,7 @@ use App\Http\Controllers\StripeWebhookController;
 use Illuminate\Support\Facades\DB;
 use Stripe\StripeClient;
 use App\Services\NotificationService;
+
 class ExpirePendingBookings extends Command
 {
     protected $signature = 'app:expire-pending-bookings';
@@ -22,11 +23,8 @@ class ExpirePendingBookings extends Command
             ->get();
 
         foreach ($bookings as $booking) {
-
             try {
-
                 DB::transaction(function () use ($booking) {
-
                     TimeSlot::where('id', $booking->time_slot_id)
                         ->lockForUpdate()
                         ->firstOrFail();
@@ -36,6 +34,7 @@ class ExpirePendingBookings extends Command
 
                     if (
                         $booking->status !== 'pending' ||
+                        !$booking->payment_expires_at ||
                         !$booking->payment_expires_at->isPast()
                     ) {
                         return;
@@ -43,30 +42,17 @@ class ExpirePendingBookings extends Command
 
                     $payment = $booking->payments()->first();
 
-
-                    // 1. No payment attempt
-
+                    // No payment record: safe to cancel.
                     if (!$payment) {
-
                         $this->cancelBooking($booking);
-
                         return;
                     }
 
-
-                    // 2. Already paid
-
+                    // Never cancel a paid booking.
                     if ($payment->status === 'paid') {
-
-                        $this->warn(
-                            'Paid booking requires checking: ' . $booking->id
-                        );
-
+                        $this->warn('Paid booking skipped: ' . $booking->id);
                         return;
                     }
-
-
-                    // 3. Check Stripe sessions
 
                     $stripe = new StripeClient(
                         config('services.stripe.secret')
@@ -83,7 +69,6 @@ class ExpirePendingBookings extends Command
                     $allExpired = true;
 
                     foreach ($sessions->autoPagingIterator() as $session) {
-
                         if (
                             ($session->metadata->booking_id ?? null)
                             != $booking->id
@@ -93,77 +78,66 @@ class ExpirePendingBookings extends Command
 
                         $found = true;
 
-
-                        // Successful payment
-
+                        // A successful payment must be confirmed, not cancelled.
                         if ($session->payment_status === 'paid') {
-
                             app(StripeWebhookController::class)
                                 ->confirmPayment($session);
 
                             return;
                         }
 
+                        // Only expire an open, unpaid Checkout Session.
+                        if (
+                            $session->status === 'open' &&
+                            $session->payment_status === 'unpaid'
+                        ) {
+                            $stripe->checkout->sessions->expire(
+                                $session->id
+                            );
 
-                        // Check session status
+                            $session = $stripe->checkout->sessions->retrieve(
+                                $session->id
+                            );
+                        }
 
+                        // Every matching session must be confirmed expired
+                        // and unpaid before cancelling the booking.
                         if (
                             $session->status !== 'expired' ||
                             $session->payment_status !== 'unpaid'
                         ) {
-
                             $allExpired = false;
                         }
                     }
 
-
-                    // 4. No session found
-
-                   if (!$found) {
-
-    if ($payment->status === 'failed') {
-
-        $this->cancelBooking($booking);
-
-        return;
-    }
-
-    $this->warn(
-        'No Stripe session found. Review payment: '
-        . $booking->id
-    );
-
-    return;
-}
-
-                    // 5. Expired unpaid session
+                    // No matching Stripe session is not proof of non-payment.
+                    if (!$found) {
+                        $this->warn(
+                            'No Stripe session found; booking kept for review: '
+                            . $booking->id
+                        );
+                        return;
+                    }
 
                     if ($allExpired) {
-
                         $payment->update([
                             'status' => 'cancelled',
                         ]);
 
                         $this->cancelBooking($booking);
-
                         return;
                     }
 
-
-                    // 6. Unknown payment state
-
                     $this->warn(
-                        'Payment requires checking: ' . $booking->id
+                        'Payment state is uncertain; booking kept: '
+                        . $booking->id
                     );
-
                 });
-
-            } catch (\Exception $e) {
-
+            } catch (\Throwable $e) {
                 report($e);
 
                 $this->error(
-                    'Could not check booking: ' . $booking->id
+                    'Could not safely expire booking: ' . $booking->id
                 );
             }
         }
@@ -173,29 +147,22 @@ class ExpirePendingBookings extends Command
         return self::SUCCESS;
     }
 
+    private function cancelBooking($booking)
+    {
+        $booking->update([
+            'status' => 'cancelled',
+            'cancellation_time' => now(),
+        ]);
 
-    // Cancel unpaid booking
+        app(NotificationService::class)->send(
+            $booking->user_id,
+            'Booking Cancelled',
+            'Your booking has been cancelled because the payment time expired. Booking number: '
+                . $booking->booking_number,
+            'booking',
+            $booking->id
+        );
 
-   private function cancelBooking($booking)
-{
-    $booking->update([
-        'status' => 'cancelled',
-        'cancellation_time' => now(),
-    ]);
-
-    // Send Notification
-
-    app(NotificationService::class)->send(
-        $booking->user_id,
-        'Booking Cancelled',
-        'Your booking has been cancelled because the payment time expired. Booking number: '
-        . $booking->booking_number,
-        'booking',
-        $booking->id
-    );
-
-    $this->info(
-        'Booking cancelled: ' . $booking->id
-    );
-}
+        $this->info('Booking cancelled: ' . $booking->id);
+    }
 }

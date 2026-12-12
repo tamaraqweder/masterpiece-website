@@ -54,13 +54,17 @@ class BookingController extends Controller
     private function getRemainingCapacity($slot)
     {
         $bookedVisitors = Booking::where('time_slot_id', $slot->id)
-            ->whereIn('status', [
-                'pending',
-                'confirmed',
-                'waiting',
-                'inside',
-                'completed'
-            ])
+            ->where(function ($query) {
+                $query->whereIn('status', [
+                    'confirmed',
+                    'waiting',
+                    'inside',
+                    'completed'
+                ])->orWhere(function ($pending) {
+                    $pending->where('status', 'pending')
+                        ->where('payment_expires_at', '>', now());
+                });
+            })
             ->sum('visitor_count');
 
         return max(0, $slot->capacity - $bookedVisitors);
@@ -298,7 +302,6 @@ public function store(Request $request)
             // Validate payment expiration
 
             if (
-                $booking->payment_expires_at->lt(now()->addMinutes(31)) ||
                 $booking->payment_expires_at->gt(Carbon::parse($slot->start_at))
             ) {
 
@@ -355,7 +358,7 @@ public function store(Request $request)
 
                 return $stripe->checkout->sessions->create([
 
-                    'allowed_payment_method_types' => ['card'],
+                    'payment_method_types' => ['card'],
 
                     'line_items' => [
                         [
@@ -375,8 +378,6 @@ public function store(Request $request)
 
                     'mode' => 'payment',
 
-                    'expires_at' => $booking
-                        ->payment_expires_at->timestamp,
 
                     'metadata' => [
                         'booking_id' => $booking->id,
