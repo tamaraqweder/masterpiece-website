@@ -112,8 +112,8 @@
         <div class="veil" id="veil"></div><div class="bloom" id="bloom"></div>
       </div>
       <div class="caps">
-        <div class="cap" id="cap-a"><p class="eyebrow">${e(ar ? M.name_ar : M.name_en)}</p><h1>${e(t('f_a'))}</h1>${echo('Every adventure begins with a visit.', 'كل مغامرة تبدأ بزيارة')}</div>
-        ${cap('b', t('f_b'), `<span class="note">${e(t('s3_note'))}</span>`)}
+        <div class="cap" id="cap-a"><p class="eyebrow">${e(ar ? M.name_ar : M.name_en)}</p><h1>${e(t('f_a'))}</h1></div>
+        ${cap('b', t('f_b'), '')}
         ${cap('c', t('f_c'), e(t('st_flow')))}
         ${cap('d', t('f_d'), e(t('show_at_entrance')))}
         ${cap('e', t('f_e'), '')}
@@ -132,7 +132,7 @@
       <div class="film-ui"><nav class="film-progress" aria-label="${e(ch.join(' · '))}"><div class="fp-track"><i id="fp-fill"></i></div>
         <ol>${ch.map((c, i) => `<li><button data-chapter="${i}" style="--at:${CHAPTERS[i]}">${e(c)}</button></li>`).join('')}</ol></nav>
         <div class="rm-steps"><button class="btn ghost sm" data-step="-1">${ic('chevl', 'flip')}${e(t('prev'))}</button><button class="btn ghost sm" data-step="1">${e(t('next'))}${ic('chevr', 'flip')}</button></div></div>
-      <span class="film-tag">${e(t('concept'))} · ${e(t('demo'))}</span>
+      
       <div class="scroll-cue" id="scroll-cue" aria-hidden="true"><i></i><span>${e(t('scroll'))}</span></div>
     </div></section>
 

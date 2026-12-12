@@ -184,3 +184,220 @@ html[lang=ar] .cap h1, html[lang=ar] .cap h2 { letter-spacing: 0; line-height: 1
 .film-sound { position: absolute; z-index: 45; top: calc(var(--nav-h) + 26px); inset-inline-end: 190px; display: inline-flex; gap: 6px; align-items: center; padding: 8px 14px; border-radius: 999px; border: 0; background: rgb(255 255 255 / .9); font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; min-height: 36px }
 .film-sound .ic { width: 16px; height: 16px } .film-sound.on { background: var(--ink); color: #fff } .film.rm .film-sound { display: none }
 @media (max-width: 760px) { .film-sound { top: calc(var(--nav-h) + 12px); inset-inline-end: auto; inset-inline-start: 16px; padding: 8px 10px } .film-sound span { display: none } }
+
+
+/* Waiting scene layout fix */
+
+.stage:has(#cap-b[style*="visibility: visible"]) .caps {
+    top: calc(var(--nav-h) + 100px);
+    width: min(460px, 48%);
+}
+
+#cap-b h2 {
+    font-size: clamp(28px, 3.4vw, 48px);
+    line-height: 1.25;
+    font-weight: 600;
+    text-wrap: balance;
+}
+
+html[lang="ar"] #cap-b h2 {
+    font-size: clamp(28px, 3.4vw, 48px);
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+
+.stage:has(#cap-b[style*="visibility: visible"]) .clock {
+    left: auto;
+    right: 6%;
+    top: calc(var(--nav-h) + 100px);
+    transform: none;
+    padding: 12px 18px;
+    gap: 10px;
+}
+
+html[dir="rtl"] .stage:has(#cap-b[style*="visibility: visible"]) .clock {
+    right: auto;
+    left: 6%;
+}
+
+.stage:has(#cap-b[style*="visibility: visible"]) .mu-sign {
+    opacity: 0;
+}
+
+@media (max-width: 760px) {
+
+    .stage:has(#cap-b[style*="visibility: visible"]) .caps {
+        top: calc(var(--nav-h) + 70px);
+        inset-inline: 24px;
+        width: auto;
+    }
+
+    #cap-b h2,
+    html[lang="ar"] #cap-b h2 {
+        font-size: clamp(24px, 5vw, 32px);
+        text-align: center;
+    }
+
+    .stage:has(#cap-b[style*="visibility: visible"]) .clock,
+    html[dir="rtl"] .stage:has(#cap-b[style*="visibility: visible"]) .clock {
+        top: auto;
+        bottom: 70px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+    }
+}
+
+/* End waiting scene layout fix */
+
+
+/* Film captions readability fix */
+
+#stage .cap:not(#cap-a) h2 {
+    font-size: clamp(26px, 3vw, 44px);
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-wrap: balance;
+}
+
+#stage .cap:not(#cap-a) {
+    background: rgba(255, 249, 240, .96);
+    border-radius: 20px;
+    padding: 18px 22px;
+    box-shadow: 0 5px 20px rgba(36, 50, 71, .06);
+}
+
+#stage .cap:not(#cap-a) p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+#stage .caps {
+    z-index: 35;
+}
+
+@media (max-width: 760px) {
+    #stage .cap:not(#cap-a) h2 {
+        font-size: 25px;
+    }
+
+    #stage .cap:not(#cap-a) {
+        padding: 12px 16px;
+    }
+
+    #stage .cap:not(#cap-a) p {
+        font-size: 14px;
+    }
+}
+
+/* End film captions readability fix */
+
+
+/* QR scene spacing fix */
+
+#stage .caps {
+    z-index: 45;
+}
+
+#stage .cap:not(#cap-a) {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+
+#stage #cap-d h2 {
+    font-size: clamp(24px, 2.6vw, 36px);
+    line-height: 1.3;
+    margin-bottom: 8px;
+}
+
+#stage #cap-d p {
+    font-size: 15px;
+    margin-top: 0;
+}
+
+#stage .scan-card {
+    bottom: 29%;
+    width: 240px;
+    padding: 10px 12px;
+    gap: 6px;
+    font-size: 12px;
+}
+
+@media (max-width: 760px) {
+
+    #stage #cap-d h2 {
+        font-size: 25px;
+    }
+
+    #stage .scan-card {
+        bottom: 25%;
+        width: 210px;
+    }
+}
+
+/* End QR scene spacing fix */
+
+
+/* Phone size adjustment */
+
+#stage .phone {
+    scale: 0.85;
+    transform-origin: center;
+}
+
+@media (max-width: 760px) {
+    #stage .phone {
+        scale: 0.9;
+    }
+}
+
+/* End phone size adjustment */
+
+
+/* Phone screen spacing fix */
+
+#stage .phone .ph-row .cap {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 5px;
+    opacity: 1;
+    transform: none;
+    padding: 0;
+    margin: 4px 0 0;
+    border-radius: 6px;
+    background: #e5ebe5;
+    box-shadow: none;
+    grid-column: 1 / -1;
+}
+
+#stage .phone .scr {
+    top: 116px;
+    gap: 10px;
+}
+
+#stage .phone .scr h4 {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+#stage .phone .scr[data-s="1"] .ph-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+#stage .phone .scr[data-s="1"] .ph-row small {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+#stage .phone .ph-app {
+    margin-bottom: 12px;
+}
+
+/* End phone screen spacing fix */

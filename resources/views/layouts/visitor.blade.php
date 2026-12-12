@@ -31,6 +31,7 @@
 
 <link rel="stylesheet" href="{{ asset('css/shared/popup.css') }}">
 <script src="{{ asset('js/shared/popup.js') }}"></script>
+<link rel="stylesheet" href="{{ asset('css/shared/chatbot.css') }}">
 </head>
 
 <body class="visitor-body">
@@ -53,6 +54,9 @@
 
     @stack('scripts')
 
+@include('components.chatbot')
+
+<script src="{{ asset('js/shared/chatbot.js') }}"></script>
 </body>
 
 </html>
