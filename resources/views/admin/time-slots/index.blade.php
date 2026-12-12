@@ -35,7 +35,54 @@
 
         <div class="slots-panel">
 
-            <h3 id="formTitle">Add Time Slot</h3>
+                    <div class="slots-panel">
+            <h3>Generate Time Slots</h3>
+            <p>Select working days and museum opening hours.</p>
+
+            <form method="POST" action="{{ route('admin.time-slots.generate') }}" class="slots-form">
+                @csrf
+
+                <div class="slot-field">
+                    <label>Start Date</label>
+                    <input type="date" name="date_from" value="{{ old('date_from', now()->toDateString()) }}" required>
+                </div>
+
+                <div class="slot-field">
+                    <label>End Date</label>
+                    <input type="date" name="date_to" value="{{ old('date_to', now()->addMonth()->toDateString()) }}" required>
+                </div>
+
+                <div class="slot-field">
+                    <label>Opening Time</label>
+                    <input type="time" name="opening_time" value="{{ old('opening_time', '09:00') }}" required>
+                </div>
+
+                <div class="slot-field">
+                    <label>Closing Time</label>
+                    <input type="time" name="closing_time" value="{{ old('closing_time', '17:00') }}" required>
+                </div>
+
+                <div class="slot-field">
+                    <label>Capacity per Slot</label>
+                    <input type="number" name="capacity" min="1" value="{{ old('capacity', 30) }}" required>
+                </div>
+
+                <div class="slot-field">
+                    <label>Working Days</label>
+                    @foreach([0 => 'Sunday', 1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday'] as $day => $dayName)
+                        <label>
+                            <input type="checkbox" name="days[]" value="{{ $day }}" @checked(in_array($day, old('days', [0, 1, 2, 3, 4])))>
+                            {{ $dayName }}
+                        </label>
+                    @endforeach
+                </div>
+
+                <div class="slot-form-actions">
+                    <button type="submit" class="apply-btn">Generate Time Slots</button>
+                </div>
+            </form>
+        </div>
+<h3 id="formTitle">Add Time Slot</h3>
 
             <form id="slotForm"
                   class="slots-form"

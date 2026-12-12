@@ -70,6 +70,88 @@ class TimeSlotController extends Controller
         ];
     }
 
+    public function generate(Request $request)
+    {
+        $validated = $request->validate([
+            'date_from' => 'required|date_format:Y-m-d',
+            'date_to' => 'required|date_format:Y-m-d|after_or_equal:date_from',
+            'days' => 'required|array|min:1',
+            'days.*' => 'required|integer|between:0,6|distinct',
+            'opening_time' => 'required|date_format:H:i',
+            'closing_time' => 'required|date_format:H:i',
+            'capacity' => 'required|integer|min:1',
+        ]);
+
+        $from = \Carbon\Carbon::parse($validated['date_from']);
+        $to = \Carbon\Carbon::parse($validated['date_to']);
+
+        if ($from->diffInDays($to) > 365) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'date_to' => 'The selected period cannot exceed one year.',
+            ]);
+        }
+
+        $opening = \Carbon\Carbon::parse($validated['date_from'].' '.$validated['opening_time']);
+        $closing = \Carbon\Carbon::parse($validated['date_from'].' '.$validated['closing_time']);
+
+        $duration = $opening->diffInMinutes($closing);
+
+        if ($closing->lte($opening) || $duration % 60 !== 0) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'closing_time' => 'Closing time must be after opening time, with a whole number of hours.',
+            ]);
+        }
+
+        $created = 0;
+        $skipped = 0;
+
+        \Illuminate\Support\Facades\DB::transaction(function () use ($from, $to, $validated, &$created, &$skipped) {
+
+            for ($date = $from->copy(); $date->lte($to); $date->addDay()) {
+
+                if (!in_array($date->dayOfWeek, $validated['days'])) {
+                    continue;
+                }
+
+                $slotStart = \Carbon\Carbon::parse(
+                    $date->format('Y-m-d').' '.$validated['opening_time']
+                );
+
+                $dayClosing = \Carbon\Carbon::parse(
+                    $date->format('Y-m-d').' '.$validated['closing_time']
+                );
+
+                while ($slotStart->copy()->addHour()->lte($dayClosing)) {
+
+                    $slotEnd = $slotStart->copy()->addHour();
+
+                    $overlap = \App\Models\TimeSlot::where('start_at', '<', $slotEnd)
+                        ->where('end_at', '>', $slotStart)
+                        ->exists();
+
+                    if ($overlap) {
+                        $skipped++;
+                    } else {
+                        \App\Models\TimeSlot::create([
+                            'start_at' => $slotStart,
+                            'end_at' => $slotEnd,
+                            'capacity' => $validated['capacity'],
+                            'status' => 'available',
+                        ]);
+
+                        $created++;
+                    }
+
+                    $slotStart = $slotEnd;
+                }
+            }
+        });
+
+        return redirect()
+            ->route('admin.time-slots.index')
+            ->with('success', "Generated {$created} time slots. Skipped {$skipped} existing or overlapping slots.");
+    }
+
     public function store(Request $request)
     {
         TimeSlot::create($this->validateSlot($request));

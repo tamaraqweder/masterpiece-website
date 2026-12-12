@@ -175,6 +175,9 @@ Route::middleware(['auth', 'admin'])
         Route::post('/time-slots', [TimeSlotController::class, 'store'])
             ->name('time-slots.store');
 
+        Route::post('/time-slots/generate', [TimeSlotController::class, 'generate'])
+            ->name('time-slots.generate');
+
         Route::put('/time-slots/{id}', [TimeSlotController::class, 'update'])
             ->name('time-slots.update');
 
