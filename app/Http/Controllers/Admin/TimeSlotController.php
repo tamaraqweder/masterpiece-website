@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\TimeSlot;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class TimeSlotController extends Controller
 {
@@ -35,7 +36,7 @@ class TimeSlotController extends Controller
         ));
     }
 
-    private function validateSlot(Request $request)
+    private function validateSlot(Request $request, $ignoreId = null)
     {
         $validated = $request->validate([
             'slot_date' => 'required|date_format:Y-m-d',
@@ -45,9 +46,25 @@ class TimeSlotController extends Controller
             'status' => 'required|in:available,closed',
         ]);
 
+        $startAt = $validated['slot_date'].' '.$validated['start_time'].':00';
+        $endAt = $validated['slot_date'].' '.$validated['end_time'].':00';
+
+        $query = TimeSlot::where('start_at', '<', $endAt)
+            ->where('end_at', '>', $startAt);
+
+        if ($ignoreId) {
+            $query->where('id', '!=', $ignoreId);
+        }
+
+        if ($query->exists()) {
+            throw ValidationException::withMessages([
+                'start_time' => 'This time slot overlaps with an existing time slot.',
+            ]);
+        }
+
         return [
-            'start_at' => $validated['slot_date'].' '.$validated['start_time'].':00',
-            'end_at' => $validated['slot_date'].' '.$validated['end_time'].':00',
+            'start_at' => $startAt,
+            'end_at' => $endAt,
             'capacity' => $validated['capacity'],
             'status' => $validated['status'],
         ];
@@ -70,7 +87,7 @@ class TimeSlotController extends Controller
             return back()->with('error', 'This slot spans multiple dates and cannot be edited using this form.');
         }
 
-        $timeSlot->update($this->validateSlot($request));
+        $timeSlot->update($this->validateSlot($request, $id));
 
         return redirect()
             ->route('admin.time-slots.index')
