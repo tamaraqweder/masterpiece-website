@@ -4,7 +4,6 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\App;
 use Symfony\Component\HttpFoundation\Response;
 
 class SetLocale
@@ -14,12 +13,10 @@ class SetLocale
         $language = $request->cookie('visitor_language', 'en');
 
         if (!in_array($language, ['en', 'ar'], true)) {
-
             $language = 'en';
-
         }
 
-        App::setLocale($language);
+        app()->setLocale($language);
 
         return $next($request);
     }

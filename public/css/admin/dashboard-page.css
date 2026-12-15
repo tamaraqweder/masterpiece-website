@@ -660,3 +660,384 @@
         min-width: 0;
     }
 }
+
+
+/* =========================================
+   UI Refresh – Admin Dashboard
+   Tighter layout (less empty space), date filter moved into the
+   welcome banner row, compact KPI cards, subtle load animations.
+   Only loaded by admin/dashboard.
+========================================= */
+
+.nx-admin-dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+}
+
+.nx-admin-dashboard > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+/* Banner + date filter share the first row */
+
+.nx-admin-dashboard > .nx-page-header {
+    grid-row: 1;
+    padding: 20px 24px;
+    padding-inline-end: 300px;
+    background:
+        radial-gradient(circle at 92% 20%, #ffffff55 0 70px, transparent 71px),
+        #B9DDF5;
+    animation: nx-dash-rise .45s ease both;
+}
+
+html[dir="rtl"] .nx-admin-dashboard > .nx-page-header {
+    background:
+        radial-gradient(circle at 8% 20%, #ffffff55 0 70px, transparent 71px),
+        #B9DDF5;
+}
+
+.nx-admin-dashboard > .nx-page-header h1 {
+    font-size: 24px;
+}
+
+.nx-admin-dashboard > .museum-dashboard-filter {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: center;
+    z-index: 1;
+    margin-inline-end: 22px;
+    padding: 8px 8px 8px 14px;
+    background: #ffffffcc;
+    border-radius: 14px;
+}
+
+html[dir="rtl"] .nx-admin-dashboard > .museum-dashboard-filter {
+    padding: 8px 14px 8px 8px;
+}
+
+.nx-admin-dashboard > .museum-dashboard-filter select {
+    padding-block: 8px;
+}
+
+/* KPI cards: compact (3 per row, all 6 in one row on very wide screens) */
+
+.museum-kpi-grid {
+    gap: 12px;
+}
+
+@media (min-width: 1700px) {
+
+    .museum-kpi-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+.museum-kpi-card {
+    position: relative;
+    overflow: hidden;
+    gap: 12px;
+    min-height: 0;
+    padding: 14px 16px;
+    border-radius: 16px;
+    animation: nx-dash-rise .45s ease both;
+}
+
+.museum-kpi-card:nth-child(2) { animation-delay: .05s; }
+.museum-kpi-card:nth-child(3) { animation-delay: .10s; }
+.museum-kpi-card:nth-child(4) { animation-delay: .15s; }
+.museum-kpi-card:nth-child(5) { animation-delay: .20s; }
+.museum-kpi-card:nth-child(6) { animation-delay: .25s; }
+.museum-kpi-card:nth-child(n + 7) { animation-delay: .30s; }
+
+/* thin colour line at the bottom, picks up the card's icon colour */
+
+.museum-kpi-card::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+.museum-kpi-card:hover::after {
+    opacity: .35;
+}
+
+.museum-kpi-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    transition: transform .3s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.museum-kpi-card:hover .museum-kpi-icon {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.museum-kpi-value {
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Panels */
+
+.museum-charts-grid {
+    gap: 12px;
+}
+
+.museum-panel {
+    padding: 16px 18px;
+    border-radius: 18px;
+    animation: nx-dash-rise .5s ease .15s both;
+    transition: box-shadow .2s ease;
+}
+
+.museum-panel:hover {
+    box-shadow: var(--nx-shadow-2);
+}
+
+.museum-panel-header {
+    margin-bottom: 10px;
+}
+
+.museum-css-chart {
+    height: 210px;
+    padding-top: 26px;
+}
+
+.museum-chart-bar {
+    transform-origin: bottom;
+    animation: nx-bar-grow .7s cubic-bezier(.2, .8, .2, 1) .35s both;
+}
+
+.museum-bar-column:nth-child(2n) .museum-chart-bar { animation-delay: .42s; }
+.museum-bar-column:nth-child(3n) .museum-chart-bar { animation-delay: .49s; }
+
+.museum-bar-label {
+    min-height: 28px;
+    padding-top: 8px;
+}
+
+/* Completion ring fills up once */
+
+@property --completion {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 0%;
+}
+
+.museum-css-ring {
+    width: 170px;
+    margin: 10px auto;
+    animation: nx-ring-fill 1.1s cubic-bezier(.2, .8, .2, 1) .35s both;
+}
+
+/* Distribution bars slide in */
+
+.museum-progress-row {
+    margin-bottom: 12px;
+}
+
+.museum-progress-track > div {
+    transform-origin: left center;
+    animation: nx-track-grow .8s cubic-bezier(.2, .8, .2, 1) .35s both;
+}
+
+html[dir="rtl"] .museum-progress-track > div {
+    transform-origin: right center;
+}
+
+/* Recent bookings */
+
+.museum-bookings-heading {
+    margin-bottom: 12px;
+}
+
+.museum-bookings-filter {
+    margin-bottom: 14px;
+}
+
+.museum-bookings-panel .museum-table td {
+    padding-block: 10px;
+}
+
+.museum-bookings-panel .museum-table tbody tr td {
+    transition: background .15s ease;
+}
+
+/* Keyframes */
+
+@keyframes nx-dash-rise {
+    from {
+        opacity: 0;
+        translate: 0 8px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes nx-bar-grow {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}
+
+@keyframes nx-track-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes nx-ring-fill {
+    from { --completion: 0%; }
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+    .nx-admin-dashboard > .nx-page-header {
+        padding-inline-end: 24px;
+    }
+
+    .nx-admin-dashboard > .museum-dashboard-filter {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        justify-self: end;
+        margin: 0;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .museum-kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .museum-kpi-card {
+        padding: 12px;
+    }
+
+    .museum-kpi-icon {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nx-admin-dashboard *,
+    .nx-admin-dashboard > * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* =========================================
+   UI Refresh – Dashboard statistics animation (v2)
+   On load each statistic card: icon pops in, the number slides up
+   out of a soft blur, a light shimmer sweeps across once; the icons
+   then float gently. Switched off for reduced-motion users.
+========================================= */
+
+.museum-kpi-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .75) 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation: nx-kpi-shine 1.1s ease .55s both;
+}
+
+.museum-kpi-card:nth-child(2)::before { animation-delay: .62s; }
+.museum-kpi-card:nth-child(3)::before { animation-delay: .69s; }
+.museum-kpi-card:nth-child(4)::before { animation-delay: .76s; }
+.museum-kpi-card:nth-child(5)::before { animation-delay: .83s; }
+.museum-kpi-card:nth-child(6)::before { animation-delay: .90s; }
+
+.museum-kpi-icon {
+    animation:
+        nx-kpi-icon-in .6s cubic-bezier(.34, 1.56, .64, 1) .2s both,
+        nx-kpi-float 4s ease-in-out 1.2s infinite;
+}
+
+.museum-kpi-card:nth-child(2) .museum-kpi-icon { animation-delay: .25s, 1.5s; }
+.museum-kpi-card:nth-child(3) .museum-kpi-icon { animation-delay: .30s, 1.8s; }
+.museum-kpi-card:nth-child(4) .museum-kpi-icon { animation-delay: .35s, 2.1s; }
+.museum-kpi-card:nth-child(5) .museum-kpi-icon { animation-delay: .40s, 2.4s; }
+.museum-kpi-card:nth-child(6) .museum-kpi-icon { animation-delay: .45s, 2.7s; }
+
+.museum-kpi-label {
+    animation: nx-dash-rise .45s ease .3s both;
+}
+
+.museum-kpi-value {
+    animation: nx-kpi-value-in .7s cubic-bezier(.2, .8, .2, 1) .4s both;
+}
+
+.museum-kpi-card:nth-child(2) .museum-kpi-value { animation-delay: .46s; }
+.museum-kpi-card:nth-child(3) .museum-kpi-value { animation-delay: .52s; }
+.museum-kpi-card:nth-child(4) .museum-kpi-value { animation-delay: .58s; }
+.museum-kpi-card:nth-child(5) .museum-kpi-value { animation-delay: .64s; }
+.museum-kpi-card:nth-child(6) .museum-kpi-value { animation-delay: .70s; }
+
+.museum-kpi-card {
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.museum-kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--nx-shadow-2);
+}
+
+@keyframes nx-kpi-shine {
+    to { transform: translateX(120%); }
+}
+
+@keyframes nx-kpi-icon-in {
+    from {
+        opacity: 0;
+        scale: .4;
+        rotate: -25deg;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+        rotate: 0deg;
+    }
+}
+
+@keyframes nx-kpi-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -4px; }
+}
+
+@keyframes nx-kpi-value-in {
+    from {
+        opacity: 0;
+        translate: 0 12px;
+        filter: blur(6px);
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+        filter: blur(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .museum-kpi-card::before {
+        display: none;
+    }
+}

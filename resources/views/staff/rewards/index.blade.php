@@ -1,6 +1,7 @@
+
 @extends('layouts.staff')
 
-@section('title', 'Reward Redemption')
+@section('title', __('staff.reward_redemption'))
 
 @push('styles')
     <link rel="stylesheet"
@@ -13,26 +14,25 @@
 
     <div class="page-heading">
         <div>
-            <span class="eyebrow">STAFF PORTAL</span>
-            <h1>Reward Redemption</h1>
-            <p>Find an explorer and redeem their rewards.</p>
+            <span class="eyebrow">{{ __('staff.portal') }}</span>
+            <h1>{{ __('staff.reward_redemption') }}</h1>
+            <p>{{ __('staff.find_explorer') }}</p>
         </div>
     </div>
 
     @if(session('success'))
-    <div data-cmj-popup="success" hidden>
-        {{ session('success') }}
-    </div>
-@endif
+        <div data-cmj-popup="success" hidden>
+            {{ session('success') }}
+        </div>
+    @endif
 
     @if($errors->any())
-    <div data-cmj-popup="error" hidden>
-        @foreach($errors->all() as $error)
-            <p>{{ $error }}</p>
-        @endforeach
-    </div>
-@endif
-
+        <div data-cmj-popup="error" hidden>
+            @foreach($errors->all() as $error)
+                <p>{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
 
     {{-- Search --}}
 
@@ -40,9 +40,9 @@
 
         <div class="search-content">
 
-            <h2>Find a child</h2>
+            <h2>{{ __('staff.find_child') }}</h2>
 
-            <p>Search by child or parent name.</p>
+            <p>{{ __('staff.search_child_parent') }}</p>
 
             <form action="{{ route('staff.rewards.search') }}"
                   method="GET"
@@ -62,19 +62,20 @@
 
                     <input type="text"
                            name="search"
-                           aria-label="Child or parent name"
-                           placeholder="Enter child or parent name"
+                           aria-label="{{ __('staff.child_or_parent_name') }}"
+                           placeholder="{{ __('staff.enter_child_parent_name') }}"
                            value="{{ $search ?? '' }}"
                            required>
 
                 </div>
 
-                <button type="submit">Search</button>
+                <button type="submit">
+                    {{ __('staff.search') }}
+                </button>
 
             </form>
 
         </div>
-
 
         <div class="search-art">
 
@@ -135,20 +136,21 @@
 
     </section>
 
-
     @isset($children)
 
         <div class="results-heading">
 
             {{ $children->total() }}
-            {{ $children->total() === 1 ? 'child found' : 'children found' }}
+
+            {{ $children->total() === 1
+                ? __('staff.child_found')
+                : __('staff.children_found') }}
 
             <a href="{{ route('staff.rewards.index') }}">
-                Clear search
+                {{ __('staff.clear_search') }}
             </a>
 
         </div>
-
 
         @forelse($children as $child)
 
@@ -172,7 +174,6 @@
                     });
 
             @endphp
-
 
             <article class="explorer-panel">
 
@@ -203,27 +204,32 @@
                         <div>
 
                             <span class="passport-caption">
-                                ADVENTURE PASSPORT
+                                {{ __('staff.adventure_passport') }}
                                 #{{ str_pad($child->id, 3, '0', STR_PAD_LEFT) }}
                             </span>
 
                             <h2>{{ $child->name }}</h2>
 
                             <p>
-                                Parent: {{ $child->parent?->name ?? 'Unavailable' }}
-                                · Age: {{ $child->age }} years
+                                {{ __('staff.parent') }}:
+                                {{ $child->parent?->name ?? __('staff.unavailable') }}
+
+                                ·
+
+                                {{ __('staff.age') }}:
+                                {{ $child->age }}
+                                {{ __('staff.years') }}
                             </p>
 
                         </div>
 
                     </div>
 
-
                     <div class="passport-stats">
 
                         <div class="points-box">
 
-                            <span>Total Points</span>
+                            <span>{{ __('staff.total_points') }}</span>
 
                             <strong>{{ $child->total_points }}</strong>
 
@@ -231,7 +237,7 @@
 
                         <div class="level-box">
 
-                            <span>Current Level</span>
+                            <span>{{ __('staff.current_level') }}</span>
 
                             <strong>
                                 {{ str_pad($child->current_level, 2, '0', STR_PAD_LEFT) }}
@@ -243,22 +249,20 @@
 
                 </div>
 
-
                 {{-- Available Rewards --}}
 
                 <section class="reward-section">
 
                     <div class="reward-heading">
 
-                        <h2>Available Rewards</h2>
+                        <h2>{{ __('staff.available_rewards') }}</h2>
 
                         <span>
                             {{ $availableRewards->count() }}
-                            ready to redeem
+                            {{ __('staff.ready_to_redeem') }}
                         </span>
 
                     </div>
-
 
                     @forelse($availableRewards as $item)
 
@@ -291,11 +295,10 @@
 
                             </div>
 
-
                             <div class="voucher-info">
 
                                 <span class="reward-type">
-                                    PHYSICAL REWARD
+                                    {{ __('staff.physical_reward') }}
                                 </span>
 
                                 <h3>{{ $item->reward->name }}</h3>
@@ -305,17 +308,16 @@
                                 <span class="milestone">
 
                                     {{ $item->reward->required_points }}
-                                    Points Milestone
+                                    {{ __('staff.points_milestone') }}
 
                                 </span>
 
                             </div>
 
-
                             <form method="POST"
                                   action="{{ route('staff.rewards.receive', $item->id) }}"
                                   class="redeem-form"
-                                  data-cmj-confirm="Confirm that this reward has been handed over?">
+                                  data-cmj-confirm="{{ __('staff.confirm_reward_handover') }}">
 
                                 @csrf
                                 @method('PATCH')
@@ -327,7 +329,7 @@
                                 <button type="submit"
                                         class="redeem-button">
 
-                                    Redeem Reward
+                                    {{ __('staff.redeem_reward') }}
 
                                 </button>
 
@@ -338,13 +340,12 @@
                     @empty
 
                         <div class="reward-empty">
-                            No physical rewards available for redemption.
+                            {{ __('staff.no_physical_rewards') }}
                         </div>
 
                     @endforelse
 
                 </section>
-
 
                 {{-- Digital Achievements --}}
 
@@ -352,12 +353,11 @@
 
                     <div class="reward-heading">
 
-                        <h2>Digital Achievements</h2>
+                        <h2>{{ __('staff.digital_achievements') }}</h2>
 
-                        <span>Display only</span>
+                        <span>{{ __('staff.display_only') }}</span>
 
                     </div>
-
 
                     <div class="achievement-grid">
 
@@ -399,10 +399,12 @@
 
                                     <p>
                                         {{ $item->reward->required_points }}
-                                        Points Milestone
+                                        {{ __('staff.points_milestone') }}
                                     </p>
 
-                                    <span>Digital Achievement</span>
+                                    <span>
+                                        {{ __('staff.digital_achievement') }}
+                                    </span>
 
                                 </div>
 
@@ -411,7 +413,7 @@
                         @empty
 
                             <div class="reward-empty">
-                                No digital achievements yet.
+                                {{ __('staff.no_digital_achievements') }}
                             </div>
 
                         @endforelse
@@ -419,7 +421,6 @@
                     </div>
 
                 </section>
-
 
                 {{-- Redemption History --}}
 
@@ -429,14 +430,14 @@
 
                         <summary>
 
-                            Redemption History
+                            {{ __('staff.redemption_history') }}
 
                             <span>
-                                {{ $receivedRewards->count() }} received
+                                {{ $receivedRewards->count() }}
+                                {{ __('staff.received') }}
                             </span>
 
                         </summary>
-
 
                         <div class="history-list">
 
@@ -460,12 +461,12 @@
                                             {{ $item->reward->name }}
                                         </strong>
 
-                                        <p>Physical Reward</p>
+                                        <p>{{ __('staff.physical_reward') }}</p>
 
                                     </div>
 
                                     <span class="received-label">
-                                        Received
+                                        {{ __('staff.received') }}
                                     </span>
 
                                 </div>
@@ -473,7 +474,7 @@
                             @empty
 
                                 <p class="history-empty">
-                                    No previously received rewards.
+                                    {{ __('staff.no_received_rewards') }}
                                 </p>
 
                             @endforelse
@@ -490,14 +491,13 @@
 
             <div class="reward-welcome">
 
-                <h2>No children found</h2>
+                <h2>{{ __('staff.no_children_found') }}</h2>
 
-                <p>Try another child or parent name.</p>
+                <p>{{ __('staff.try_another_name') }}</p>
 
             </div>
 
         @endforelse
-
 
         <div class="pagination-container">
 
@@ -519,11 +519,10 @@
 
             </svg>
 
-            <h2>Search for an explorer</h2>
+            <h2>{{ __('staff.search_for_explorer') }}</h2>
 
             <p>
-                Enter a child or parent name to view
-                their passport and available rewards.
+                {{ __('staff.passport_rewards_info') }}
             </p>
 
         </div>

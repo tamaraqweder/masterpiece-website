@@ -24,3 +24,689 @@
     margin: 0;
     cursor: pointer;
 }
+
+/* =========================================
+   UI Refresh – Adventure Passport (list) & View Passport
+   v2: calmer palette (site colours only), lighter cards,
+   illustrated covers on child passports (inline SVG), museum photos
+   on the create / AI cards, star shower
+   after a correct answer.
+
+   passport.css is loaded by both pages; page-specific rules use:
+   - list page:  h1[data-en="Adventure Passports"]
+   - view page:  h1[data-en$="Adventure Passport"]
+========================================= */
+
+/* Title: one accent colour */
+
+.passport-page > h1 {
+    display: inline-block;
+    padding-bottom: 2px;
+    background: linear-gradient(var(--sun), var(--sun)) bottom / 100% 6px no-repeat;
+}
+
+/* Shared card look: calm, light */
+
+.passport-page .booking-details {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow-soft);
+    animation: pp-rise .4s var(--ease) both;
+}
+
+.passport-page .btn.primary {
+    background: var(--sun);
+    color: var(--ink) !important;
+    border: 1.5px solid var(--ink);
+}
+
+.passport-page .btn.primary * {
+    color: var(--ink) !important;
+}
+
+.passport-page .btn.primary:not(:disabled):hover {
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+
+/* ---------- List page: create passport card with photo ---------- */
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) > .booking-details {
+    padding-inline-end: 290px;
+    background:
+        linear-gradient(90deg, var(--paper) calc(100% - 280px), #fffdf800 calc(100% - 150px)),
+        url("../../landing/images/exhibits/tiny-tots.jpg") right center / auto 100% no-repeat,
+        var(--paper);
+}
+
+html[dir="rtl"] .passport-page:has(> h1[data-en="Adventure Passports"]) > .booking-details {
+    background:
+        linear-gradient(-90deg, var(--paper) calc(100% - 280px), #fffdf800 calc(100% - 150px)),
+        url("../../landing/images/exhibits/tiny-tots.jpg") left center / auto 100% no-repeat,
+        var(--paper);
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) > .booking-details form {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    align-items: end;
+    gap: 12px;
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) > .booking-details form > div input {
+    margin-bottom: 0;
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) > .booking-details form > .btn {
+    margin: 0;
+    min-height: 44px;
+}
+
+
+/* ---------- List page: child passport cards ---------- */
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card {
+    --pp-photo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='400' height='160' fill='%2320354b'/%3E%3Cg fill='%23ffda76'%3E%3Ccircle cx='40' cy='30' r='2.5'/%3E%3Ccircle cx='95' cy='75' r='2'/%3E%3Ccircle cx='150' cy='22' r='3'/%3E%3Ccircle cx='210' cy='60' r='2'/%3E%3Ccircle cx='265' cy='18' r='2.5'/%3E%3Ccircle cx='330' cy='120' r='2'/%3E%3Ccircle cx='60' cy='125' r='2'/%3E%3Ccircle cx='370' cy='40' r='3'/%3E%3C/g%3E%3Cpath fill='%23ffda76' d='m120 110 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/%3E%3Ccircle cx='290' cy='85' r='38' fill='%23b9ddf5'/%3E%3Ccircle cx='278' cy='72' r='8' fill='%23dcefff'/%3E%3Ccircle cx='303' cy='98' r='6' fill='%23dcefff'/%3E%3Cellipse cx='290' cy='88' rx='62' ry='13' fill='none' stroke='%23ffb5a7' stroke-width='6' transform='rotate%28-14 290 88%29'/%3E%3C/svg%3E");
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: flex-start;
+    gap: 8px;
+    padding: 132px 16px 14px;
+    border: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    animation: pp-rise .4s var(--ease) both;
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card:nth-child(3n + 2) { --pp-photo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='400' height='160' fill='%23b9ddf5'/%3E%3Cg fill='%23fffdf8'%3E%3Cellipse cx='70' cy='50' rx='38' ry='14'/%3E%3Cellipse cx='95' cy='40' rx='24' ry='16'/%3E%3Cellipse cx='330' cy='110' rx='44' ry='15'/%3E%3Cellipse cx='355' cy='99' rx='26' ry='16'/%3E%3C/g%3E%3Cpath d='M220 30a32 32 0 0 1 32 32c0 22-22 38-32 50-10-12-32-28-32-50a32 32 0 0 1 32-32z' fill='%23ffb5a7'/%3E%3Cpath d='M220 30c-10 10-14 50 0 82 14-32 10-72 0-82z' fill='%23ffda76'/%3E%3Cpath d='M212 112h16M213 112l2 12M227 112l-2 12' stroke='%2320354b' stroke-width='2.5' fill='none'/%3E%3Crect x='212' y='124' width='16' height='11' rx='2' fill='%238a6100'/%3E%3C/svg%3E"); }
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card:nth-child(3n) { --pp-photo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='400' height='160' fill='%23fff0c4'/%3E%3Ccircle cx='320' cy='48' r='26' fill='%23ffda76'/%3E%3Cg stroke='%23ffda76' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M320 8v8M320 80v8M280 48h8M352 48h8M292 20l6 6M342 70l6 6M348 20l-6 6M298 70l-6 6'/%3E%3C/g%3E%3Cpath d='M0 120c60-45 120-45 190 0s140 35 210-10v50H0z' fill='%23b9ddf5'/%3E%3Cpath d='M0 140c80-30 150-25 230 5 60 20 120 10 170-15v30H0z' fill='%233f739c'/%3E%3Cpath fill='%23ffb5a7' d='m90 60 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/%3E%3C/svg%3E"); }
+
+/* photo cover */
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 112px;
+    background: var(--pp-photo) center / cover no-repeat, var(--sky-2);
+    transition: transform .5s var(--ease);
+}
+
+/* passport badge on the cover edge */
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card::after {
+    content: "";
+    position: absolute;
+    top: 88px;
+    inset-inline-end: 14px;
+    width: 46px;
+    height: 46px;
+    border: 3px solid var(--paper);
+    border-radius: 50%;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2320354b' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'/%3E%3C/svg%3E")
+        center / 24px no-repeat,
+        var(--sun);
+    box-shadow: var(--shadow-soft);
+    transition: transform .4s var(--spring);
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card:hover::before {
+    transform: scale(1.05);
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card:hover::after {
+    transform: rotate(20deg);
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card > h2 {
+    flex: 1 1 100%;
+    margin: 0;
+    padding-inline-end: 50px;
+    font-size: 20px;
+}
+
+/* only Level + Points stay visible; Age, Challenges and Rewards
+   are hidden visually (still in the page, and shown in View Passport) */
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card > p:has(> span:is([data-en="Age:"], [data-en="Challenges:"], [data-en="Rewards:"])) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card > p {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 4px 12px;
+    border-radius: 30px;
+    background: var(--sky-2);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card > p > span {
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card > p:has(> span[data-en="Total Points:"]) {
+    background: var(--sun-2);
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card > p:has(> span[data-en="Total Points:"])::before {
+    content: "★";
+    color: var(--sun-ink);
+}
+
+/* actions: one main button + quiet edit / delete */
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card > .btn {
+    flex: 1 1 auto;
+    margin: 6px 0 0;
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card > details {
+    margin: 6px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card > details[open] {
+    flex: 1 1 100%;
+    order: 5;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line-2);
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card > details > summary {
+    list-style: none;
+    padding: 8px 12px;
+    border-radius: 30px;
+    color: var(--ink);
+    font-size: 12px;
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card > details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card > details > summary:hover {
+    background: var(--cream);
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card > form {
+    margin: 6px 0 0;
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card > form .btn.danger {
+    margin: 0;
+    padding: 8px 12px;
+    min-height: 0;
+    background: transparent;
+    border-color: transparent;
+    color: var(--coral-ink);
+    font-size: 12px;
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > .ticket-card > form .btn.danger:hover {
+    background: var(--coral-2);
+    box-shadow: none;
+}
+
+.passport-page:has(> h1[data-en="Adventure Passports"]) .tickets-grid > p {
+    grid-column: 1 / -1;
+    padding: 24px;
+    text-align: center;
+    border: 1.5px dashed var(--line-2);
+    border-radius: 18px;
+    color: var(--muted);
+}
+
+
+/* ---------- View page: stats ---------- */
+
+.passport-page:has(> h1[data-en$="Adventure Passport"]) .metric-grid > .ticket-card {
+    text-align: center;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-soft);
+    animation: pp-rise .4s var(--ease) both;
+}
+
+.passport-page:has(> h1[data-en$="Adventure Passport"]) .metric-grid > .ticket-card h2 {
+    font-size: 30px;
+}
+
+.passport-page:has(> h1[data-en$="Adventure Passport"]) .metric-grid > .ticket-card:has(h3[data-en="Total Points"]) {
+    background: var(--sun-2);
+    border-color: var(--sun);
+}
+
+.passport-page:has(> h1[data-en$="Adventure Passport"]) .metric-grid > .ticket-card:has(h3[data-en="Total Points"]) h2::before {
+    content: "★ ";
+    color: var(--sun-ink);
+}
+
+/* ---------- View page: AI challenge card with photo ---------- */
+
+.passport-page:has(> h1[data-en$="Adventure Passport"]) > .booking-details:has(form select) {
+    padding-inline-end: 290px;
+    background:
+        linear-gradient(90deg, var(--paper) calc(100% - 280px), #fffdf800 calc(100% - 150px)),
+        url("../../landing/images/exhibits/stars-space.jpg") right center / auto 100% no-repeat,
+        var(--paper);
+}
+
+html[dir="rtl"] .passport-page:has(> h1[data-en$="Adventure Passport"]) > .booking-details:has(form select) {
+    background:
+        linear-gradient(-90deg, var(--paper) calc(100% - 280px), #fffdf800 calc(100% - 150px)),
+        url("../../landing/images/exhibits/stars-space.jpg") left center / auto 100% no-repeat,
+        var(--paper);
+}
+
+.passport-page:has(> h1[data-en$="Adventure Passport"]) > .booking-details:has(form select) form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.passport-page:has(> h1[data-en$="Adventure Passport"]) > .booking-details:has(form select) form label {
+    margin: 0;
+}
+
+.passport-page:has(> h1[data-en$="Adventure Passport"]) > .booking-details:has(form select) form select {
+    width: auto;
+    min-width: 150px;
+    margin: 0;
+    border-radius: 30px;
+}
+
+.passport-page:has(> h1[data-en$="Adventure Passport"]) > .booking-details:has(form select) form .btn {
+    margin: 0;
+}
+
+/* ---------- View page: question cards ---------- */
+
+.passport-page > .booking-details[dir="auto"] {
+    position: relative;
+    border-inline-start: 4px solid var(--sky);
+}
+
+/* category tag */
+
+.passport-page > .booking-details[dir="auto"] > p:first-child {
+    display: inline-block;
+    margin: 0 0 8px;
+    padding: 3px 12px;
+    border-radius: 30px;
+    background: var(--sky-2);
+    color: var(--sky-ink);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.passport-page > .booking-details[dir="auto"] > h3:not([data-en]) {
+    font-size: 19px;
+    line-height: 1.4;
+    margin-bottom: 14px;
+}
+
+/* answer options as bubbles */
+
+.passport-page .booking-details form:has(input[type=radio]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.passport-page .booking-details form:has(input[type=radio]) > button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin: 4px 0 0;
+}
+
+.passport-page .booking-details form > div:has(input[type=radio]) {
+    margin: 0;
+    padding: 0;
+    border: 1.5px solid var(--line-2);
+    border-radius: 30px;
+    background: var(--paper);
+    transition:
+        transform .25s var(--spring),
+        border-color .2s,
+        background .2s,
+        box-shadow .2s;
+}
+
+.passport-page .booking-details form > div:has(input[type=radio]) label {
+    gap: 10px;
+    padding: 11px 16px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.passport-page .booking-details form > div:has(input[type=radio]) input[type=radio] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--ink);
+}
+
+.passport-page .booking-details form > div:has(input[type=radio]):hover {
+    transform: translateY(-2px);
+    border-color: var(--sky-ink);
+    background: var(--sky-2);
+}
+
+.passport-page .booking-details form > div:has(input[type=radio]:checked) {
+    border-color: var(--ink);
+    background: var(--sun-2);
+    box-shadow: 3px 3px 0 var(--ink);
+    animation: pp-bubble .35s var(--spring);
+}
+
+/* answered */
+
+.passport-page > .booking-details[dir="auto"]:has(> h3.status-text) {
+    border-inline-start-color: var(--sun);
+}
+
+.passport-page > .booking-details[dir="auto"] > h3.status-text,
+.passport-page > .booking-details[dir="auto"] > h3[data-en="Good Try!"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 15px;
+}
+
+.passport-page > .booking-details[dir="auto"] > h3.status-text {
+    background: var(--sun-2);
+    color: var(--ink);
+}
+
+.passport-page > .booking-details[dir="auto"] > h3.status-text::before {
+    content: "★";
+    color: var(--sun-ink);
+}
+
+.passport-page > .booking-details[dir="auto"] > h3[data-en="Good Try!"] {
+    background: var(--sky-2);
+    color: var(--sky-ink);
+}
+
+.passport-page > .booking-details[dir="auto"] > p:has(> strong) {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+.passport-page > .booking-details[dir="auto"] > p:has(> strong[data-en="Correct Answer:"]) > span {
+    padding: 1px 8px;
+    border-radius: 8px;
+    background: var(--sun-2);
+    font-weight: 700;
+}
+
+.passport-page > .booking-details[dir="auto"] > p:has(> strong[data-en="Earned Points:"]) {
+    display: inline-flex;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 4px 12px;
+    border-radius: 30px;
+    background: var(--sun-2);
+    font-weight: 800;
+}
+
+/* ---------- View page: reward cards ---------- */
+
+.passport-page:has(> h1[data-en$="Adventure Passport"]) .tickets-grid:not(.metric-grid) > .ticket-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 50% 0, var(--sun-2) 0 85px, transparent 86px),
+        var(--paper);
+    animation: pp-rise .4s var(--ease) both;
+}
+
+.passport-page:has(> h1[data-en$="Adventure Passport"]) .tickets-grid:not(.metric-grid) > .ticket-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+}
+
+.passport-page:has(> h1[data-en$="Adventure Passport"]) .tickets-grid:not(.metric-grid) > .ticket-card > img {
+    max-width: 90px;
+    margin: 0 auto 6px;
+    transition: transform .35s var(--spring);
+}
+
+.passport-page:has(> h1[data-en$="Adventure Passport"]) .tickets-grid:not(.metric-grid) > .ticket-card:hover > img {
+    transform: rotate(-6deg) scale(1.08);
+}
+
+.passport-page:has(> h1[data-en$="Adventure Passport"]) .tickets-grid:not(.metric-grid) > .ticket-card > h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.passport-page:has(> h1[data-en$="Adventure Passport"]) .tickets-grid:not(.metric-grid) > .ticket-card > p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   Star shower after a correct answer
+   Plays only when:
+   1) the page was just reloaded with a success message
+      (the hidden [data-cmj-popup="success"] element exists), and
+   2) the newest challenge (first card under "Learning Challenges")
+      is answered correctly.
+   It runs once per page load and then disappears.
+========================================= */
+
+.passport-page:has(> [data-cmj-popup="success"]) > h2[data-en="Learning Challenges"] + .booking-details[dir="auto"]:has(> h3.status-text) {
+    animation: none;
+}
+
+.passport-page:has(> [data-cmj-popup="success"]) > h2[data-en="Learning Challenges"] + .booking-details[dir="auto"]:has(> h3.status-text)::before,
+.passport-page:has(> [data-cmj-popup="success"]) > h2[data-en="Learning Challenges"] + .booking-details[dir="auto"]:has(> h3.status-text)::after {
+    content: "";
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 9000;
+    pointer-events: none;
+    opacity: 0;
+    background-repeat: no-repeat;
+    animation: pp-star-fall 2.8s cubic-bezier(.3, .1, .6, 1) .25s 1 both;
+}
+
+.passport-page:has(> [data-cmj-popup="success"]) > h2[data-en="Learning Challenges"] + .booking-details[dir="auto"]:has(> h3.status-text)::before {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffda76' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffda76' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b9ddf5' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffda76' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffb5a7' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffda76' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b9ddf5' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E");
+    background-size: 34px, 24px, 28px, 40px, 22px, 30px, 20px;
+    background-position: 6% 4%, 22% 18%, 38% 0%, 55% 12%, 71% 3%, 86% 16%, 95% 6%;
+}
+
+.passport-page:has(> [data-cmj-popup="success"]) > h2[data-en="Learning Challenges"] + .booking-details[dir="auto"]:has(> h3.status-text)::after {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffda76' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffb5a7' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        radial-gradient(circle, var(--sun) 0 5px, transparent 6px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffda76' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        radial-gradient(circle, var(--sky) 0 5px, transparent 6px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b9ddf5' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        radial-gradient(circle, var(--coral) 0 4px, transparent 5px);
+    background-size: 26px, 32px, 12px, 22px, 12px, 36px, 10px;
+    background-position: 14% 10%, 30% 2%, 46% 20%, 63% 6%, 79% 22%, 90% 0%, 3% 24%;
+    animation-delay: .7s;
+    animation-duration: 3.2s;
+}
+
+/* third wave of stars (uses the category tag's pseudo-element) */
+
+.passport-page:has(> [data-cmj-popup="success"]) > h2[data-en="Learning Challenges"] + .booking-details[dir="auto"]:has(> h3.status-text) > p:first-child::after {
+    content: "";
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 9000;
+    pointer-events: none;
+    opacity: 0;
+    background-repeat: no-repeat;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffda76' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b9ddf5' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffda76' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffb5a7' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffda76' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b9ddf5' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffda76' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffda76' stroke='%2320354b' stroke-width='1.2' stroke-linejoin='round' d='m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E");
+    background-size: 30px, 22px, 38px, 24px, 20px, 34px, 26px, 22px;
+    background-position: 9% 14%, 26% 6%, 42% 26%, 58% 0%, 66% 18%, 77% 8%, 92% 24%, 50% 10%;
+    animation: pp-star-fall 3s cubic-bezier(.3, .1, .6, 1) 1.15s 1 both;
+}
+
+/* the "Correct Answer!" badge pops once at the same moment */
+
+.passport-page:has(> [data-cmj-popup="success"]) > h2[data-en="Learning Challenges"] + .booking-details[dir="auto"] > h3.status-text {
+    animation: pp-badge-pop .6s var(--spring) .2s both;
+}
+
+@keyframes pp-star-fall {
+    0% {
+        opacity: 0;
+        transform: translateY(-35vh) rotate(0deg);
+    }
+    10% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(95vh) rotate(25deg);
+    }
+}
+
+@keyframes pp-badge-pop {
+    0% { transform: scale(.6); }
+    60% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+@keyframes pp-rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes pp-bubble {
+    0% { transform: scale(.96); }
+    60% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+    .passport-page:has(> h1[data-en="Adventure Passports"]) > .booking-details,
+    .passport-page:has(> h1[data-en$="Adventure Passport"]) > .booking-details:has(form select) {
+        padding-inline-end: var(--card-pad);
+        padding-top: 130px;
+    }
+
+    .passport-page:has(> h1[data-en="Adventure Passports"]) > .booking-details {
+        background:
+            url("../../landing/images/exhibits/tiny-tots.jpg") center top / 100% 112px no-repeat,
+            var(--paper);
+    }
+
+    .passport-page:has(> h1[data-en$="Adventure Passport"]) > .booking-details:has(form select) {
+        background:
+            url("../../landing/images/exhibits/stars-space.jpg") center top / 100% 112px no-repeat,
+            var(--paper);
+    }
+
+    html[dir="rtl"] .passport-page:has(> h1[data-en="Adventure Passports"]) > .booking-details {
+        background:
+            url("../../landing/images/exhibits/tiny-tots.jpg") center top / 100% 112px no-repeat,
+            var(--paper);
+    }
+
+    html[dir="rtl"] .passport-page:has(> h1[data-en$="Adventure Passport"]) > .booking-details:has(form select) {
+        background:
+            url("../../landing/images/exhibits/stars-space.jpg") center top / 100% 112px no-repeat,
+            var(--paper);
+    }
+
+    .passport-page:has(> h1[data-en="Adventure Passports"]) > .booking-details form {
+        grid-template-columns: 1fr;
+    }
+
+    .passport-page .booking-details form:has(input[type=radio]) {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Reduced motion: no star shower, no entrance motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .passport-page .booking-details::before,
+    .passport-page .booking-details::after,
+    .passport-page .booking-details > p:first-child::after {
+        display: none;
+    }
+
+    .passport-page .booking-details,
+    .passport-page .ticket-card {
+        animation: none !important;
+    }
+}

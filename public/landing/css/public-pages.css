@@ -2549,3 +2549,489 @@ html[dir="rtl"] .cmj-contact .contact-hero-image {
     object-position: center;
 }
 
+
+
+/* =========================================================
+   UI Refresh – Public pages
+   About · Exhibitions · Plan your visit · Tickets · FAQ · Contact
+   1) Tighter spacing: smaller section paddings, hero heights,
+      title margins and card heights (no more large empty areas).
+   2) Animations: hero entrance, floating hero art, cards that
+      reveal while scrolling (modern browsers), hover lifts.
+   Spacing and motion only – layout, colours and content unchanged.
+   All motion is switched off for reduced-motion users.
+========================================================= */
+
+
+/* ---------- 1. Spacing ---------- */
+
+/* Heroes: less space under the navigation and inside the panel */
+
+.cmj-about .about-hero {
+    padding: calc(var(--nav-h) + 34px) 0 36px;
+}
+
+.cmj-about .about-hero-grid {
+    gap: 48px;
+}
+
+.cmj-about .about-intro p {
+    margin-bottom: 20px;
+}
+
+.cmj-about .about-main-photo {
+    height: 410px;
+}
+
+.cmj-exhibitions .ex-hero,
+.cmj-plan .plan-hero,
+.cmj-tickets .tickets-hero,
+.cmj-faq .faq-hero,
+.cmj-contact .contact-hero {
+    padding: calc(var(--nav-h, 72px) + 22px) 0 12px;
+}
+
+.cmj-exhibitions .ex-hero-panel { min-height: 390px; }
+.cmj-plan .plan-hero-panel { min-height: 370px; }
+.cmj-tickets .tickets-hero-panel { min-height: 340px; }
+.cmj-faq .faq-hero-panel { min-height: 340px; }
+.cmj-contact .contact-hero-panel { min-height: 340px; }
+
+.cmj-exhibitions .ex-hero-copy,
+.cmj-plan .plan-hero-copy,
+.cmj-tickets .tickets-hero-copy,
+.cmj-faq .faq-hero-copy,
+.cmj-contact .contact-hero-copy {
+    padding: clamp(24px, 3.6vw, 46px);
+}
+
+.cmj-plan .plan-hero-copy p {
+    margin-bottom: 20px;
+}
+
+.cmj-plan .plan-hero-image,
+.cmj-tickets .tickets-hero-art,
+.cmj-faq .faq-hero-art,
+.cmj-contact .contact-hero-image {
+    min-height: 280px;
+}
+
+/* Sections */
+
+.cmj-about .about-numbers {
+    padding: 8px 0 36px;
+}
+
+.cmj-about .about-story,
+.cmj-about .about-programs,
+.cmj-about .about-mobile {
+    padding: 48px 0;
+}
+
+.cmj-about .about-story-grid {
+    gap: 44px;
+}
+
+.cmj-about .about-mobile-grid {
+    gap: 40px;
+}
+
+.cmj-about .about-story-photo {
+    height: 330px;
+}
+
+.cmj-about .about-mobile-photo {
+    height: 290px;
+}
+
+.cmj-exhibitions .ex-discovery {
+    padding: 26px 0 44px;
+}
+
+.cmj-exhibitions .ex-facilities {
+    padding: 40px 0 48px;
+}
+
+.cmj-plan .plan-section,
+.cmj-tickets .tickets-section,
+.cmj-faq .faq-section,
+.cmj-contact .contact-section {
+    padding: clamp(26px, 3.4vw, 44px) 0;
+}
+
+/* Titles */
+
+.cmj-about .about-section-title,
+.cmj-exhibitions .ex-section-heading {
+    margin-bottom: 20px;
+}
+
+.cmj-plan h2,
+.cmj-faq h2 {
+    margin: 0 0 18px;
+}
+
+.cmj-tickets .tickets-section-lead {
+    margin-bottom: 20px;
+}
+
+/* Cards: no forced empty height */
+
+.cmj-about .about-program-card {
+    min-height: 175px;
+}
+
+.cmj-exhibitions .ex-facility {
+    min-height: 210px;
+}
+
+.cmj-plan .plan-rule {
+    min-height: 0;
+    padding: 22px;
+}
+
+.cmj-plan .plan-location-art {
+    min-height: 280px;
+}
+
+.cmj-contact .contact-card {
+    min-height: 0;
+    padding: 24px;
+}
+
+/* Call-to-action banners */
+
+.cmj-plan .plan-cta,
+.cmj-tickets .tickets-cta,
+.cmj-faq .faq-cta,
+.cmj-contact .contact-cta,
+.cmj-contact .contact-social-panel {
+    padding: clamp(22px, 3.2vw, 38px);
+}
+
+/* Responsive spacing */
+
+@media (max-width: 900px) {
+
+    .cmj-about .about-hero-grid,
+    .cmj-about .about-story-grid,
+    .cmj-about .about-mobile-grid {
+        gap: 26px;
+    }
+
+    .cmj-about .about-main-photo {
+        height: 340px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .cmj-about .about-hero {
+        padding: calc(var(--nav-h) + 22px) 0 26px;
+    }
+
+    .cmj-about .about-story,
+    .cmj-about .about-programs,
+    .cmj-about .about-mobile {
+        padding: 34px 0;
+    }
+
+    .cmj-about .about-main-photo {
+        height: 300px;
+    }
+
+    .cmj-about .about-story-photo,
+    .cmj-about .about-mobile-photo {
+        height: 240px;
+    }
+
+    .cmj-exhibitions .ex-hero-panel,
+    .cmj-plan .plan-hero-panel,
+    .cmj-tickets .tickets-hero-panel,
+    .cmj-faq .faq-hero-panel,
+    .cmj-contact .contact-hero-panel {
+        min-height: 0;
+    }
+
+    .cmj-plan .plan-hero-image,
+    .cmj-tickets .tickets-hero-art,
+    .cmj-faq .faq-hero-art,
+    .cmj-contact .contact-hero-image,
+    .cmj-plan .plan-location-art {
+        min-height: 190px;
+    }
+
+    .cmj-about .about-program-card {
+        min-height: 150px;
+    }
+
+    .cmj-exhibitions .ex-facility {
+        min-height: 180px;
+    }
+}
+
+
+/* ---------- 2. Animations ---------- */
+
+/* Hero panels: grow in, then their copy arrives line by line */
+
+.cmj-exhibitions .ex-hero-panel,
+.cmj-plan .plan-hero-panel,
+.cmj-tickets .tickets-hero-panel,
+.cmj-faq .faq-hero-panel,
+.cmj-contact .contact-hero-panel {
+    animation: pp-hero-in .7s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+:is(.ex-hero-copy, .plan-hero-copy, .tickets-hero-copy, .faq-hero-copy, .contact-hero-copy, .about-intro) > * {
+    animation: pp-up .6s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+:is(.ex-hero-copy, .plan-hero-copy, .tickets-hero-copy, .faq-hero-copy, .contact-hero-copy, .about-intro) > *:nth-child(1) { animation-delay: .15s; }
+:is(.ex-hero-copy, .plan-hero-copy, .tickets-hero-copy, .faq-hero-copy, .contact-hero-copy, .about-intro) > *:nth-child(2) { animation-delay: .25s; }
+:is(.ex-hero-copy, .plan-hero-copy, .tickets-hero-copy, .faq-hero-copy, .contact-hero-copy, .about-intro) > *:nth-child(3) { animation-delay: .35s; }
+:is(.ex-hero-copy, .plan-hero-copy, .tickets-hero-copy, .faq-hero-copy, .contact-hero-copy, .about-intro) > *:nth-child(4) { animation-delay: .45s; }
+:is(.ex-hero-copy, .plan-hero-copy, .tickets-hero-copy, .faq-hero-copy, .contact-hero-copy, .about-intro) > *:nth-child(n + 5) { animation-delay: .55s; }
+
+/* Hero art keeps moving gently */
+
+.cmj-tickets .tickets-sample {
+    animation: pp-swing 5s ease-in-out .8s infinite;
+}
+
+.cmj-faq .faq-bubble {
+    animation: pp-bob 4.5s ease-in-out infinite;
+}
+
+.cmj-faq .faq-bubble:nth-child(2) { animation-delay: -1.5s; animation-duration: 5.2s; }
+.cmj-faq .faq-bubble:nth-child(3) { animation-delay: -3s; animation-duration: 4s; }
+
+.cmj-plan .plan-map-icon {
+    animation: pp-bob 3.6s ease-in-out infinite;
+}
+
+.cmj-exhibitions .ex-hero-star {
+    animation: pp-twinkle 3s ease-in-out infinite;
+}
+
+.cmj-plan .plan-hero-image img,
+.cmj-contact .contact-hero-image img,
+.cmj-exhibitions .ex-hero-photo img {
+    animation: pp-zoom 1.4s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+/* Hover: cards lift, icons bounce */
+
+.cmj-about .about-program-card,
+.cmj-exhibitions .ex-facility,
+.cmj-plan .plan-hours-card,
+.cmj-plan .plan-rule,
+.cmj-tickets .ticket-card,
+.cmj-contact .contact-card {
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.cmj-about .about-program-card:hover,
+.cmj-exhibitions .ex-facility:hover,
+.cmj-plan .plan-hours-card:hover,
+.cmj-plan .plan-rule:hover,
+.cmj-tickets .ticket-card:hover,
+.cmj-contact .contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 34px rgba(31, 43, 61, .12);
+}
+
+:is(.plan-icon, .ticket-icon, .contact-icon, .ex-facility-icon, .plan-rule-number) {
+    transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+:is(.plan-hours-card, .ticket-card, .contact-card, .ex-facility, .plan-rule):hover :is(.plan-icon, .ticket-icon, .contact-icon, .ex-facility-icon, .plan-rule-number) {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+.cmj-contact .contact-socials a {
+    transition: transform .25s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.cmj-contact .contact-socials a:hover {
+    transform: translateY(-4px) rotate(-6deg);
+}
+
+/* CTA buttons: soft shine */
+
+:is(.plan-cta, .tickets-cta, .faq-cta, .contact-cta) .btn {
+    position: relative;
+    overflow: hidden;
+}
+
+:is(.plan-cta, .tickets-cta, .faq-cta, .contact-cta) .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation: pp-shine 3.8s ease-in-out 1.2s infinite;
+    pointer-events: none;
+}
+
+/* FAQ: answer slides open */
+
+.cmj-faq .faq-item[open] .faq-answer {
+    animation: pp-up .35s ease both;
+}
+
+/* Scroll reveal (Chrome / Edge; other browsers show content normally).
+   Uses the individual "translate" property so hover transforms still work. */
+
+@supports (animation-timeline: view()) {
+
+    .cmj-about .about-number,
+    .cmj-about .about-story-photo,
+    .cmj-about .about-story-text,
+    .cmj-about .about-section-title,
+    .cmj-about .about-program-card,
+    .cmj-about .about-mobile-text,
+    .cmj-about .about-mobile-photo,
+    .cmj-exhibitions .ex-section-heading,
+    .cmj-exhibitions .ex-gallery-card,
+    .cmj-exhibitions .ex-facility,
+    .cmj-plan .plan-section h2,
+    .cmj-plan .plan-hours-card,
+    .cmj-plan .plan-note,
+    .cmj-plan .plan-rule,
+    .cmj-plan .plan-location,
+    .cmj-plan .plan-cta,
+    .cmj-tickets .tickets-section h2,
+    .cmj-tickets .ticket-card,
+    .cmj-tickets .tickets-cta,
+    .cmj-faq .faq-section h2,
+    .cmj-faq .faq-item,
+    .cmj-faq .faq-cta,
+    .cmj-contact .contact-section h2,
+    .cmj-contact .contact-card,
+    .cmj-contact .contact-social-panel,
+    .cmj-contact .contact-cta {
+        animation: pp-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 75%;
+    }
+
+    /* small stagger inside grids */
+
+    .cmj-about .about-program-card:nth-child(4n + 2),
+    .cmj-exhibitions .ex-gallery-card:nth-child(3n + 2),
+    .cmj-exhibitions .ex-facility:nth-child(3n + 2),
+    .cmj-plan .plan-hours-card:nth-child(4n + 2),
+    .cmj-plan .plan-rule:nth-child(3n + 2),
+    .cmj-tickets .ticket-card:nth-child(3n + 2),
+    .cmj-contact .contact-card:nth-child(3n + 2) {
+        animation-range: entry 10% entry 85%;
+    }
+
+    .cmj-about .about-program-card:nth-child(4n + 3),
+    .cmj-exhibitions .ex-gallery-card:nth-child(3n),
+    .cmj-exhibitions .ex-facility:nth-child(3n),
+    .cmj-plan .plan-hours-card:nth-child(4n + 3),
+    .cmj-plan .plan-rule:nth-child(3n),
+    .cmj-tickets .ticket-card:nth-child(3n),
+    .cmj-contact .contact-card:nth-child(3n) {
+        animation-range: entry 20% entry 95%;
+    }
+
+    .cmj-about .about-program-card:nth-child(4n),
+    .cmj-plan .plan-hours-card:nth-child(4n) {
+        animation-range: entry 28% entry 100%;
+    }
+
+    /* the numbers strip pops a little */
+
+    .cmj-about .about-number {
+        animation-name: pp-pop;
+    }
+}
+
+/* Keyframes */
+
+@keyframes pp-hero-in {
+    from {
+        opacity: 0;
+        scale: .97;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes pp-up {
+    from {
+        opacity: 0;
+        translate: 0 14px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes pp-reveal {
+    from {
+        opacity: 0;
+        translate: 0 36px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes pp-pop {
+    from {
+        opacity: 0;
+        scale: .85;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes pp-swing {
+    0%, 100% { rotate: 0deg; translate: 0 0; }
+    50% { rotate: 3deg; translate: 0 -8px; }
+}
+
+@keyframes pp-bob {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+}
+
+@keyframes pp-twinkle {
+    0%, 100% { scale: 1; rotate: 0deg; opacity: 1; }
+    50% { scale: 1.25; rotate: 20deg; opacity: .8; }
+}
+
+@keyframes pp-zoom {
+    from { scale: 1.08; }
+    to { scale: 1; }
+}
+
+@keyframes pp-shine {
+    0%, 60% { transform: translateX(-120%); }
+    100% { transform: translateX(120%); }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cmj-about *,
+    .cmj-exhibitions *,
+    .cmj-plan *,
+    .cmj-tickets *,
+    .cmj-faq *,
+    .cmj-contact * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

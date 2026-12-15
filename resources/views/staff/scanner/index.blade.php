@@ -1,30 +1,25 @@
+
 @extends('layouts.staff')
 
-@section('title', 'QR Scanner')
+@section('title', __('staff.qr_scanner'))
 
 @push('styles')
-<link rel="stylesheet"
-      href="{{ asset('css/staff/scanner.css') }}">
+<link rel="stylesheet" href="{{ asset('css/staff/scanner.css') }}">
 @endpush
 
 @section('content')
 
 <div class="page-heading">
-
     <div>
-        <span class="eyebrow">STAFF PORTAL</span>
-        <h1>QR Scanner</h1>
-        <p>Scan visitor tickets and manage check-ins.</p>
+        <span class="eyebrow">{{ __('staff.portal') }}</span>
+        <h1>{{ __('staff.qr_scanner') }}</h1>
+        <p>{{ __('staff.scan_tickets') }}</p>
     </div>
 
     <div class="date-badge">
         {{ now()->format('l, d M Y') }}
     </div>
-
 </div>
-
-
-{{-- Messages --}}
 
 @if(session('success'))
     <div data-cmj-popup="success" hidden>
@@ -40,63 +35,44 @@
     </div>
 @endif
 
-
 <div class="scanner-grid">
 
     {{-- Camera --}}
 
     <section class="scanner-card">
-
         <div class="scanner-heading">
-
-            <span class="scanner-label">CAMERA SCANNER</span>
-
-            <h2>Scan QR Code</h2>
-
-            <p>Position the visitor's QR code in front of the camera.</p>
-
+            <span class="scanner-label">{{ __('staff.camera_scanner') }}</span>
+            <h2>{{ __('staff.scan_qr_code') }}</h2>
+            <p>{{ __('staff.position_qr') }}</p>
         </div>
 
         <div class="camera-area">
-
             <div id="qr-reader"></div>
-
         </div>
 
         <div class="scanner-actions">
-
-            <button type="button"
-                    id="start-camera"
-                    class="scanner-btn primary">
-                Open Camera
+            <button type="button" id="start-camera" class="scanner-btn primary">
+                {{ __('staff.open_camera') }}
             </button>
 
             <button type="button"
                     id="stop-camera"
                     class="scanner-btn secondary"
                     disabled>
-                Stop Camera
+                {{ __('staff.stop_camera') }}
             </button>
-
         </div>
 
         <p id="camera-message" role="status"></p>
-
     </section>
-
 
     {{-- Manual Verification --}}
 
     <section class="scanner-card">
-
         <div class="scanner-heading">
-
-            <span class="scanner-label">MANUAL SEARCH</span>
-
-            <h2>Verify Booking</h2>
-
-            <p>Search for a booking using its unique booking number.</p>
-
+            <span class="scanner-label">{{ __('staff.manual_search') }}</span>
+            <h2>{{ __('staff.verify_booking') }}</h2>
+            <p>{{ __('staff.search_booking_number') }}</p>
         </div>
 
         <form method="POST"
@@ -107,138 +83,99 @@
             @csrf
 
             <label for="code">
-                QR Code or Booking Number
+                {{ __('staff.qr_or_booking_number') }}
             </label>
 
             <input type="text"
                    id="code"
                    name="code"
                    value="{{ old('code') }}"
-                   placeholder="Enter booking number"
+                   placeholder="{{ __('staff.enter_booking_number') }}"
                    autocomplete="off"
                    required>
 
-            <button type="submit"
-                    class="scanner-btn primary">
-                Verify Booking
+            <button type="submit" class="scanner-btn primary">
+                {{ __('staff.verify_booking') }}
             </button>
-
         </form>
 
         <div class="scanner-guide">
-
-            <h3>How it works</h3>
+            <h3>{{ __('staff.how_it_works') }}</h3>
 
             <div class="guide-step">
                 <span>1</span>
-                Scan a QR code or enter a booking number.
+                {{ __('staff.scan_or_enter') }}
             </div>
 
             <div class="guide-step">
                 <span>2</span>
-                Review the visitor's booking details.
+                {{ __('staff.review_booking') }}
             </div>
 
             <div class="guide-step">
                 <span>3</span>
-                Confirm the visitor's check-in.
+                {{ __('staff.confirm_checkin') }}
             </div>
-
         </div>
-
     </section>
-
 </div>
-
 
 {{-- Booking Details --}}
 
 @if(isset($booking))
 
     <section class="scanner-card booking-result">
-
         <div class="result-heading">
-
             <div class="scanner-heading">
-
                 <span class="scanner-label">
-                    VERIFICATION RESULT
+                    {{ __('staff.verification_result') }}
                 </span>
 
-                <h2>Booking Details</h2>
-
-                <p>Review the booking before confirming arrival.</p>
-
+                <h2>{{ __('staff.booking_details') }}</h2>
+                <p>{{ __('staff.review_before_arrival') }}</p>
             </div>
 
             <span class="status {{ $booking->status }}">
-                {{ ucfirst($booking->status) }}
+                {{ __('staff.' . $booking->status) }}
             </span>
-
         </div>
-
 
         <div class="booking-details-grid">
 
             <div class="booking-detail booking-reference">
-
-                <span>Booking Number</span>
-
+                <span>{{ __('staff.booking_number') }}</span>
                 <strong>{{ $booking->booking_number }}</strong>
-
             </div>
 
             <div class="booking-detail">
-
-                <span>Visitor Name</span>
-
-                <strong>
-                    {{ $booking->user?->name ?? 'Unavailable' }}
-                </strong>
-
+                <span>{{ __('staff.visitor_name') }}</span>
+                <strong>{{ $booking->user?->name ?? __('staff.unavailable') }}</strong>
             </div>
 
             <div class="booking-detail">
-
-                <span>Visitors</span>
-
+                <span>{{ __('staff.visitors') }}</span>
                 <strong>{{ $booking->visitor_count }}</strong>
-
             </div>
 
             <div class="booking-detail">
-
-                <span>Visit Date</span>
-
-                <strong>
-                    {{ $booking->timeSlot?->start_at ?? 'Unavailable' }}
-                </strong>
-
+                <span>{{ __('staff.visit_date') }}</span>
+                <strong>{{ $booking->timeSlot?->start_at ?? __('staff.unavailable') }}</strong>
             </div>
 
             <div class="booking-detail">
-
-                <span>Total Price</span>
-
+                <span>{{ __('staff.total_price') }}</span>
                 <strong>{{ $booking->total_price }} JOD</strong>
-
             </div>
 
             <div class="booking-detail">
-
-                <span>Check-in Time</span>
-
+                <span>{{ __('staff.check_in_time') }}</span>
                 <strong>
-                    {{ $booking->check_in_time ?? 'Not checked in' }}
+                    {{ $booking->check_in_time ?? __('staff.not_checked_in') }}
                 </strong>
-
             </div>
-
         </div>
 
-
         <div class="result-footer">
-
             @if($booking->status === 'confirmed')
 
                 <form method="POST"
@@ -247,46 +184,33 @@
                     @csrf
                     @method('PATCH')
 
-                    <button type="submit"
-                            class="scanner-btn primary">
-
-                        Confirm Check In
-
+                    <button type="submit" class="scanner-btn primary">
+                        {{ __('staff.confirm_check_in') }}
                     </button>
-
                 </form>
 
             @else
 
                 <p class="booking-notice">
-                    This booking is not eligible for check-in.
+                    {{ __('staff.not_eligible_checkin') }}
                 </p>
 
             @endif
-
         </div>
-
     </section>
 
 @else
 
     <div class="scanner-empty">
-
-        <h3>No booking selected</h3>
-
-        <p>Scan a QR code or search for a booking to view its details.</p>
-
+        <h3>{{ __('staff.no_booking_selected') }}</h3>
+        <p>{{ __('staff.scan_or_search') }}</p>
     </div>
 
 @endif
 
 @endsection
 
-
 @push('scripts')
-
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-
 <script src="{{ asset('js/staff/scanner.js') }}"></script>
-
 @endpush

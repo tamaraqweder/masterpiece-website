@@ -680,3 +680,241 @@
         max-width: 32px;
     }
 }
+
+
+/* =========================================
+   UI Refresh – Booking Page
+   Compact time-slot grid (natural page scroll),
+   visitors section brought closer.
+========================================= */
+
+.booking-page .booking-heading {
+    margin-bottom: 18px;
+}
+
+.booking-page .booking-steps {
+    margin-bottom: 22px;
+}
+
+.booking-page .booking-section {
+    margin-bottom: 18px;
+    padding: 18px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow-soft);
+}
+
+.booking-page .booking-section-heading {
+    margin-bottom: 14px;
+}
+
+.booking-page .section-number {
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid var(--ink);
+    border-radius: 10px;
+    background: var(--sky);
+}
+
+.booking-page .section-number.yellow {
+    background: var(--sun);
+}
+
+/* Time slots: compact grid */
+
+.booking-page .slots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+    gap: 10px;
+}
+
+.booking-page .slots-grid > .empty-state {
+    grid-column: 1 / -1;
+}
+
+.booking-page .slot-card {
+    gap: 10px;
+    padding: 10px;
+    padding-inline-end: 34px;
+    border-radius: 14px;
+    transition:
+        transform .2s var(--ease),
+        background .2s,
+        border-color .2s,
+        box-shadow .2s;
+}
+
+.booking-page .slot-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+}
+
+.booking-page .slot-card:has(input:checked) {
+    background: var(--sky-2);
+    border-color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+.booking-page .slot-calendar {
+    width: 54px;
+    min-height: 0;
+    padding: 6px 4px;
+    border-radius: 10px;
+    background: var(--sun-2);
+}
+
+.booking-page .slot-card:has(input:checked) .slot-calendar {
+    background: var(--sun);
+}
+
+.booking-page .slot-month {
+    font-size: 8px;
+    letter-spacing: .03em;
+}
+
+.booking-page .slot-day {
+    font-size: 22px;
+    line-height: 1.1;
+}
+
+.booking-page .slot-weekday {
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.booking-page .slot-information {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+}
+
+.booking-page .slot-information strong {
+    font-size: 12.5px;
+    line-height: 1.35;
+}
+
+.booking-page .slot-capacity {
+    padding: 2px 8px;
+    color: var(--mint-ink);
+    background: var(--mint-2);
+    border-radius: 20px;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.booking-page .slot-capacity i {
+    background: var(--mint-ink);
+}
+
+.booking-page .slot-check {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 10px;
+    width: 18px;
+    height: 18px;
+}
+
+.booking-page .slot-card:has(input:checked) .slot-check {
+    animation: bk-pop .3s var(--spring);
+}
+
+/* Visitors section */
+
+.booking-page .booking-section:has(.quantity-control) {
+    border-color: var(--sun);
+    background:
+        linear-gradient(var(--sun-2), var(--sun-2)) top / 100% 4px no-repeat,
+        var(--paper);
+}
+
+.booking-page .booking-section .tickets-grid {
+    border-radius: 12px;
+}
+
+.booking-page .ticket-card {
+    padding: 14px 16px;
+    transition: background .2s;
+}
+
+.booking-page .ticket-card:hover {
+    background: var(--cream);
+}
+
+.booking-page .quantity-control {
+    background: var(--paper);
+    border-color: var(--ink);
+}
+
+.booking-page .quantity-control .qty-btn:hover {
+    background: var(--sun-2);
+}
+
+/* Summary sidebar */
+
+.booking-page .boarding-pass {
+    border: 1.5px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--sky);
+}
+
+.booking-page .boarding-header {
+    background: var(--sky-2);
+    border-bottom: 1.5px dashed var(--ink);
+}
+
+.booking-page .boarding-body {
+    padding: 18px 20px 6px;
+}
+
+.booking-page .boarding-field {
+    margin-bottom: 12px;
+}
+
+.booking-page .boarding-total {
+    border: 1px dashed var(--sun-ink);
+}
+
+.booking-page .boarding-actions .booking-btn:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 3px 4px 0 var(--sun);
+}
+
+@keyframes bk-pop {
+    0% { transform: scale(.4); }
+    100% { transform: scale(1); }
+}
+
+@media (max-width: 800px) {
+
+    .booking-page .booking-section {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .booking-page .slots-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .booking-page .slot-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px;
+    }
+
+    .booking-page .slot-calendar {
+        width: calc(100% - 26px);
+        flex-direction: row;
+        gap: 6px;
+        justify-content: flex-start;
+        padding: 5px 8px;
+    }
+
+    .booking-page .slot-day {
+        font-size: 18px;
+    }
+}

@@ -1,4 +1,6 @@
-if (localStorage.getItem('sq_lang') === 'ar') {
-            document.documentElement.lang = 'ar';
-            document.documentElement.dir = 'rtl';
-        }
+﻿(function () {
+    const language = localStorage.getItem('sq_lang') === 'ar' ? 'ar' : 'en';
+
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+})();

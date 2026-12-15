@@ -55,3 +55,111 @@
     background: white;
     padding: 10px;
 }
+
+/* =========================================
+   UI Refresh – Booking Details (after booking)
+========================================= */
+
+.ticket-page .result-card {
+    padding: 28px;
+    border: 1.5px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--sky);
+}
+
+.ticket-page .result-icon {
+    width: 64px;
+    height: 64px;
+    border: 1.5px solid var(--ink);
+    animation: tp-pop .5s var(--spring) both;
+}
+
+.ticket-page .success-icon {
+    background: var(--mint);
+}
+
+.ticket-page .result-card > h1 + p,
+.ticket-page .result-card > p {
+    color: var(--muted);
+}
+
+/* Details as info tiles */
+
+.ticket-page .result-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+    padding: 0;
+    background: none;
+}
+
+.ticket-page .result-details p {
+    display: block;
+    margin: 0;
+    padding: 12px 14px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ticket-page .result-details p > strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+html[dir="rtl"] .ticket-page .result-details p > strong {
+    letter-spacing: 0;
+}
+
+/* Booking number gets the whole first row */
+
+.ticket-page .result-details p:first-child {
+    grid-column: 1 / -1;
+    background: var(--sky-2);
+    border-color: var(--sky);
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Total stands out */
+
+.ticket-page .result-details p:has(> strong[data-en="Total:"]) {
+    background: var(--sun-2);
+    border-color: var(--sun);
+    font-size: 18px;
+}
+
+.ticket-page .qr-container {
+    margin: 8px 0 0;
+    padding: 20px 10px 4px;
+    border-top: 1.5px dashed var(--line-2);
+}
+
+@keyframes tp-pop {
+    from {
+        transform: scale(.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .ticket-page .result-card {
+        padding: 18px;
+    }
+
+    .ticket-page .result-details {
+        grid-template-columns: 1fr;
+    }
+}

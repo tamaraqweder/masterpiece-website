@@ -18,3 +18,305 @@
     width: 200px;
     margin: 12px auto;
 }
+
+/* =========================================
+   UI Refresh – My Bookings (list page)
+   The list page is the only one with .metric-grid,
+   so these rules never reach the Booking Details page.
+========================================= */
+
+.my-bookings-page:has(> .metric-grid) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 265px), 1fr));
+    gap: 14px;
+    align-items: stretch;
+}
+
+/* Everything except booking cards keeps the full width */
+
+.my-bookings-page:has(> .metric-grid) > :not(.booking-details),
+.my-bookings-page:has(> .metric-grid) > .booking-details:not(:has(.booking-back)) {
+    grid-column: 1 / -1;
+}
+
+.my-bookings-page:has(> .metric-grid) > h1,
+.my-bookings-page:has(> .metric-grid) > p,
+.my-bookings-page:has(> .metric-grid) > .metric-grid,
+.my-bookings-page:has(> .metric-grid) > form {
+    margin-bottom: 0;
+}
+
+.my-bookings-page:has(> .metric-grid) > p {
+    margin-top: -10px;
+}
+
+/* Filter bar */
+
+.my-bookings-page:has(> .metric-grid) > form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+}
+
+.my-bookings-page:has(> .metric-grid) > form label {
+    margin: 0;
+}
+
+.my-bookings-page:has(> .metric-grid) > form select {
+    width: auto;
+    min-width: 180px;
+    margin: 0;
+    border-radius: 30px;
+}
+
+/* Booking card */
+
+.my-bookings-page:has(> .metric-grid) > .booking-details:has(.booking-back) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: flex-start;
+    gap: 6px 8px;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--sky);
+}
+
+.my-bookings-page:has(> .metric-grid) > .booking-details:has(.booking-back):nth-child(3n) {
+    border-top-color: var(--sun);
+}
+
+.my-bookings-page:has(> .metric-grid) > .booking-details:has(.booking-back):nth-child(3n + 1) {
+    border-top-color: var(--mint);
+}
+
+.my-bookings-page:has(> .metric-grid) > .booking-details:has(.booking-back):hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+}
+
+/* Booking number */
+
+.my-bookings-page:has(> .metric-grid) > .booking-details > h3 {
+    flex: 1 1 100%;
+    margin: 0 0 2px;
+    font-size: 15px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Rows: icon instead of the text label (label stays for screen readers) */
+
+.my-bookings-page:has(> .metric-grid) > .booking-details > p {
+    flex: 1 1 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.my-bookings-page:has(> .metric-grid) > .booking-details > p > strong:not([data-en="Status:"]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.my-bookings-page:has(> .metric-grid) > .booking-details > p > strong[data-en="Status:"] {
+    display: none;
+}
+
+.my-bookings-page:has(> .metric-grid) > .booking-details > p:has(> strong[data-en="Status:"]) {
+    order: -1;
+    margin-bottom: 4px;
+}
+
+.my-bookings-page:has(> .metric-grid) > .booking-details > p:has(> strong:not([data-en="Status:"]))::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    background: var(--sky-ink);
+    -webkit-mask: var(--mb-icon) center / contain no-repeat;
+    mask: var(--mb-icon) center / contain no-repeat;
+}
+
+.my-bookings-page:has(> .metric-grid) > .booking-details > p:has(> strong[data-en="Visit Date:"]) {
+    --mb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E");
+}
+
+.my-bookings-page:has(> .metric-grid) > .booking-details > p:has(> strong[data-en="Visitors:"]) {
+    --mb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M2 21v-2a7 7 0 0 1 14 0v2M17 3a4 4 0 0 1 0 8M22 21v-2a7 7 0 0 0-4-6'/%3E%3C/svg%3E");
+}
+
+.my-bookings-page:has(> .metric-grid) > .booking-details > p:has(> strong[data-en="Total:"]) {
+    --mb-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='2' y='5' width='20' height='14' rx='2'/%3E%3Cpath d='M2 10h20'/%3E%3C/svg%3E");
+    margin-top: 4px;
+    padding-top: 10px;
+    width: 100%;
+    border-top: 1px dashed var(--line-2);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* Card actions */
+
+.my-bookings-page:has(> .metric-grid) > .booking-details > .booking-back {
+    margin: 6px 0 0;
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+}
+
+.my-bookings-page:has(> .metric-grid) > .booking-details > .booking-btn,
+.my-bookings-page:has(> .metric-grid) > .booking-details > form {
+    margin: 6px 0 0;
+}
+
+.my-bookings-page:has(> .metric-grid) > .booking-details > .booking-btn {
+    background: var(--sun);
+    color: var(--ink) !important;
+    border-color: var(--ink);
+}
+
+.my-bookings-page:has(> .metric-grid) > .booking-details > form .btn {
+    margin: 0;
+    min-height: 38px;
+    padding: 9px 14px;
+    font-size: 12px;
+}
+
+/* Empty state */
+
+.my-bookings-page:has(> .metric-grid) > .booking-details:not(:has(.booking-back)) {
+    margin: 0;
+    padding: 28px;
+    text-align: center;
+    border: 1.5px dashed var(--line-2);
+    box-shadow: none;
+}
+
+
+/* =========================================
+   UI Refresh – Booking Details page
+   (the details page has no .metric-grid)
+========================================= */
+
+.my-bookings-page:not(:has(> .metric-grid)) > .booking-details {
+    margin-bottom: 14px;
+}
+
+/* First card: key information as tiles */
+
+.my-bookings-page:not(:has(> .metric-grid)) > .booking-details:has(> h2[dir="ltr"]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+    gap: 10px;
+    border: 1.5px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--sky);
+}
+
+.my-bookings-page:not(:has(> .metric-grid)) > .booking-details > h2[dir="ltr"] {
+    grid-column: 1 / -1;
+    margin: 0 0 4px;
+    padding: 10px 14px;
+    background: var(--sky-2);
+    border-radius: 12px;
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+.my-bookings-page:not(:has(> .metric-grid)) > .booking-details:has(> h2[dir="ltr"]) > p {
+    display: block;
+    margin: 0;
+    padding: 12px 14px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.my-bookings-page:not(:has(> .metric-grid)) > .booking-details:has(> h2[dir="ltr"]) > p > strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+html[dir="rtl"] .my-bookings-page:not(:has(> .metric-grid)) > .booking-details:has(> h2[dir="ltr"]) > p > strong {
+    letter-spacing: 0;
+}
+
+.my-bookings-page:not(:has(> .metric-grid)) > .booking-details:has(> h2[dir="ltr"]) > p:has(> strong[data-en="Total:"]) {
+    background: var(--sun-2);
+    border-color: var(--sun);
+    font-size: 17px;
+}
+
+/* Tickets table */
+
+.my-bookings-page:not(:has(> .metric-grid)) .booking-table {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.my-bookings-page:not(:has(> .metric-grid)) .booking-table th {
+    background: var(--sky-2);
+}
+
+.my-bookings-page:not(:has(> .metric-grid)) .booking-table tbody tr:hover {
+    background: var(--cream);
+}
+
+/* QR card */
+
+.my-bookings-page:not(:has(> .metric-grid)) > .booking-details:has(.qr-container) {
+    text-align: center;
+    border: 1.5px dashed var(--ink);
+}
+
+.my-bookings-page:not(:has(> .metric-grid)) .qr-container {
+    border-top: 0;
+    padding: 6px;
+    margin: 0;
+}
+
+/* Payment deadline */
+
+.my-bookings-page .payment-deadline-notice {
+    padding: 12px 16px;
+    margin: 0 0 14px;
+    background: var(--sun-2);
+    border: 1px solid var(--sun);
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+
+/* v2 – lighter booking cards: booking number and visitors count are
+   hidden visually (still in the page for screen readers, and shown in
+   full on the Booking Details page via "View Details") */
+
+.my-bookings-page:has(> .metric-grid) > .booking-details:has(.booking-back) > h3,
+.my-bookings-page:has(> .metric-grid) > .booking-details:has(.booking-back) > p:has(> strong[data-en="Visitors:"]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.my-bookings-page:has(> .metric-grid) > .booking-details:has(.booking-back) > p:has(> strong[data-en="Visit Date:"]) {
+    font-size: 15px;
+    font-weight: 800;
+}

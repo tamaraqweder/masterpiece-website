@@ -1,0 +1,150 @@
+﻿html[dir="rtl"] body {
+    font-family: 'Noto Sans Arabic', sans-serif;
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="ltr"] body {
+    font-family: 'Inter', sans-serif;
+    direction: ltr;
+    text-align: left;
+}
+
+html[dir="rtl"] .sidebar,
+html[dir="rtl"] .main-content,
+html[dir="rtl"] .page-content,
+html[dir="rtl"] .topbar,
+html[dir="rtl"] .staff-account {
+    direction: rtl;
+}
+
+html[dir="rtl"] .sidebar nav a {
+    text-align: right;
+}
+
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] table {
+    direction: rtl;
+}
+
+html[dir="rtl"] th,
+html[dir="rtl"] td {
+    text-align: right;
+}
+
+#visitor-language {
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    min-width: 42px;
+}
+
+
+html[dir="rtl"] body {
+    font-family: 'Noto Sans Arabic', sans-serif;
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="ltr"] body {
+    font-family: 'Inter', sans-serif;
+    direction: ltr;
+    text-align: left;
+}
+
+html[dir="rtl"] .sidebar,
+html[dir="rtl"] .main-content,
+html[dir="rtl"] .page-content,
+html[dir="rtl"] .topbar,
+html[dir="rtl"] .staff-account {
+    direction: rtl;
+}
+
+html[dir="rtl"] .sidebar nav a {
+    text-align: right;
+}
+
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] table {
+    direction: rtl;
+}
+
+html[dir="rtl"] th,
+html[dir="rtl"] td {
+    text-align: right;
+}
+
+/* Same Language Button Design as Admin */
+
+#visitor-language {
+    background: #FFF9F0;
+    color: #243247;
+    border: 1px solid #ECE4D8;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#visitor-language:hover {
+    background: #B9DDF5;
+}
+
+@media (max-width: 768px) {
+    #visitor-language {
+        padding: 6px 10px;
+    }
+}
+
+/* Move Staff Sidebar to the right in Arabic */
+
+html[dir="rtl"] .sidebar {
+    left: auto;
+    right: 0;
+}
+
+html[dir="rtl"] .main-content {
+    margin-left: 0;
+    margin-right: 210px;
+}
+
+/* Keep Sidebar on the left in English */
+
+html[dir="ltr"] .sidebar {
+    left: 0;
+    right: auto;
+}
+
+html[dir="ltr"] .main-content {
+    margin-left: 210px;
+    margin-right: 0;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+    }
+
+    html[dir="rtl"] .main-content,
+    html[dir="ltr"] .main-content {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}

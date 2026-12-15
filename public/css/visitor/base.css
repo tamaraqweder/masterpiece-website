@@ -274,3 +274,27 @@ html[dir="rtl"] .flip-rtl {
     }
 
 }
+
+/* =========================================
+   UI Refresh – Extra Design Tokens
+   (new variables only, existing ones unchanged)
+========================================= */
+
+:root {
+
+    --mint: #bfe8d4;
+    --mint-2: #e6f7ee;
+    --mint-ink: #2f7a57;
+
+    --lilac: #d9cdfb;
+    --lilac-2: #f0ebff;
+    --lilac-ink: #5b46a8;
+
+    --card-radius: 16px;
+    --card-pad: 18px;
+
+    --shadow-soft: 0 6px 22px rgba(32, 53, 75, .08);
+    --shadow-lift: 0 12px 30px rgba(32, 53, 75, .12);
+    --shadow-pop: 4px 4px 0 var(--ink);
+
+}

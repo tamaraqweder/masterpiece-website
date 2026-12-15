@@ -9,3 +9,338 @@
 .rewards-page .booking-card h4 {
     margin: 16px 0 6px;
 }
+
+/* =========================================
+   UI Refresh – My Rewards (visitor)
+   Only loaded by visitor/rewards/index.
+========================================= */
+
+.rewards-page.visitor-page {
+    position: relative;
+    isolation: isolate;
+}
+
+/* soft confetti dots in the header area */
+
+.rewards-page.visitor-page::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -8px;
+    inset-inline-end: 0;
+    width: min(45%, 420px);
+    height: 150px;
+    pointer-events: none;
+    background:
+        radial-gradient(circle, var(--sun) 0 6px, transparent 7px) 10% 30% / 70px 60px,
+        radial-gradient(circle, var(--sky) 0 5px, transparent 6px) 40% 10% / 90px 70px,
+        radial-gradient(circle, var(--coral) 0 4px, transparent 5px) 70% 60% / 60px 50px,
+        radial-gradient(circle, var(--lilac) 0 5px, transparent 6px) 0 0 / 80px 80px;
+    opacity: .5;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 75%);
+    mask-image: radial-gradient(ellipse at center, #000 35%, transparent 75%);
+    animation: rw-drift 12s ease-in-out infinite alternate;
+}
+
+.rewards-page.visitor-page > h1 {
+    display: inline-block;
+    padding-bottom: 4px;
+    background:
+        linear-gradient(90deg, var(--sun), var(--coral), var(--lilac))
+        bottom / 100% 6px no-repeat;
+}
+
+/* long intro text kept short visually */
+
+.rewards-page.visitor-page > p {
+    max-width: 60ch;
+}
+
+/* Stats */
+
+.rewards-page .metric-grid > .booking-card {
+    text-align: center;
+    animation: rw-rise .45s var(--ease) both;
+}
+
+.rewards-page .metric-grid > .booking-card:nth-child(2) { animation-delay: .06s; }
+.rewards-page .metric-grid > .booking-card:nth-child(3) { animation-delay: .12s; }
+.rewards-page .metric-grid > .booking-card:nth-child(4) { animation-delay: .18s; }
+
+.rewards-page .metric-grid > .booking-card:has(h3[data-en="Total Points"]) {
+    background: var(--sun);
+}
+
+/* ---------- Child progress cards ---------- */
+
+.rewards-page .tickets-grid:not(.metric-grid) > .booking-card:has(> p > span[data-en="Points:"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: flex-start;
+    gap: 6px;
+    border: 1.5px solid var(--ink);
+    border-top-width: 1.5px;
+    border-radius: 20px;
+    box-shadow: 4px 4px 0 var(--sky);
+}
+
+.rewards-page .booking-card:has(> p > span[data-en="Points:"]) > h3 {
+    flex: 1 1 100%;
+    margin: 0 0 4px;
+    font-size: 19px;
+}
+
+.rewards-page .booking-card:has(> p > span[data-en="Points:"]) > p:has(> span[data-en]) {
+    display: inline-flex;
+    gap: 4px;
+    margin: 0;
+    padding: 4px 10px;
+    border-radius: 30px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.rewards-page .booking-card:has(> p > span[data-en="Points:"]) > p:has(> span[data-en="Points:"]) {
+    background: var(--sun-2);
+    border-color: var(--sun);
+}
+
+.rewards-page .booking-card:has(> p > span[data-en="Points:"]) > p:has(> span[data-en]) > span {
+    font-weight: 600;
+    color: var(--muted);
+}
+
+/* next reward block */
+
+.rewards-page .booking-card:has(> p > span[data-en="Points:"]) > h4 {
+    flex: 1 1 100%;
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1.5px dashed var(--line-2);
+    font-size: 11px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+html[dir="rtl"] .rewards-page .booking-card:has(> p > span[data-en="Points:"]) > h4 {
+    letter-spacing: 0;
+}
+
+.rewards-page .booking-card:has(> p > span[data-en="Points:"]) > h4 + p {
+    flex: 1 1 100%;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.rewards-page .booking-card:has(> p > span[data-en="Points:"]) > p:not(:has(> span[data-en])) {
+    flex: 1 1 100%;
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.rewards-page .booking-card progress {
+    flex: 1 1 100%;
+    height: 14px;
+    margin: 4px 0;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1.5px solid var(--ink);
+    border-radius: 20px;
+    background: var(--cream);
+    overflow: hidden;
+}
+
+.rewards-page .booking-card progress::-webkit-progress-bar {
+    background: var(--cream);
+    border-radius: 20px;
+}
+
+.rewards-page .booking-card progress::-webkit-progress-value {
+    background:
+        repeating-linear-gradient(45deg, #ffffff40 0 6px, transparent 6px 12px),
+        linear-gradient(90deg, var(--sun), var(--coral));
+    border-radius: 20px;
+}
+
+.rewards-page .booking-card progress::-moz-progress-bar {
+    background:
+        repeating-linear-gradient(45deg, #ffffff40 0 6px, transparent 6px 12px),
+        linear-gradient(90deg, var(--sun), var(--coral));
+    border-radius: 20px;
+}
+
+html[dir="rtl"] .rewards-page .booking-card progress::-webkit-progress-value {
+    background:
+        repeating-linear-gradient(-45deg, #ffffff40 0 6px, transparent 6px 12px),
+        linear-gradient(-90deg, var(--sun), var(--coral));
+}
+
+/* ---------- Reward collection cards ---------- */
+
+.rewards-page .tickets-grid:not(.metric-grid) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+}
+
+.rewards-page .tickets-grid:not(.metric-grid) > .booking-card:has(> p > span[data-en="Child:"]) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding-top: 22px;
+    text-align: center;
+    border: 1.5px solid var(--ink);
+    border-top-width: 1.5px;
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 50% 0, var(--sun-2) 0 95px, transparent 96px),
+        var(--paper);
+    box-shadow: 4px 4px 0 var(--sun);
+    overflow: hidden;
+    animation: rw-rise .45s var(--ease) both;
+}
+
+.rewards-page .tickets-grid:not(.metric-grid) > .booking-card:has(> p > span[data-en="Child:"]):nth-child(3n + 2) {
+    background:
+        radial-gradient(circle at 50% 0, var(--sky-2) 0 95px, transparent 96px),
+        var(--paper);
+    box-shadow: 4px 4px 0 var(--sky);
+}
+
+.rewards-page .tickets-grid:not(.metric-grid) > .booking-card:has(> p > span[data-en="Child:"]):nth-child(3n) {
+    background:
+        radial-gradient(circle at 50% 0, var(--lilac-2) 0 95px, transparent 96px),
+        var(--paper);
+    box-shadow: 4px 4px 0 var(--lilac);
+}
+
+/* shine sweep on hover */
+
+.rewards-page .tickets-grid:not(.metric-grid) > .booking-card:has(> p > span[data-en="Child:"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, #ffffff99 50%, transparent 65%);
+    transform: translateX(-120%);
+    pointer-events: none;
+}
+
+.rewards-page .tickets-grid:not(.metric-grid) > .booking-card:has(> p > span[data-en="Child:"]):hover {
+    transform: translateY(-5px);
+    box-shadow: 6px 8px 0 var(--ink);
+}
+
+.rewards-page .tickets-grid:not(.metric-grid) > .booking-card:has(> p > span[data-en="Child:"]):hover::after {
+    transform: translateX(120%);
+    transition: transform .8s var(--ease);
+}
+
+.rewards-page .booking-card:has(> p > span[data-en="Child:"]) > img {
+    width: 96px;
+    max-width: 96px;
+    margin: 0 auto 8px;
+    filter: drop-shadow(0 6px 8px rgba(32, 53, 75, .18));
+    transition: transform .35s var(--spring);
+}
+
+.rewards-page .booking-card:has(> p > span[data-en="Child:"]):hover > img {
+    transform: rotate(-6deg) scale(1.08);
+}
+
+.rewards-page .booking-card:has(> p > span[data-en="Child:"]) > h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.rewards-page .booking-card:has(> p > span[data-en="Child:"]) > p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.rewards-page .booking-card:has(> p > span[data-en="Child:"]) > p > span[data-en] {
+    font-weight: 700;
+}
+
+/* "Earned at N points" as a points badge */
+
+.rewards-page .booking-card:has(> p > span[data-en="Child:"]) > p[data-en^="Earned at"] {
+    margin: 4px 0;
+    padding: 3px 12px;
+    border-radius: 30px;
+    background: var(--sun-2);
+    border: 1px solid var(--sun);
+    color: var(--ink);
+    font-weight: 800;
+}
+
+/* status ribbon */
+
+.rewards-page .booking-card > strong[data-en="Earned"],
+.rewards-page .booking-card > strong[data-en="Received"] {
+    margin-top: 8px;
+    padding: 5px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.rewards-page .booking-card > strong[data-en="Earned"] {
+    background: var(--sun);
+    color: var(--ink) !important;
+    border: 1.5px solid var(--ink);
+}
+
+.rewards-page .booking-card > strong[data-en="Earned"]::before {
+    content: "★ ";
+}
+
+.rewards-page .booking-card > strong[data-en="Received"] {
+    background: var(--mint-2);
+    color: var(--mint-ink);
+}
+
+.rewards-page .booking-card > strong[data-en="Received"]::before {
+    content: "✓ ";
+}
+
+/* empty states */
+
+.rewards-page .tickets-grid:not(.metric-grid) > p {
+    grid-column: 1 / -1;
+    padding: 24px;
+    text-align: center;
+    border: 1.5px dashed var(--line-2);
+    border-radius: 18px;
+    color: var(--muted);
+}
+
+@keyframes rw-rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes rw-drift {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
+
+@media (max-width: 700px) {
+
+    .rewards-page.visitor-page::before {
+        width: 60%;
+        height: 100px;
+    }
+}

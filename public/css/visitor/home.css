@@ -663,3 +663,721 @@ html[dir="rtl"] .passport-cover {
         padding: 15px;
     }
 }
+
+
+/* =========================================
+   UI Refresh – Home: Your Ticket & Choose Time
+========================================= */
+
+.visit {
+    padding-top: 10px;
+    padding-bottom: 45px;
+}
+
+.visit-in {
+    align-items: start;
+    gap: 20px;
+}
+
+.tk-side,
+.sl-side {
+    padding: 24px;
+    border-radius: 22px;
+    box-shadow: var(--shadow-soft);
+}
+
+.tk-side .section-title,
+.sl-side .section-title {
+    margin-top: 10px;
+}
+
+.sl-side .section-title {
+    margin-top: 0;
+}
+
+/* Ticket card */
+
+.tk {
+    position: relative;
+    margin-top: 18px;
+    grid-template-columns: 1fr 96px;
+    border-width: 1.5px;
+    border-radius: 16px;
+    box-shadow: 5px 5px 0 var(--sun);
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+
+.tk:hover {
+    transform: translateY(-3px);
+    box-shadow: 7px 8px 0 var(--sun);
+}
+
+/* Ticket notches */
+
+.tk::before,
+.tk::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 87px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--sun-2);
+    border: 1.5px solid var(--ink);
+    z-index: 1;
+}
+
+.tk::before {
+    top: -10px;
+    border-top-color: transparent;
+    border-inline-start-color: transparent;
+    transform: rotate(45deg);
+}
+
+.tk::after {
+    bottom: -10px;
+    border-bottom-color: transparent;
+    border-inline-end-color: transparent;
+    transform: rotate(45deg);
+}
+
+.tk-main {
+    padding: 20px 22px;
+}
+
+.tk-main small {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+html[dir="rtl"] .tk-main small {
+    letter-spacing: 0;
+}
+
+.tk-no {
+    display: inline-block;
+    margin: 4px 0 12px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background: var(--sky-2);
+    border-radius: 8px;
+}
+
+.tk-main p {
+    margin: 4px 0;
+    font-weight: 600;
+}
+
+.tk-main p + p {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.tk-main .booking-status {
+    margin-top: 10px;
+}
+
+.tk-stub {
+    border-radius: 0 14px 14px 0;
+    background: var(--sun);
+}
+
+html[dir="rtl"] .tk-stub {
+    border-radius: 14px 0 0 14px;
+}
+
+.tk-stub b {
+    font-size: 38px;
+    line-height: 1;
+}
+
+.tk-stub small {
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tk-side .hero-actions {
+    margin-top: 18px;
+}
+
+.tk-empty {
+    margin-top: 18px;
+    padding: 22px;
+    background: var(--paper);
+    border: 1.5px dashed var(--ink);
+    border-radius: 16px;
+}
+
+.tk-empty b {
+    font-size: 21px;
+}
+
+.tk-empty p {
+    margin: 6px 0 14px;
+    color: var(--muted);
+}
+
+/* Choose time */
+
+.sl-top {
+    padding-bottom: 14px;
+    border-bottom: 1px dashed #ffffff30;
+}
+
+.slot-count {
+    padding: 5px 12px;
+    font-weight: 700;
+    background: #ffffff14;
+    border: 1px solid #ffda7655;
+    border-radius: 30px;
+}
+
+.slot-layout {
+    margin-top: 18px;
+}
+
+.strip {
+    gap: 8px;
+    padding: 2px 2px 10px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: #ffffff40 transparent;
+}
+
+.day {
+    flex: 0 0 auto;
+    min-width: 64px;
+    padding: 10px 8px;
+    border-radius: 14px;
+    scroll-snap-align: start;
+    transition:
+        transform .2s var(--ease),
+        background .2s,
+        color .2s,
+        border-color .2s,
+        box-shadow .2s;
+}
+
+.day b {
+    font-size: 26px;
+    line-height: 1.15;
+}
+
+.day small {
+    font-weight: 700;
+    text-transform: uppercase;
+    opacity: .85;
+}
+
+.day:hover {
+    transform: translateY(-3px);
+}
+
+.day[aria-pressed="true"] {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 0 #00000040;
+}
+
+.slot-details {
+    margin-top: 14px;
+}
+
+.sl-detail {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px 16px;
+    padding: 18px 20px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 0;
+    border-radius: 16px;
+    animation: hm-fade-up .35s var(--ease);
+}
+
+.sl-detail b {
+    grid-column: 1;
+    font-size: 20px;
+}
+
+.sl-detail p {
+    grid-column: 1;
+    margin-top: 0;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.sl-detail .places {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    color: var(--mint-ink);
+    background: var(--mint-2);
+    border-radius: 30px;
+    font-size: 13px;
+}
+
+.sl-detail .places::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--mint-ink);
+}
+
+.sl-detail .btn {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin-top: 0;
+    background: var(--sun);
+    color: var(--ink);
+    border-color: var(--ink);
+    white-space: nowrap;
+}
+
+@keyframes hm-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 1100px) {
+
+    .sl-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .sl-detail .btn {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: start;
+        margin-top: 8px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .visit {
+        padding-bottom: 30px;
+    }
+
+    .tk-side,
+    .sl-side {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .tk::before,
+    .tk::after {
+        inset-inline-end: 66px;
+    }
+
+    .tk-stub b {
+        font-size: 30px;
+    }
+
+    .sl-detail .btn {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   UI Refresh – Home animations
+   Entrance on load + gentle reveal on scroll (where supported).
+   All motion is switched off by base.css for reduced-motion users.
+========================================= */
+
+/* Hero: staggered entrance */
+
+.hero-copy > * {
+    animation: hm-fade-up .7s var(--ease) both;
+}
+
+.hero-copy > *:nth-child(2) { animation-delay: .12s; }
+.hero-copy > *:nth-child(3) { animation-delay: .24s; }
+.hero-copy > *:nth-child(4) { animation-delay: .36s; }
+
+.hero-visual img {
+    animation:
+        hm-pop-in .9s var(--spring) .2s both,
+        hm-float 6s ease-in-out 1.2s infinite;
+}
+
+.hero-sun {
+    animation:
+        hm-pop-in .8s var(--spring) .45s both,
+        hm-sun-pulse 4s ease-in-out 1.3s infinite;
+}
+
+.hero-actions .btn.primary {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-actions .btn.primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, #ffffff55 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation: hm-shine 3.5s ease-in-out 1.5s infinite;
+    pointer-events: none;
+}
+
+/* Ticket: slides in, then floats a little */
+
+.tk {
+    animation:
+        hm-ticket-in .8s var(--spring) .3s both;
+}
+
+.tk-stub b {
+    display: inline-block;
+    animation: hm-count-pop .6s var(--spring) 1s both;
+}
+
+/* Choose time: day chips arrive one by one */
+
+.strip .day {
+    animation: hm-chip-in .5s var(--ease) both;
+}
+
+.strip .day:nth-child(2) { animation-delay: .06s; }
+.strip .day:nth-child(3) { animation-delay: .12s; }
+.strip .day:nth-child(4) { animation-delay: .18s; }
+.strip .day:nth-child(5) { animation-delay: .24s; }
+.strip .day:nth-child(6) { animation-delay: .30s; }
+.strip .day:nth-child(7) { animation-delay: .36s; }
+.strip .day:nth-child(n + 8) { animation-delay: .42s; }
+
+/* Passport section: cover wobbles, stamps get "stamped" */
+
+.passport-cover {
+    animation: hm-wobble 5s ease-in-out infinite;
+}
+
+.passport-cover:hover {
+    animation-play-state: paused;
+}
+
+.stamp.earned {
+    animation: hm-stamp .5s var(--spring) both;
+}
+
+.stamp.earned:nth-child(2) { animation-delay: .1s; }
+.stamp.earned:nth-child(3) { animation-delay: .2s; }
+.stamp.earned:nth-child(4) { animation-delay: .3s; }
+.stamp.earned:nth-child(5) { animation-delay: .4s; }
+.stamp.earned:nth-child(6) { animation-delay: .5s; }
+
+.points > span {
+    display: inline-block;
+    animation: hm-twinkle 2.4s ease-in-out infinite;
+}
+
+/* Scroll reveal for the lower sections (modern browsers only;
+   elsewhere the sections are simply visible) */
+
+@supports (animation-timeline: view()) {
+
+    .campaigns .sec-h,
+    .passport-intro {
+        animation: hm-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 80%;
+    }
+
+    }
+
+/* Keyframes */
+
+@keyframes hm-pop-in {
+    from {
+        opacity: 0;
+        transform: scale(.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes hm-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+}
+
+@keyframes hm-sun-pulse {
+    0%, 100% { scale: 1; }
+    50% { scale: 1.07; }
+}
+
+@keyframes hm-shine {
+    0%, 60% { transform: translateX(-120%); }
+    100% { transform: translateX(120%); }
+}
+
+/* uses the individual translate / rotate properties so the
+   existing hover transforms on .tk and .day keep working */
+
+@keyframes hm-ticket-in {
+    from {
+        opacity: 0;
+        translate: 0 18px;
+        rotate: -3deg;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+        rotate: 0deg;
+    }
+}
+
+@keyframes hm-chip-in {
+    from {
+        opacity: 0;
+        translate: 0 10px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes hm-count-pop {
+    0% { transform: scale(.4); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes hm-wobble {
+    0%, 100% { rotate: 0deg; }
+    50% { rotate: 3deg; }
+}
+
+@keyframes hm-stamp {
+    0% { opacity: 0; scale: 1.8; }
+    100% { opacity: 1; scale: 1; }
+}
+
+@keyframes hm-twinkle {
+    0%, 100% { scale: 1; rotate: 0deg; }
+    50% { scale: 1.2; rotate: 15deg; }
+}
+
+@keyframes hm-reveal {
+    from {
+        opacity: 0;
+        translate: 0 40px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+
+/* =========================================
+   UI Refresh – Campaign cards: stacked deck → spread out
+   While the campaigns section scrolls into view, the cards start
+   stacked on top of each other (like a deck) and slide out to their
+   own places in the grid. Scroll-driven, CSS only.
+   Browsers without scroll-driven animations, phones (single column)
+   and reduced-motion users simply see the normal grid.
+========================================= */
+
+@supports (animation-timeline: view()) {
+
+    @media (min-width: 769px) {
+
+        .campaign-grid {
+            view-timeline: --hm-campaigns block;
+        }
+
+        .campaign-grid > .campaign-card {
+            --hm-sx: 0;
+            --hm-sy: 0;
+            --hm-sr: 0deg;
+            --hm-dir: 1;
+            animation: hm-deal linear both;
+            animation-timeline: --hm-campaigns;
+            animation-range: entry 0% cover 42%;
+        }
+
+        html[dir="rtl"] .campaign-grid > .campaign-card {
+            --hm-dir: -1;
+        }
+
+        /* first campaign sits on top of the deck */
+
+        .campaign-grid > .campaign-card:nth-child(1) { z-index: 9; }
+        .campaign-grid > .campaign-card:nth-child(2) { z-index: 8; }
+        .campaign-grid > .campaign-card:nth-child(3) { z-index: 7; }
+        .campaign-grid > .campaign-card:nth-child(4) { z-index: 6; }
+        .campaign-grid > .campaign-card:nth-child(5) { z-index: 5; }
+        .campaign-grid > .campaign-card:nth-child(6) { z-index: 4; }
+        .campaign-grid > .campaign-card:nth-child(7) { z-index: 3; }
+        .campaign-grid > .campaign-card:nth-child(8) { z-index: 2; }
+        .campaign-grid > .campaign-card:nth-child(9) { z-index: 1; }
+    }
+
+    /* 3 columns: deck sits on the middle card of the first row */
+
+    @media (min-width: 1101px) {
+
+        .campaign-grid > .campaign-card:nth-child(3n + 1) { --hm-sx: 1;  --hm-sr: -7deg; }
+        .campaign-grid > .campaign-card:nth-child(3n + 2) { --hm-sx: 0;  --hm-sr: 3deg; }
+        .campaign-grid > .campaign-card:nth-child(3n)     { --hm-sx: -1; --hm-sr: 8deg; }
+
+        .campaign-grid > .campaign-card:nth-child(n + 4)  { --hm-sy: -1; }
+        .campaign-grid > .campaign-card:nth-child(n + 7)  { --hm-sy: -2; }
+        .campaign-grid > .campaign-card:nth-child(n + 10) { --hm-sy: -3; }
+    }
+
+    /* 2 columns (tablet): deck sits between the two first-row cards */
+
+    @media (min-width: 769px) and (max-width: 1100px) {
+
+        .campaign-grid > .campaign-card:nth-child(2n + 1) { --hm-sx: .5;  --hm-sr: -6deg; }
+        .campaign-grid > .campaign-card:nth-child(2n)     { --hm-sx: -.5; --hm-sr: 6deg; }
+
+        .campaign-grid > .campaign-card:nth-child(n + 3)  { --hm-sy: -1; }
+        .campaign-grid > .campaign-card:nth-child(n + 5)  { --hm-sy: -2; }
+        .campaign-grid > .campaign-card:nth-child(n + 7)  { --hm-sy: -3; }
+    }
+}
+
+@keyframes hm-deal {
+    from {
+        translate:
+            calc(var(--hm-sx) * var(--hm-dir) * (100% + 30px))
+            calc(var(--hm-sy) * (100% + 30px));
+        rotate: var(--hm-sr);
+    }
+    to {
+        translate: 0 0;
+        rotate: 0deg;
+    }
+}
+
+
+/* =========================================
+   UI Refresh – Home: Adventure Passport opens like a book
+   The passport starts closed (first page folded over the second,
+   showing a passport cover) and opens while it scrolls into view;
+   it is fully open shortly after the whole passport is visible. Scroll-driven, CSS only. Phones (single-column passport),
+   browsers without scroll-driven animations and reduced-motion users
+   see the normal open passport.
+========================================= */
+
+@supports (animation-timeline: view()) {
+
+    @media (min-width: 601px) {
+
+        .passport-book {
+            view-timeline: --hm-passport block;
+            --hm-dir: 1;
+            perspective: 1800px;
+            animation: hm-book-frame linear both;
+            animation-timeline: --hm-passport;
+            animation-range: entry 0% contain 15%;
+        }
+
+        html[dir="rtl"] .passport-book {
+            --hm-dir: -1;
+        }
+
+        .passport-book > .passport-page {
+            background: var(--paper);
+            border-radius: 13px;
+        }
+
+        /* the first page is the one that swings open on the spine */
+
+        .passport-book > .passport-page:first-child {
+            position: relative;
+            z-index: 2;
+            transform-origin: right center;
+            animation: hm-page-open linear both;
+            animation-timeline: --hm-passport;
+            animation-range: entry 0% contain 15%;
+        }
+
+        html[dir="rtl"] .passport-book > .passport-page:first-child {
+            transform-origin: left center;
+        }
+
+        /* passport cover, visible while the book is closed */
+
+        .passport-book > .passport-page:first-child::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            border-radius: 13px;
+            background:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffda76' stroke-width='1.4'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'/%3E%3C/svg%3E")
+                center 42% / 84px no-repeat,
+                radial-gradient(circle, var(--sun) 0 2px, transparent 3px) 20% 18% / 60px 50px,
+                var(--ink);
+            box-shadow:
+                inset 0 0 0 10px var(--ink),
+                inset 0 0 0 14px var(--sun),
+                inset 0 0 0 16px var(--ink),
+                inset 0 0 0 18px var(--sun);
+            pointer-events: none;
+            animation: hm-cover-hide linear both;
+            animation-timeline: --hm-passport;
+            animation-range: entry 0% contain 15%;
+        }
+    }
+}
+
+@keyframes hm-book-frame {
+    0% {
+        translate: calc(-25% * var(--hm-dir)) 0;
+        border-color: transparent;
+        background-color: transparent;
+        box-shadow: 0 0 0 transparent;
+    }
+    70% {
+        border-color: transparent;
+        background-color: transparent;
+        box-shadow: 0 0 0 transparent;
+    }
+    100% {
+        translate: 0 0;
+        border-color: var(--ink);
+        background-color: var(--paper);
+        box-shadow: 0 7px 0 var(--sky-ink);
+    }
+}
+
+@keyframes hm-page-open {
+    from {
+        transform: rotateY(calc(-180deg * var(--hm-dir)));
+    }
+    to {
+        transform: rotateY(0deg);
+    }
+}
+
+@keyframes hm-cover-hide {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}

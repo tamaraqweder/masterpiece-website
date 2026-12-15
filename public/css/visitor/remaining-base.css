@@ -261,3 +261,185 @@
         min-width: 400px;
     }
 }
+
+/* =========================================
+   UI Refresh – Shared visitor page polish
+   Loaded only by: Booking Success, My Bookings (list + details),
+   Adventure Passports (list + view), My Rewards.
+========================================= */
+
+.visitor-body .visitor-page {
+    margin: 28px auto;
+}
+
+.visitor-page > h1 {
+    margin-bottom: 4px;
+}
+
+.visitor-page > p {
+    margin-bottom: 18px;
+}
+
+.visitor-page > h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+    font-size: 20px;
+}
+
+.visitor-page > h2::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 0 4px var(--sun-2);
+}
+
+/* Cards */
+
+.visitor-page .booking-card,
+.visitor-page .booking-details,
+.visitor-page .ticket-card {
+    padding: var(--card-pad);
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow-soft);
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+
+/* Metric strip */
+
+.visitor-page .metric-grid {
+    gap: 10px;
+    margin: 14px 0 20px;
+}
+
+.visitor-page .metric-grid > * {
+    position: relative;
+    overflow: hidden;
+    padding: 14px 16px;
+    border: 1.5px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+.visitor-page .metric-grid > *:nth-child(4n + 1) { background: var(--sky-2); }
+.visitor-page .metric-grid > *:nth-child(4n + 2) { background: var(--sun-2); }
+.visitor-page .metric-grid > *:nth-child(4n + 3) { background: var(--mint-2); }
+.visitor-page .metric-grid > *:nth-child(4n + 4) { background: var(--coral-2); }
+
+.visitor-page .metric-grid h3 {
+    margin-bottom: 4px;
+    color: var(--muted);
+}
+
+/* Forms */
+
+.visitor-page input:not([type=radio]):not([type=checkbox]):not([type=hidden]),
+.visitor-page select,
+.visitor-page textarea {
+    border-radius: 12px;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.visitor-page input:not([type=radio]):not([type=checkbox]):not([type=hidden]):focus,
+.visitor-page select:focus,
+.visitor-page textarea:focus {
+    outline: none;
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px var(--sky);
+}
+
+/* Buttons */
+
+.visitor-page .btn,
+.visitor-page .booking-btn,
+.visitor-page .booking-back {
+    min-height: 38px;
+    padding: 9px 18px;
+    margin: 4px;
+    margin-inline-start: 0;
+    font-size: 13px;
+    transition:
+        transform .2s var(--ease),
+        box-shadow .2s var(--ease),
+        background .2s;
+}
+
+.visitor-page .btn:not(:disabled):hover,
+.visitor-page .booking-btn:not(:disabled):hover,
+.visitor-page .booking-back:hover {
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 0 var(--sun);
+}
+
+.visitor-page .btn.danger {
+    background: var(--coral-2);
+    color: var(--coral-ink);
+    border: 1px solid var(--coral-ink);
+}
+
+/* Status chip (label "Status:" followed by its value) */
+
+.visitor-page strong[data-en="Status:"] + span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sky-ink);
+    background: var(--sky-2);
+}
+
+.visitor-page strong[data-en="Status:"] + span::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.visitor-page strong[data-en="Status:"] + span:is([data-en="Confirmed"], [data-en="Completed"], [data-en="Inside"], [data-en="Received"]) {
+    color: var(--mint-ink);
+    background: var(--mint-2);
+}
+
+.visitor-page strong[data-en="Status:"] + span:is([data-en="Pending"], [data-en="Waiting"], [data-en="Earned"]) {
+    color: var(--sun-ink);
+    background: var(--sun-2);
+}
+
+.visitor-page strong[data-en="Status:"] + span:is([data-en="Cancelled"], [data-en="Absent"], [data-en="Expired"], [data-en="Failed"]) {
+    color: var(--coral-ink);
+    background: var(--coral-2);
+}
+
+/* QR */
+
+.visitor-page .qr-container img {
+    border: 1.5px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 var(--sky);
+}
+
+/* Pagination spacing */
+
+.visitor-page .pagination-container:empty {
+    display: none;
+}
+
+@media (max-width: 700px) {
+
+    .visitor-body .visitor-page {
+        margin: 20px auto;
+    }
+
+    .visitor-page .btn,
+    .visitor-page .booking-btn,
+    .visitor-page .booking-back {
+        margin-inline-end: 4px;
+    }
+}

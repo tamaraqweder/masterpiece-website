@@ -34,3 +34,349 @@ table tbody td a.admin-action-btn {
     font-size: 13px !important;
     font-weight: 600 !important;
 }
+
+
+/* =========================================
+   UI Refresh – Admin action buttons → icons only
+   Applies to the action cells (<td>) of every admin list page:
+   Users, Bookings, Payments, Staff Requests, Reviews, Rewards,
+   Ticket Types, Time Slots, Campaigns and the Dashboard table.
+   The button text is hidden visually only (font-size: 0) and stays in
+   the page for screen readers and translation. Buttons that already
+   have an inline SVG keep it; the others get a matching CSS icon.
+   Links, forms, permissions and actions are untouched.
+   Colours: view = blue, edit = amber, delete / reject = red,
+   approve / activate = green, deactivate = grey.
+========================================= */
+
+/* action groups: spacing */
+
+#nx-main td :is(.admin-actions, .ticket-actions, .campaign-actions, .staff-actions),
+#nx-main .slots-page td.slot-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#nx-main td :is(.admin-actions, .ticket-actions, .campaign-actions, .staff-actions) form,
+#nx-main .slots-page td.slot-actions form {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+}
+
+/* base icon button */
+
+#nx-main td :is(.action-view, .reward-view-btn, .ticket-view-btn, .review-view-btn, .museum-view-btn),
+#nx-main .campaigns-page:not(.studio-page) td .campaign-view-btn,
+#nx-main td :is(.reward-edit-btn, .ticket-edit-btn),
+#nx-main .slots-page td .edit-btn,
+#nx-main td :is(.action-delete, .reward-delete-btn, .ticket-delete-btn, .campaign-delete-btn),
+#nx-main .slots-page td .delete-btn,
+#nx-main td :is(.action-reject, .staff-reject),
+#nx-main td :is(.action-approve, .staff-approve),
+#nx-main td :is(.reward-status-btn, .ticket-toggle-btn),
+#nx-main td :is(.activate-btn, .reward-activate),
+#nx-main td :is(.deactivate-btn, .reward-deactivate) {
+    --ab-fg: #2F6E9E;
+    --ab-bg: #EAF4FB;
+    --ab-border: #CFE5F4;
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    overflow: hidden;
+    border: 1px solid var(--ab-border) !important;
+    border-radius: 10px !important;
+    background: var(--ab-bg) !important;
+    color: var(--ab-fg) !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition:
+        transform .18s ease,
+        background-color .18s ease,
+        color .18s ease,
+        border-color .18s ease,
+        box-shadow .18s ease;
+}
+
+#nx-main td :is(.action-view, .reward-view-btn, .ticket-view-btn, .review-view-btn, .museum-view-btn) svg,
+#nx-main .campaigns-page:not(.studio-page) td .campaign-view-btn svg,
+#nx-main td :is(.reward-edit-btn, .ticket-edit-btn) svg,
+#nx-main .slots-page td .edit-btn svg,
+#nx-main td :is(.action-delete, .reward-delete-btn, .ticket-delete-btn, .campaign-delete-btn) svg,
+#nx-main .slots-page td .delete-btn svg,
+#nx-main td :is(.action-reject, .staff-reject) svg,
+#nx-main td :is(.action-approve, .staff-approve) svg,
+#nx-main td :is(.reward-status-btn, .ticket-toggle-btn) svg,
+#nx-main td :is(.activate-btn, .reward-activate) svg,
+#nx-main td :is(.deactivate-btn, .reward-deactivate) svg {
+    width: 17px !important;
+    height: 17px !important;
+    flex-shrink: 0;
+    margin: 0 !important;
+    color: inherit !important;
+    stroke: currentColor !important;
+}
+
+/* CSS icon for buttons without an inline SVG */
+
+#nx-main td :is(.action-view, .reward-view-btn, .ticket-view-btn, .review-view-btn, .museum-view-btn):not(:has(svg))::before,
+#nx-main .campaigns-page:not(.studio-page) td .campaign-view-btn:not(:has(svg))::before,
+#nx-main td :is(.reward-edit-btn, .ticket-edit-btn):not(:has(svg))::before,
+#nx-main .slots-page td .edit-btn:not(:has(svg))::before,
+#nx-main td :is(.action-delete, .reward-delete-btn, .ticket-delete-btn, .campaign-delete-btn):not(:has(svg))::before,
+#nx-main .slots-page td .delete-btn:not(:has(svg))::before,
+#nx-main td :is(.action-reject, .staff-reject):not(:has(svg))::before,
+#nx-main td :is(.action-approve, .staff-approve):not(:has(svg))::before,
+#nx-main td :is(.reward-status-btn, .ticket-toggle-btn):not(:has(svg))::before,
+#nx-main td :is(.activate-btn, .reward-activate):not(:has(svg))::before,
+#nx-main td :is(.deactivate-btn, .reward-deactivate):not(:has(svg))::before {
+    content: "" !important;
+    display: block !important;
+    width: 17px !important;
+    height: 17px !important;
+    margin: 0 !important;
+    flex-shrink: 0;
+    background: currentColor !important;
+    -webkit-mask: var(--ab-icon) center / contain no-repeat;
+    mask: var(--ab-icon) center / contain no-repeat;
+}
+
+#nx-main td :is(.action-view, .reward-view-btn, .ticket-view-btn, .review-view-btn, .museum-view-btn):has(svg)::before,
+#nx-main .campaigns-page:not(.studio-page) td .campaign-view-btn:has(svg)::before,
+#nx-main td :is(.reward-edit-btn, .ticket-edit-btn):has(svg)::before,
+#nx-main .slots-page td .edit-btn:has(svg)::before,
+#nx-main td :is(.action-delete, .reward-delete-btn, .ticket-delete-btn, .campaign-delete-btn):has(svg)::before,
+#nx-main .slots-page td .delete-btn:has(svg)::before,
+#nx-main td :is(.action-reject, .staff-reject):has(svg)::before,
+#nx-main td :is(.action-approve, .staff-approve):has(svg)::before,
+#nx-main td :is(.reward-status-btn, .ticket-toggle-btn):has(svg)::before,
+#nx-main td :is(.activate-btn, .reward-activate):has(svg)::before,
+#nx-main td :is(.deactivate-btn, .reward-deactivate):has(svg)::before,
+#nx-main td :is(.action-view, .reward-view-btn, .ticket-view-btn, .review-view-btn, .museum-view-btn)::after,
+#nx-main .campaigns-page:not(.studio-page) td .campaign-view-btn::after,
+#nx-main td :is(.reward-edit-btn, .ticket-edit-btn)::after,
+#nx-main .slots-page td .edit-btn::after,
+#nx-main td :is(.action-delete, .reward-delete-btn, .ticket-delete-btn, .campaign-delete-btn)::after,
+#nx-main .slots-page td .delete-btn::after,
+#nx-main td :is(.action-reject, .staff-reject)::after,
+#nx-main td :is(.action-approve, .staff-approve)::after,
+#nx-main td :is(.reward-status-btn, .ticket-toggle-btn)::after,
+#nx-main td :is(.activate-btn, .reward-activate)::after,
+#nx-main td :is(.deactivate-btn, .reward-deactivate)::after {
+    content: none !important;
+}
+
+/* hover / focus */
+
+#nx-main td :is(.action-view, .reward-view-btn, .ticket-view-btn, .review-view-btn, .museum-view-btn):hover,
+#nx-main .campaigns-page:not(.studio-page) td .campaign-view-btn:hover,
+#nx-main td :is(.reward-edit-btn, .ticket-edit-btn):hover,
+#nx-main .slots-page td .edit-btn:hover,
+#nx-main td :is(.action-delete, .reward-delete-btn, .ticket-delete-btn, .campaign-delete-btn):hover,
+#nx-main .slots-page td .delete-btn:hover,
+#nx-main td :is(.action-reject, .staff-reject):hover,
+#nx-main td :is(.action-approve, .staff-approve):hover,
+#nx-main td :is(.reward-status-btn, .ticket-toggle-btn):hover,
+#nx-main td :is(.activate-btn, .reward-activate):hover,
+#nx-main td :is(.deactivate-btn, .reward-deactivate):hover {
+    transform: translateY(-2px);
+    background: var(--ab-fg) !important;
+    border-color: var(--ab-fg) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 6px 14px rgba(36, 50, 71, .16) !important;
+}
+
+#nx-main td :is(.action-view, .reward-view-btn, .ticket-view-btn, .review-view-btn, .museum-view-btn):active,
+#nx-main .campaigns-page:not(.studio-page) td .campaign-view-btn:active,
+#nx-main td :is(.reward-edit-btn, .ticket-edit-btn):active,
+#nx-main .slots-page td .edit-btn:active,
+#nx-main td :is(.action-delete, .reward-delete-btn, .ticket-delete-btn, .campaign-delete-btn):active,
+#nx-main .slots-page td .delete-btn:active,
+#nx-main td :is(.action-reject, .staff-reject):active,
+#nx-main td :is(.action-approve, .staff-approve):active,
+#nx-main td :is(.reward-status-btn, .ticket-toggle-btn):active,
+#nx-main td :is(.activate-btn, .reward-activate):active,
+#nx-main td :is(.deactivate-btn, .reward-deactivate):active {
+    transform: translateY(0);
+    box-shadow: none !important;
+}
+
+#nx-main td :is(.action-view, .reward-view-btn, .ticket-view-btn, .review-view-btn, .museum-view-btn):focus-visible,
+#nx-main .campaigns-page:not(.studio-page) td .campaign-view-btn:focus-visible,
+#nx-main td :is(.reward-edit-btn, .ticket-edit-btn):focus-visible,
+#nx-main .slots-page td .edit-btn:focus-visible,
+#nx-main td :is(.action-delete, .reward-delete-btn, .ticket-delete-btn, .campaign-delete-btn):focus-visible,
+#nx-main .slots-page td .delete-btn:focus-visible,
+#nx-main td :is(.action-reject, .staff-reject):focus-visible,
+#nx-main td :is(.action-approve, .staff-approve):focus-visible,
+#nx-main td :is(.reward-status-btn, .ticket-toggle-btn):focus-visible,
+#nx-main td :is(.activate-btn, .reward-activate):focus-visible,
+#nx-main td :is(.deactivate-btn, .reward-deactivate):focus-visible {
+    outline: 2px solid var(--ab-fg);
+    outline-offset: 2px;
+}
+
+#nx-main td :is(.action-view, .reward-view-btn, .ticket-view-btn, .review-view-btn, .museum-view-btn):disabled,
+#nx-main .campaigns-page:not(.studio-page) td .campaign-view-btn:disabled,
+#nx-main td :is(.reward-edit-btn, .ticket-edit-btn):disabled,
+#nx-main .slots-page td .edit-btn:disabled,
+#nx-main td :is(.action-delete, .reward-delete-btn, .ticket-delete-btn, .campaign-delete-btn):disabled,
+#nx-main .slots-page td .delete-btn:disabled,
+#nx-main td :is(.action-reject, .staff-reject):disabled,
+#nx-main td :is(.action-approve, .staff-approve):disabled,
+#nx-main td :is(.reward-status-btn, .ticket-toggle-btn):disabled,
+#nx-main td :is(.activate-btn, .reward-activate):disabled,
+#nx-main td :is(.deactivate-btn, .reward-deactivate):disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* view */
+
+#nx-main td :is(.action-view, .reward-view-btn, .ticket-view-btn, .review-view-btn, .museum-view-btn) {
+    --ab-fg: #2F6E9E;
+    --ab-bg: #EAF4FB;
+    --ab-border: #CFE5F4;
+    --ab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+}
+
+/* open */
+
+#nx-main .campaigns-page:not(.studio-page) td .campaign-view-btn {
+    --ab-fg: #2F6E9E;
+    --ab-bg: #EAF4FB;
+    --ab-border: #CFE5F4;
+    --ab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-9 9'/%3E%3Cpath d='M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E");
+}
+
+/* edit */
+
+#nx-main td :is(.reward-edit-btn, .ticket-edit-btn) {
+    --ab-fg: #8A6100;
+    --ab-bg: #FFF4D4;
+    --ab-border: #F0D79E;
+    --ab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E");
+}
+
+/* edit */
+
+#nx-main .slots-page td .edit-btn {
+    --ab-fg: #8A6100;
+    --ab-bg: #FFF4D4;
+    --ab-border: #F0D79E;
+    --ab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E");
+}
+
+/* delete */
+
+#nx-main td :is(.action-delete, .reward-delete-btn, .ticket-delete-btn, .campaign-delete-btn) {
+    --ab-fg: #C93223;
+    --ab-bg: #FFEBE7;
+    --ab-border: #F5C2BE;
+    --ab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M8 6V4h8v2M5 6l1 14h12l1-14M10 10v6M14 10v6'/%3E%3C/svg%3E");
+}
+
+/* delete */
+
+#nx-main .slots-page td .delete-btn {
+    --ab-fg: #C93223;
+    --ab-bg: #FFEBE7;
+    --ab-border: #F5C2BE;
+    --ab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M8 6V4h8v2M5 6l1 14h12l1-14M10 10v6M14 10v6'/%3E%3C/svg%3E");
+}
+
+/* reject */
+
+#nx-main td :is(.action-reject, .staff-reject) {
+    --ab-fg: #C93223;
+    --ab-bg: #FFEBE7;
+    --ab-border: #F5C2BE;
+    --ab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M15 9l-6 6M9 9l6 6'/%3E%3C/svg%3E");
+}
+
+/* approve */
+
+#nx-main td :is(.action-approve, .staff-approve) {
+    --ab-fg: #17613F;
+    --ab-bg: #E0F2E9;
+    --ab-border: #BCE2C9;
+    --ab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+
+/* toggle */
+
+#nx-main td :is(.reward-status-btn, .ticket-toggle-btn) {
+    --ab-fg: #526174;
+    --ab-bg: #F0EFEC;
+    --ab-border: #DEDBD5;
+    --ab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v8'/%3E%3Cpath d='M7 6.3a8 8 0 1 0 10 0'/%3E%3C/svg%3E");
+}
+
+/* activate */
+
+#nx-main td :is(.activate-btn, .reward-activate) {
+    --ab-fg: #17613F;
+    --ab-bg: #E0F2E9;
+    --ab-border: #BCE2C9;
+    --ab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v8'/%3E%3Cpath d='M7 6.3a8 8 0 1 0 10 0'/%3E%3C/svg%3E");
+}
+
+/* deactivate */
+
+#nx-main td :is(.deactivate-btn, .reward-deactivate) {
+    --ab-fg: #6B6B66;
+    --ab-bg: #F0EFEC;
+    --ab-border: #DEDBD5;
+    --ab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M10 9v6M14 9v6'/%3E%3C/svg%3E");
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #nx-main td :is(.action-view, .reward-view-btn, .ticket-view-btn, .review-view-btn, .museum-view-btn),
+    #nx-main .campaigns-page:not(.studio-page) td .campaign-view-btn,
+    #nx-main td :is(.reward-edit-btn, .ticket-edit-btn),
+    #nx-main .slots-page td .edit-btn,
+    #nx-main td :is(.action-delete, .reward-delete-btn, .ticket-delete-btn, .campaign-delete-btn),
+    #nx-main .slots-page td .delete-btn,
+    #nx-main td :is(.action-reject, .staff-reject),
+    #nx-main td :is(.action-approve, .staff-approve),
+    #nx-main td :is(.reward-status-btn, .ticket-toggle-btn),
+    #nx-main td :is(.activate-btn, .reward-activate),
+    #nx-main td :is(.deactivate-btn, .reward-deactivate) {
+        transition: none !important;
+    }
+
+    #nx-main td :is(.action-view, .reward-view-btn, .ticket-view-btn, .review-view-btn, .museum-view-btn):hover,
+    #nx-main .campaigns-page:not(.studio-page) td .campaign-view-btn:hover,
+    #nx-main td :is(.reward-edit-btn, .ticket-edit-btn):hover,
+    #nx-main .slots-page td .edit-btn:hover,
+    #nx-main td :is(.action-delete, .reward-delete-btn, .ticket-delete-btn, .campaign-delete-btn):hover,
+    #nx-main .slots-page td .delete-btn:hover,
+    #nx-main td :is(.action-reject, .staff-reject):hover,
+    #nx-main td :is(.action-approve, .staff-approve):hover,
+    #nx-main td :is(.reward-status-btn, .ticket-toggle-btn):hover,
+    #nx-main td :is(.activate-btn, .reward-activate):hover,
+    #nx-main td :is(.deactivate-btn, .reward-deactivate):hover {
+        transform: none;
+    }
+}

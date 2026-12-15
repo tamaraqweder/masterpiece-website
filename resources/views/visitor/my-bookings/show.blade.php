@@ -44,13 +44,11 @@
     };
 
     $formatArabicTime = function ($date) {
+    $time = \Carbon\Carbon::parse($date)->setTimezone('Asia/Amman');
 
-        $time = \Carbon\Carbon::parse($date);
-
-        return $time->format('h:i') .
-            ($time->format('A') === 'AM' ? ' صباحاً' : ' مساءً');
-
-    };
+    return $time->format('h:i') .
+        ($time->format('A') === 'AM' ? ' صباحاً' : ' مساءً');
+};
 
 @endphp
 

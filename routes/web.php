@@ -410,8 +410,7 @@ Route::put('/profile/password', [VisitorProfileController::class, 'updatePasswor
 
 // Staff Routes
 
-Route::middleware(['auth', 'staff'])
-    ->prefix('staff')
+Route::middleware(['auth', 'staff', 'locale'])    ->prefix('staff')
     ->name('staff.')
     ->group(function () {
 
