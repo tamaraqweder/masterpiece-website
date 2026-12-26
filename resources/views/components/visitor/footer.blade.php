@@ -1,4 +1,6 @@
-<footer class="foot">
+<footer class="foot mp-foot">
+
+    <div class="mp-foot-word" aria-hidden="true" data-en="Children’s Museum" data-ar="متحف الأطفال">Children’s Museum</div>
 
     <div class="wrap foot-in">
 
@@ -12,15 +14,9 @@
                 <i></i>
             </span>
 
-            <span>
-                <b>CMJ Q</b>
-
-                <small data-en="Smart Queue for Children's Museum Jordan"
-                       data-ar="الطابور الذكي لمتحف الأطفال الأردن">
-
-                    Smart Queue for Children's Museum Jordan
-
-                </small>
+            <span class="mp-brand-txt">
+                <b class="mp-script-logo" data-en="Children’s Museum" data-ar="متحف الأطفال">Children’s Museum</b>
+                <small data-en="Jordan · CMJ Q" data-ar="الأردن · CMJ Q">Jordan · CMJ Q</small>
             </span>
 
         </a>

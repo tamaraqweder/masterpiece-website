@@ -1,0 +1,128 @@
+/*
+  Masterpiece — Book a Visit (step 1).
+  Compact and ordered: times sit in ONE scrolling row, so the ticket
+  quantities are right below without long scrolling. Sticky navy pass on the side.
+  Scope: .vb-page (tokens from visitor.css / visitor-pages.css).
+*/
+
+.vb-page { padding-bottom: 70px }
+
+/* ---------- header band ---------- */
+.vb-hero { background: var(--sky-2); padding: clamp(24px, 3.5vw, 42px) 0 22px; margin-bottom: 24px; border-bottom: 1px solid #d9eaf6 }
+.vb-hero-in { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap }
+.vb-hero h1 { font-size: clamp(30px, 3.6vw, 44px); font-weight: 700; letter-spacing: -.035em; line-height: 1.1 }
+html[dir=rtl] .vb-hero h1 { letter-spacing: 0; line-height: 1.35 }
+.vb-hero .vk-script { --tone-ink: var(--sky-ink) }
+.vb-lead { margin-top: 6px !important; color: #4b5668; font-size: 15.5px }
+
+.vb-steps { list-style: none; margin: 0; padding: 4px; display: flex; gap: 4px; background: #fff; border-radius: 999px; box-shadow: inset 0 0 0 1px #d9eaf6 }
+.vb-steps li { display: flex; align-items: center; gap: 7px; padding: 6px 12px 6px 6px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap }
+html[dir=rtl] .vb-steps li { padding: 6px 6px 6px 12px }
+.vb-steps b { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--cream); font: 800 12px/1 var(--ff-num) }
+.vb-steps li.is-now { background: var(--ink); color: #fff }
+.vb-steps li.is-now b { background: var(--sun); color: var(--ink) }
+
+/* ---------- layout ---------- */
+.vb-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px; align-items: start; margin: 0 auto }
+.vb-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0 }
+.vb-card { min-width: 0; overflow: hidden }
+
+.vb-card { background: #fff; border-radius: 22px; padding: 18px 20px 20px; box-shadow: inset 0 0 0 1px var(--line); border-top: 5px solid var(--sky) }
+.vb-card--sun { border-top-color: var(--sun) }
+.vb-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px }
+.vb-num { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--sky); font: 800 15px/1 var(--ff-num) }
+.vb-card--sun .vb-num { background: var(--sun) }
+.vb-card-head h2 { font-size: 19px; font-weight: 800 }
+.vb-card-head p { font-size: 13.5px; color: var(--muted) }
+
+/* ---------- time slots: one scrolling row ---------- */
+.vb-slots { display: grid; grid-auto-flow: column; grid-auto-columns: 168px; gap: 10px; overflow-x: auto; padding: 10px 8px 10px; scroll-snap-type: x proximity; scrollbar-width: thin }
+.vb-slots > .vh-empty { grid-column: 1 / -1; width: 100% }
+.vb-slot {
+  position: relative; scroll-snap-align: start; cursor: pointer; margin: 0;
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center;
+  padding: 10px; border-radius: 16px; background: var(--cream); box-shadow: inset 0 0 0 1.5px transparent;
+  transition: background .2s, box-shadow .2s;
+}
+.vb-slot input { position: absolute; opacity: 0; pointer-events: none }
+.vb-slot:hover { box-shadow: inset 0 0 0 1.5px var(--sky) }
+.vb-slot-cal { display: grid; place-content: center; text-align: center; height: 50px; border-radius: 12px; background: #fff; overflow: hidden }
+.vb-slot-cal small { font-size: 10.5px; font-weight: 800; color: var(--coral-ink); text-transform: uppercase }
+.vb-slot-cal b { font: 800 20px/1 var(--ff-num) }
+.vb-slot-info { display: grid; gap: 1px; min-width: 0 }
+.vb-slot-day { font-size: 12px; font-weight: 700; color: var(--muted) }
+.vb-slot-info strong { font-size: 12.5px; line-height: 1.3 }
+.vb-slot-cap { font-size: 11.5px; font-weight: 700; color: var(--mint-ink) }
+.vb-check { position: absolute; top: -6px; inset-inline-end: -6px; width: 22px; height: 22px; display: none; place-items: center; border-radius: 50%; background: var(--sun); color: var(--ink); font-size: 12px; font-weight: 800; box-shadow: 0 0 0 3px #fff }
+.vb-slot:has(input:checked) { background: var(--ink); color: #fff }
+.vb-slot:has(input:checked) .vb-slot-day { color: #c9d2df }
+.vb-slot:has(input:checked) .vb-slot-cap { color: var(--mint) }
+.vb-slot:has(input:checked) .vb-check { display: grid }
+.vb-slot:has(input:focus-visible) { outline: 3px solid var(--sky-ink); outline-offset: 2px }
+
+/* ---------- tickets: compact rows ---------- */
+.vb-tickets { display: grid; gap: 10px }
+.vb-ticket {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  padding: 10px 14px 10px 10px; border-radius: 16px; background: var(--tone-2);
+}
+html[dir=rtl] .vb-ticket { padding: 10px 10px 10px 14px }
+.vb-ticket-stub { height: 56px; display: grid; place-content: center; text-align: center; border-radius: 12px; background: var(--tone) }
+.vb-ticket-stub b { font: 800 20px/1 var(--ff-num) }
+.vb-ticket-stub small { font-size: 9px; font-weight: 800; letter-spacing: .1em }
+.vb-ticket-info { min-width: 0; display: grid; gap: 1px }
+.vb-ticket-info h3 { font-size: 15.5px; font-weight: 800 }
+.vb-ticket-info p { font-size: 12.5px; color: #4b5668; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.vb-price { font: 800 15px/1.3 var(--ff-num); color: var(--tone-ink) }
+.vb-price small { font-size: 11px }
+
+.vb-qty .quantity-control { display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #fff }
+.vb-qty .qty-btn { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--cream); color: var(--ink); font-size: 18px; font-weight: 800; line-height: 1; cursor: pointer; transition: background .2s, color .2s }
+.vb-qty .qty-btn.plus { background: var(--ink); color: #fff }
+.vb-qty .qty-btn:hover { background: var(--sun); color: var(--ink) }
+.vk-page .vb-qty .ticket-input { width: 42px !important; min-height: 34px !important; padding: 0 !important; border: 0 !important; border-radius: 8px !important; text-align: center; font: 800 16px/1 var(--ff-num) !important; background: transparent !important; -moz-appearance: textfield; box-shadow: none !important }
+.vb-qty .ticket-input::-webkit-outer-spin-button, .vb-qty .ticket-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0 }
+
+/* ---------- sticky pass ---------- */
+.vb-side { position: sticky; top: 92px; display: grid; gap: 10px }
+.vb-pass { background: var(--ink); color: #fff; border-radius: 24px; overflow: hidden }
+.vb-pass-head { padding: 18px 20px 14px; background: radial-gradient(100% 120% at 100% 0, rgb(255 218 118 / .22), transparent 60%) }
+.vb-pass-brand { font-family: var(--script); font-size: 26px; line-height: 1; color: var(--sun) }
+.vb-pass-head h2 { font-size: 19px; font-weight: 800; color: #fff; margin-top: 4px !important }
+.vb-pass-head small { font-size: 12px; color: #aeb8c7 }
+.vb-pass-body { padding: 4px 20px 14px; display: grid; gap: 0 }
+.vb-field { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px dashed rgb(255 255 255 / .16) }
+.vb-field small { font-size: 11px; font-weight: 700; color: #aeb8c7; letter-spacing: .06em }
+html[dir=rtl] .vb-field small { letter-spacing: 0 }
+.vb-field b { font-size: 13.5px; text-align: end }
+.vb-lines:empty { display: none }
+.vb-lines { display: grid; gap: 6px; padding: 10px 0 }
+.vb-lines .selected-ticket-row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: #dfe5ee }
+.vb-warn { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--coral); color: var(--ink); font-size: 13px; font-weight: 700 }
+.vb-total { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 20px; background: rgb(255 255 255 / .06); border-top: 2px dashed rgb(255 255 255 / .2) }
+.vb-total > span { font-size: 13px; color: #c9d2df; font-weight: 700 }
+.vb-total b { font: 800 28px/1 var(--ff-num); color: var(--sun) }
+.vb-total small { font-size: 12px; color: #c9d2df; margin-inline-start: 4px }
+.vb-continue {
+  display: flex; justify-content: center; align-items: center; gap: 8px; width: calc(100% - 28px); margin: 0 14px 14px;
+  min-height: 50px; border: 0; border-radius: 16px; background: var(--sun); color: var(--ink);
+  font-size: 15.5px; font-weight: 800; cursor: pointer; transition: background .2s, transform .2s;
+}
+.vb-continue:hover:not(:disabled) { background: #ffd05a; transform: translateY(-1px) }
+.vb-continue:disabled { background: rgb(255 255 255 / .14); color: #8f9bad; cursor: not-allowed }
+.vb-tip { display: flex; align-items: center; gap: 8px; justify-content: center; font-size: 13px; font-weight: 700; color: var(--muted) }
+.vb-tip > span:first-child { color: var(--sun-ink) }
+
+/* ---------- responsive ---------- */
+@media (max-width: 960px) {
+  .vb-layout { grid-template-columns: 1fr }
+  .vb-side { position: static }
+}
+@media (max-width: 560px) {
+  .vb-steps { width: 100%; overflow-x: auto }
+  .vb-steps li span { display: none }
+  .vb-steps li.is-now span { display: inline }
+  .vb-ticket { grid-template-columns: 46px minmax(0, 1fr); }
+  .vb-ticket-stub { height: 46px }
+  .vb-qty { grid-column: 1 / -1; justify-self: end }
+}

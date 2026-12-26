@@ -152,14 +152,9 @@
                                 <div class="admin-actions">
 
                                     <a href="{{ route('admin.bookings.show', $booking->id) }}"
-                                       class="admin-action-btn action-view"
-       title="View Booking" aria-label="View Booking">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
-        <circle cx="12" cy="12" r="3"/>
-    </svg>
-                                        View
-                                    </a>
+                                       class="admin-action-btn action-view mp-eye" title="View" aria-label="View">
+    <svg class="mp-eye-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+</a>
 
                                     @if(in_array($booking->status, ['confirmed', 'waiting']))
 

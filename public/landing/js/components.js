@@ -112,7 +112,7 @@
       <a class="see-all" href="#${roleHome(S.me())}-notifications">${esc(t('see_all'))}</a></div></div>`;
   }
   const roleHome = u => !u ? 'login' : u.role === 'admin' ? 'admin' : u.role === 'staff' ? 'staff' : 'visitor';
-  const brand = () => `<a class="brand" href="#home" aria-label="CMJ Q home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><b>${esc(t('brand'))}</b><small>${esc(t('brand_sub'))}</small></span></a>`;
+  const brand = () => `<a class="brand" href="#home" aria-label="CMJ Q home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-txt"><b class="brand-script">${SQ.lang === 'ar' ? 'متحف الأطفال' : 'Children’s Museum'}</b><small>${SQ.lang === 'ar' ? 'الأردن' : 'Jordan'} · ${esc(t('brand'))}</small></span></a>`;
 
   function navbar(route) {
     const me = null;
@@ -127,12 +127,13 @@
   function footer() {
     const M = SQ.config.museum, ar = SQ.lang === 'ar';
     const soc = [['facebook', M.social.facebook], ['instagram', M.social.instagram], ['youtube', M.social.youtube], ['xsoc', M.social.x], ['linkedin', M.social.linkedin]];
-    return `<footer class="footer"><div class="foot-in">
-      <div>${brand()}<p class="muted">${esc(t('s9_project'))}</p><p class="tagline">${esc(t('tagline'))}</p></div>
-      <div><h4>${esc(t('nav_contact'))}</h4><p>${icon('phone')}<span dir="ltr">${esc(M.phone)}</span></p><p>${icon('map')}${esc(ar ? M.address_ar : M.address_en)}</p><p>${icon('globe')}<a href="${M.website}" target="_blank" rel="noopener">cmj.jo</a></p></div>
-      <div><h4>${esc(t('nav_plan'))}</h4><a href="#plan">${esc(t('hours_title'))}</a><a href="#tickets">${esc(t('nav_tickets'))}</a><a href="#faq">${esc(t('nav_faq'))}</a><a href="#staff-register">${esc(t('staff_link'))}</a></div>
+    const nav = [['about', 'nav_about'], ['exhibitions', 'nav_exhibitions'], ['plan', 'nav_plan'], ['tickets', 'nav_tickets'], ['faq', 'nav_faq'], ['contact', 'nav_contact']];
+    return `<footer class="footer mp-foot"><div class="mp-foot-word" aria-hidden="true">${ar ? 'متحف الأطفال' : 'Children’s Museum'}</div><div class="foot-in">
+      <div class="mp-foot-brand">${brand()}<p class="tagline">${esc(t('tagline'))}</p><p class="muted">${esc(t('s9_project'))}</p></div>
+      <div><h4>${esc(ar ? 'استكشف' : 'Explore')}</h4>${nav.map(([r, k]) => `<a href="#${r}">${esc(t(k))}</a>`).join('')}</div>
+      <div><h4>${esc(t('nav_contact'))}</h4><p>${icon('phone')}<a href="${M.phoneHref}" dir="ltr">${esc(M.phone)}</a></p><p>${icon('map')}<span>${esc(ar ? M.address_ar : M.address_en)}</span></p><p>${icon('globe')}<a href="${M.website}" target="_blank" rel="noopener">cmj.jo</a></p><a href="#staff-register">${esc(t('staff_link'))}</a></div>
       <div><h4>${esc(t('follow'))}</h4><div class="socials">${soc.map(([i, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${i}">${icon(i)}</a>`).join('')}</div></div>
-    </div><div class="foot-base"><span>${esc(t('demo_label'))}</span><span>Museum data: cmj.jo · 2026</span></div></footer>`;
+    </div><div class="foot-base"><span>${esc(t('demo_label'))}</span><span>Museum data: cmj.jo · ${new Date().getFullYear()}</span></div></footer>`;
   }
   function dashLayout(role, route, title, body, actions) {
     const me = SQ.store.me();

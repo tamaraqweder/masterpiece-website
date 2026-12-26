@@ -1,0 +1,169 @@
+/*
+VOICE   The family's own corner of the museum: warm, bright, readable; the same voice as the public site.
+IDEA    A visitor's kit: ticket, passport, stamps; cards behave like paper tickets on a cream desk.
+PICTURE Each page's own content (tickets, booking steps, passport) carries the picture.
+COLOUR  Cream ground, navy ink, sun / sky / mint / coral accents; navy footer with the script watermark.
+TYPE    Great Vibes / Aref Ruqaa for the logo line; Plus Jakarta Sans / IBM Plex Sans Arabic for reading.
+LAYOUT  Top navigation, content up to 1320px, generous but not empty; phones stack everything.
+Scope: body.mp-visitor (layouts/visitor.blade.php). Loaded after every visitor page stylesheet.
+*/
+body.mp-visitor {
+  --ink: #243247; --ink-2: #172235; --ink-3: #101a2a; --cream: #fff9f0; --paper: #fffdf8;
+  --sky: #b9ddf5; --sky-2: #e8f3fb; --sky-ink: #2f6e9e; --sun: #ffda76; --sun-2: #fff3cf; --sun-ink: #8a6200;
+  --coral: #ffb5a7; --coral-2: #ffeee9; --coral-ink: #b9503c; --mint: #bce5d0; --mint-2: #e6f3ec; --mint-ink: #2c7a57;
+  --muted: #69727f; --line: #ece4d8; --line-2: #e2d8c9;
+  --script: 'Great Vibes', 'Segoe Script', cursive; --script-ar: 'Aref Ruqaa', 'IBM Plex Sans Arabic', serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased
+}
+body.mp-visitor :focus-visible { outline: 3px solid var(--sky-ink); outline-offset: 2px }
+
+/* logo */
+body.mp-visitor .brand { gap: 12px }
+body.mp-visitor .brand-mark { width: 40px; height: 40px; border-radius: 13px; box-shadow: 0 6px 16px rgb(36 50 71 / .1), inset 0 0 0 1px var(--line) }
+body.mp-visitor .mp-brand-txt { display: grid; line-height: 1 }
+body.mp-visitor .mp-script-logo { font-family: var(--script); font-weight: 400 !important; font-size: 29px !important; line-height: 1 !important; letter-spacing: 0; white-space: nowrap; color: var(--ink) }
+html[lang=ar] body.mp-visitor .mp-script-logo, html[dir=rtl] body.mp-visitor .mp-script-logo { font-family: var(--script-ar); font-weight: 700 !important; font-size: 23px !important; line-height: 1.3 !important }
+body.mp-visitor .mp-brand-txt small { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-top: 2px }
+
+/* nav */
+body.mp-visitor .nav { background: rgb(255 249 240 / .84); backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 1px 0 rgb(36 50 71 / .07) }
+body.mp-visitor .nav-links { background: rgb(255 255 255 / .6); border-radius: 999px; padding: 4px; box-shadow: inset 0 0 0 1px rgb(36 50 71 / .07) }
+body.mp-visitor .nav-links a { border-radius: 999px; transition: background .25s, color .25s }
+body.mp-visitor .nav-links a.on { background: var(--ink); color: #fff }
+body.mp-visitor .nav-links a.on::after { display: none }
+@media (max-width: 1060px) { body.mp-visitor .nav-links { background: #fff; border-radius: 22px; padding: 10px; box-shadow: 0 24px 60px rgb(36 50 71 / .18) } }
+@media (max-width: 520px) { body.mp-visitor .mp-script-logo { font-size: 23px !important } body.mp-visitor .mp-brand-txt small { display: none } }
+
+/* page enter */
+body.mp-visitor main.vh { animation: mpIn .7s var(--ease) both }
+@keyframes mpIn { from { opacity: 0; transform: translateY(10px) } }
+
+/* buttons */
+body.mp-visitor .btn { transition: transform .3s var(--ease), background .25s, box-shadow .25s }
+body.mp-visitor .btn.primary { background: var(--ink); color: #fff; box-shadow: 0 10px 24px rgb(36 50 71 / .2) }
+body.mp-visitor .btn.primary:hover { background: var(--ink-2); transform: translateY(-1px) }
+body.mp-visitor .btn:active { transform: scale(.97) }
+body.mp-visitor .btn.danger { background: var(--coral-2); color: var(--coral-ink); box-shadow: inset 0 0 0 1.5px #f3c9bf }
+body.mp-visitor .btn.danger:hover { background: var(--coral-ink); color: #fff }
+
+/* cards: paper-ticket feel */
+body.mp-visitor :is(.booking-card, .ticket-card, .stat-card, .summary-panel, .checkout-panel) { border-radius: 22px; transition: transform .35s var(--ease), box-shadow .35s }
+body.mp-visitor :is(.booking-card, .ticket-card):hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgb(36 50 71 / .1) }
+body.mp-visitor :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea):focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px rgb(185 221 245 / .6) }
+
+/* status text everywhere */
+body.mp-visitor :is(.status-text, .review-status) { font-weight: 700 }
+
+/* pagination */
+body.mp-visitor .pagination-link { border-radius: 12px; transition: background .2s, box-shadow .2s }
+body.mp-visitor .pagination-link.active { background: var(--ink); color: #fff }
+
+/* footer: navy with the script watermark, like the public site */
+body.mp-visitor .mp-foot { position: relative; overflow: hidden; background: var(--ink); color: #c9d2df; border: 0; padding-top: 0 }
+body.mp-visitor .mp-foot-word { font-family: var(--script); font-size: clamp(64px, 11vw, 180px); line-height: 1.1; text-align: center; white-space: nowrap; color: rgb(255 255 255 / .06); padding-top: 26px; margin-bottom: -.3em; pointer-events: none }
+html[lang=ar] body.mp-visitor .mp-foot-word { font-family: var(--script-ar); font-weight: 700; font-size: clamp(50px, 9vw, 140px) }
+body.mp-visitor .mp-foot .foot-in { position: relative; color: #aeb8c7 }
+body.mp-visitor .mp-foot a { color: #e9edf3 } body.mp-visitor .mp-foot a:hover { color: var(--sun) }
+body.mp-visitor .mp-foot .mp-script-logo { color: #fff } body.mp-visitor .mp-foot .mp-brand-txt small { color: #9aa6b8 }
+
+@media (prefers-reduced-motion: reduce) { body.mp-visitor *, body.mp-visitor *::before, body.mp-visitor *::after { animation: none !important; transition: none !important } }
+
+/* =====================================================================
+   Visitor pages: museum "kit" redesign
+   (my bookings, passports, rewards, reviews, notifications, profile, ticket,
+    booking flow). Same markup, new composition.
+   ===================================================================== */
+body.mp-visitor { --band: var(--sky-2); --acc: var(--sky); --acc-ink: var(--sky-ink) }
+body.mp-visitor :is(.passport-page, .ticket-page) { --band: var(--sun-2); --acc: var(--sun); --acc-ink: var(--sun-ink) }
+body.mp-visitor :is(.rewards-page, .profile-page) { --band: var(--mint-2); --acc: var(--mint); --acc-ink: var(--mint-ink) }
+body.mp-visitor :is(.reviews-page) { --band: var(--coral-2); --acc: var(--coral); --acc-ink: var(--coral-ink) }
+
+/* page header band: full-bleed colour field with soft shapes */
+body.mp-visitor :is(.visitor-page, .booking-page, .summary-page, .checkout-page) { position: relative; isolation: isolate }
+body.mp-visitor .visitor-page { max-width: 1240px; margin: 0 auto; padding: 46px clamp(16px, 3vw, 28px) 60px }
+body.mp-visitor .visitor-page::before { content: ''; position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; margin-left: -50vw; height: 300px;
+  background:
+    radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--acc) 85%, transparent) 0 70px, transparent 71px),
+    radial-gradient(circle at 80% 78%, rgb(255 255 255 / .55) 0 120px, transparent 121px),
+    radial-gradient(circle at 8% 110%, color-mix(in srgb, var(--acc) 55%, transparent) 0 160px, transparent 161px),
+    var(--band);
+  border-radius: 0 0 48px 48px }
+[dir=rtl] body.mp-visitor .visitor-page::before { transform: scaleX(-1) }
+body.mp-visitor .visitor-page > h1 { position: relative; font-size: clamp(36px, 4.6vw, 62px); font-weight: 500; letter-spacing: -.035em; line-height: 1.05; margin: 0 0 10px; color: var(--ink); max-width: 18ch }
+html[lang=ar] body.mp-visitor .visitor-page > h1 { letter-spacing: 0; line-height: 1.3 }
+body.mp-visitor .visitor-page > h1::before { content: ''; display: block; width: 46px; height: 6px; border-radius: 6px; background: var(--acc-ink); margin-bottom: 18px }
+body.mp-visitor .visitor-page > p { font-size: 17px; color: #3e4a5c; max-width: 56ch; margin: 0 0 30px }
+body.mp-visitor .visitor-page h2 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; letter-spacing: -.02em; margin: 34px 0 14px }
+body.mp-visitor .visitor-page h3 { font-weight: 700 }
+
+/* metric tiles: like museum tickets */
+body.mp-visitor .visitor-page .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; margin: 0 0 26px }
+body.mp-visitor .visitor-page .metric-grid > * { --t: var(--sky); position: relative; overflow: hidden; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; min-height: 112px; padding: 18px 20px; margin: 0; background: #fff; border: 0; border-radius: 22px; box-shadow: 0 1px 2px rgb(36 50 71 / .05), 0 12px 30px rgb(36 50 71 / .07) }
+body.mp-visitor .visitor-page .metric-grid > :nth-child(4n+2) { --t: var(--sun) } body.mp-visitor .visitor-page .metric-grid > :nth-child(4n+3) { --t: var(--mint) } body.mp-visitor .visitor-page .metric-grid > :nth-child(4n+4) { --t: var(--coral) }
+body.mp-visitor .visitor-page .metric-grid > *::before { content: ''; position: absolute; inset-inline-end: -30px; top: -30px; width: 96px; height: 96px; border-radius: 50%; background: var(--t); opacity: .55 }
+body.mp-visitor .visitor-page .metric-grid > *::after { content: ''; position: absolute; inset-inline: 18px; bottom: 0; height: 8px; background: radial-gradient(circle at 5px 8px, var(--cream) 4.5px, transparent 5px) 0 0 / 14px 8px repeat-x }
+body.mp-visitor .visitor-page .metric-grid :is(h2, strong) { position: relative; font-size: clamp(30px, 3vw, 42px); font-weight: 600; letter-spacing: -.04em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums }
+body.mp-visitor .visitor-page .metric-grid h3 { position: relative; margin: 0; font-size: 13.5px; font-weight: 600; color: var(--muted) }
+
+/* filter forms that sit directly on the page */
+body.mp-visitor .visitor-page > form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; width: fit-content; max-width: 100%; margin: 0 0 20px; padding: 10px 12px 10px 18px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line) }
+body.mp-visitor .visitor-page > form label { margin: 0; font-weight: 600 }
+body.mp-visitor .visitor-page > form select { width: auto; min-width: 180px; margin: 0; border-radius: 999px }
+body.mp-visitor .visitor-page :is(input:not([type=radio]):not([type=checkbox]):not([type=hidden]), select, textarea) { min-height: 48px; padding: 11px 14px; border-radius: 14px; border: 1.5px solid var(--line-2); background: #fff; font-size: 15.5px; transition: border-color .2s, box-shadow .2s }
+body.mp-visitor .visitor-page textarea { min-height: 120px }
+body.mp-visitor .visitor-page form label { font-size: 13.5px; color: #3e4a5c }
+
+/* cards: paper sheets with a coloured stub */
+body.mp-visitor .visitor-page :is(.booking-card, .ticket-card):not(.metric-grid > *), body.mp-visitor .visitor-page .booking-details { position: relative; background: #fff; border: 0; border-radius: 24px; padding: 22px 24px; margin: 0 0 14px; box-shadow: 0 1px 2px rgb(36 50 71 / .05), 0 12px 30px rgb(36 50 71 / .07) }
+body.mp-visitor .visitor-page .tickets-grid:not(.metric-grid) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; margin: 0 0 26px }
+body.mp-visitor .visitor-page .tickets-grid:not(.metric-grid) > * { margin: 0 }
+body.mp-visitor .visitor-page .tickets-grid:not(.metric-grid) > :is(.booking-card, .ticket-card) { border-top: 6px solid var(--acc) }
+body.mp-visitor .visitor-page .tickets-grid:not(.metric-grid) > :nth-child(3n+2) { border-top-color: var(--sun) } body.mp-visitor .visitor-page .tickets-grid:not(.metric-grid) > :nth-child(3n) { border-top-color: var(--coral) }
+body.mp-visitor .visitor-page :is(.booking-card, .ticket-card, .booking-details) h3 { font-size: 19px; margin: 0 0 10px }
+body.mp-visitor .visitor-page :is(.booking-card, .ticket-card) > p { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 15px }
+body.mp-visitor .visitor-page :is(.booking-card, .ticket-card) > p:last-of-type { border-bottom: 0 }
+body.mp-visitor .visitor-page :is(.booking-card, .ticket-card) > p > span:first-child { color: var(--muted) }
+body.mp-visitor .visitor-page progress { width: 100%; height: 10px; border: 0; border-radius: 99px; background: var(--cream); overflow: hidden; margin: 10px 0 4px; -webkit-appearance: none; appearance: none }
+body.mp-visitor .visitor-page progress::-webkit-progress-bar { background: var(--cream); border-radius: 99px }
+body.mp-visitor .visitor-page progress::-webkit-progress-value { background: linear-gradient(90deg, var(--sun), #f2b632); border-radius: 99px }
+body.mp-visitor .visitor-page progress::-moz-progress-bar { background: linear-gradient(90deg, var(--sun), #f2b632); border-radius: 99px }
+
+/* booking list rows (My Bookings): a horizontal ticket */
+body.mp-visitor .my-bookings-page > .booking-details { display: grid; grid-template-columns: minmax(180px, 1.2fr) repeat(4, minmax(110px, 1fr)); align-items: center; gap: 4px 18px; padding: 18px 22px; padding-inline-start: 30px; overflow: hidden }
+body.mp-visitor .my-bookings-page > .booking-details::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 10px; background: var(--sun) }
+body.mp-visitor .my-bookings-page > .booking-details:nth-of-type(3n+2)::before { background: var(--sky) } body.mp-visitor .my-bookings-page > .booking-details:nth-of-type(3n)::before { background: var(--mint) }
+body.mp-visitor .my-bookings-page > .booking-details h3 { margin: 0; font-size: 18px; font-variant-numeric: tabular-nums; letter-spacing: .01em }
+body.mp-visitor .my-bookings-page > .booking-details > p { margin: 0; display: grid; font-size: 15px; font-weight: 600 }
+body.mp-visitor .my-bookings-page > .booking-details > p > strong { font-size: 12px; font-weight: 600; color: var(--muted) }
+body.mp-visitor .my-bookings-page > .booking-details > :is(a, form) { grid-row: 2; margin: 8px 0 0 !important; justify-self: start }
+body.mp-visitor .my-bookings-page > .booking-details > a:first-of-type { grid-column: 1 }
+body.mp-visitor .my-bookings-page > .booking-details > form { margin: 8px 0 0; display: inline-flex }
+@media (max-width: 860px) { body.mp-visitor .my-bookings-page > .booking-details { grid-template-columns: repeat(2, minmax(0, 1fr)) } body.mp-visitor .my-bookings-page > .booking-details h3 { grid-column: 1 / -1 } body.mp-visitor .my-bookings-page > .booking-details > :is(a, form) { grid-row: auto } }
+
+/* buttons inside visitor pages */
+body.mp-visitor .visitor-page :is(.btn, .booking-btn, .booking-back) { min-height: 44px; padding: 10px 20px; margin: 4px 6px 4px 0; border-radius: 999px; font-size: 14px; font-weight: 600; transition: transform .3s var(--ease), background .25s, box-shadow .25s }
+body.mp-visitor .visitor-page .booking-back { background: #fff; color: var(--ink); border: 0; box-shadow: inset 0 0 0 1.5px var(--line-2) }
+body.mp-visitor .visitor-page .booking-back:hover { box-shadow: inset 0 0 0 1.5px var(--ink); transform: translateY(-1px) }
+body.mp-visitor .visitor-page :is(.btn.primary, .booking-btn) { background: var(--ink); border: 0; box-shadow: 0 10px 22px rgb(36 50 71 / .2) }
+body.mp-visitor .visitor-page :is(.btn.primary, .booking-btn):hover { background: var(--ink-2); transform: translateY(-1px) }
+body.mp-visitor .visitor-page .btn.danger { background: var(--coral-2); color: var(--coral-ink) !important; border: 0; box-shadow: inset 0 0 0 1.5px #f3c9bf }
+
+/* review stars + status words */
+body.mp-visitor .visitor-page .review-stars { color: #f2b632; font-size: 20px; letter-spacing: 2px }
+body.mp-visitor .visitor-page :is(.review-status, .status-text) { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--cream); font-size: 13px }
+body.mp-visitor .visitor-page .review-status.approved { background: var(--mint-2); color: var(--mint-ink) } body.mp-visitor .visitor-page .review-status.pending { background: var(--sun-2); color: var(--sun-ink) } body.mp-visitor .visitor-page .review-status.rejected { background: var(--coral-2); color: var(--coral-ink) }
+
+/* QR / ticket pages */
+body.mp-visitor .visitor-page .qr-container { display: grid; place-items: center; width: fit-content; margin: 18px auto; padding: 18px; border-radius: 26px; background: #fff; box-shadow: 0 20px 50px rgb(36 50 71 / .12), inset 0 0 0 1px var(--line) }
+body.mp-visitor .visitor-page :is(.result-card) { border-radius: 28px }
+body.mp-visitor .visitor-page :is(.booking-table, table) { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line) }
+body.mp-visitor .visitor-page :is(th) { padding: 11px 14px; background: var(--cream); font-size: 12.5px; color: var(--muted); text-align: start }
+body.mp-visitor .visitor-page :is(td) { padding: 12px 14px; border-top: 1px solid var(--line) }
+
+/* empty state */
+body.mp-visitor :is(.empty-state) { padding: 34px 18px; border-radius: 22px; text-align: center; background: #fff; border: 1.5px dashed var(--line-2); color: var(--muted) }
+
+/* booking flow pages get the same band */
+body.mp-visitor :is(.booking-page, .summary-page, .checkout-page)::before { content: ''; position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; margin-left: -50vw; height: 260px; background: radial-gradient(circle at 90% 20%, var(--sun) 0 64px, transparent 65px), radial-gradient(circle at 6% 120%, var(--sky) 0 150px, transparent 151px), var(--sun-2); border-radius: 0 0 48px 48px }
+body.mp-visitor :is(.booking-heading, .summary-heading, .checkout-heading) h1 { font-weight: 500 !important; letter-spacing: -.035em }

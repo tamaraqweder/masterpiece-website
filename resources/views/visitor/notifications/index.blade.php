@@ -1,17 +1,14 @@
-
 @extends('layouts.visitor')
 
 @section('title', 'Notifications')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/visitor/remaining-base.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/visitor/notifications.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/masterpiece/visitor-pages.css') }}">
 @endpush
 
 @section('content')
 
 @php
-
     $notificationTitles = [
         'Payment Successful' => 'تم الدفع بنجاح',
         'Booking Confirmed' => 'تم تأكيد الحجز',
@@ -22,220 +19,151 @@
         'Review Rejected' => 'تم رفض التقييم',
     ];
 
+    // Display-only: pick an icon tone from the notification title.
+    $toneFor = function ($title) {
+        $t = strtolower((string) $title);
+
+        return match (true) {
+            str_contains($t, 'payment') => ['sun', '◈'],
+            str_contains($t, 'cancel'), str_contains($t, 'expire'), str_contains($t, 'reject') => ['coral', '!'],
+            str_contains($t, 'reward') => ['mint', '★'],
+            str_contains($t, 'review') => ['sky', '❝'],
+            str_contains($t, 'confirm') => ['mint', '✓'],
+            default => ['sky', '•'],
+        };
+    };
 @endphp
 
-<div class="booking-container visitor-page notifications-page">
+<div class="vk-page vk-notifications">
 
-    <h1 data-en="Notifications"
-        data-ar="الإشعارات">
-
-        Notifications
-
-    </h1>
-
-    <p data-en="Stay updated with your museum visits and activities."
-       data-ar="تابع آخر المستجدات المتعلقة بزياراتك وأنشطتك في المتحف.">
-
-        Stay updated with your museum visits and activities.
-
-    </p>
+    @include('visitor.partials.hero', [
+        'tone' => 'sky',
+        'art' => 'bell',
+        'photo' => 'exhibits/tech.jpg',
+        'script' => ['News from the museum', 'أخبار من المتحف'],
+        'title' => ['Notifications', 'الإشعارات'],
+        'lead' => ['Stay updated with your museum visits and activities.', 'تابع آخر المستجدات المتعلقة بزياراتك وأنشطتك في المتحف.'],
+        'stats' => [
+            ['Total Notifications', 'إجمالي الإشعارات', $totalNotifications],
+            ['Unread', 'غير مقروءة', $unreadNotifications],
+            ['Read', 'مقروءة', $readNotifications],
+        ],
+    ])
 
     @if(session('success'))
-    <div data-cmj-popup="success" hidden>
-        {{ session('success') }}
-    </div>
-@endif
-
-
-    {{-- Statistics --}}
-
-    <div class="stats-grid metric-grid">
-
-        <div class="stat-card">
-
-            <h3 data-en="Total Notifications"
-                data-ar="إجمالي الإشعارات">
-
-                Total Notifications
-
-            </h3>
-
-            <h2>{{ $totalNotifications }}</h2>
-
+        <div data-cmj-popup="success" hidden>
+            {{ session('success') }}
         </div>
-
-        <div class="stat-card">
-
-            <h3 data-en="Unread"
-                data-ar="غير مقروءة">
-
-                Unread
-
-            </h3>
-
-            <h2>{{ $unreadNotifications }}</h2>
-
-        </div>
-
-        <div class="stat-card">
-
-            <h3 data-en="Read"
-                data-ar="مقروءة">
-
-                Read
-
-            </h3>
-
-            <h2>{{ $readNotifications }}</h2>
-
-        </div>
-
-    </div>
-
-
-    {{-- Mark All as Read --}}
-
-    @if($unreadNotifications > 0)
-
-        <form method="POST"
-              action="{{ route('visitor.notifications.readAll') }}">
-
-            @csrf
-            @method('PATCH')
-
-            <button type="submit"
-                    class="btn primary"
-                    data-en="Mark All as Read"
-                    data-ar="تحديد الكل كمقروء">
-
-                Mark All as Read
-
-            </button>
-
-        </form>
-
     @endif
 
+    <div class="vk-body vk-body--narrow">
 
-    {{-- All Notifications --}}
+        <div class="vk-section-head">
+            <h2 data-en="All Notifications" data-ar="جميع الإشعارات">All Notifications</h2>
 
-    <h2 data-en="All Notifications"
-        data-ar="جميع الإشعارات">
-
-        All Notifications
-
-    </h2>
-
-    @forelse($notifications as $notification)
-
-        <div class="booking-card">
-
-            <h3 data-en="{{ $notification->title }}"
-                data-ar="{{ \App\Services\NotificationTranslationService::title($notification->title) }}">
-
-                {{ $notification->title }}
-
-            </h3>
-
-            <p dir="auto"
-   data-en="{{ $notification->message }}"
-   data-ar="{{ \App\Services\NotificationTranslationService::message($notification->message) }}">
-
-                {{ $notification->message }}
-
-            </p>
-
-            @if($notification->created_at)
-
-                @php
-
-                    $notificationDate = $notification->created_at;
-
-                    $arabicDate = $notificationDate
-                        ->copy()
-                        ->locale('ar')
-                        ->translatedFormat('d F Y');
-
-                    $arabicTime = $notificationDate->format('h:i')
-                        . ($notificationDate->format('A') === 'AM'
-                            ? ' صباحاً'
-                            : ' مساءً');
-
-                @endphp
-
-                <p data-en="{{ $notificationDate->format('d M Y - h:i A') }}"
-                   data-ar="{{ $arabicDate }} - {{ $arabicTime }}">
-
-                    {{ $notificationDate->format('d M Y - h:i A') }}
-
-                </p>
-
-            @endif
-
-
-            {{-- Notification Status --}}
-
-            @if($notification->is_read)
-
-                <span data-en="Read"
-                      data-ar="مقروء">
-
-                    Read
-
-                </span>
-
-            @else
-
-                <span class="status-text"
-                      data-en="Unread"
-                      data-ar="غير مقروء">
-
-                    Unread
-
-                </span>
-
+            {{-- Mark All as Read --}}
+            @if($unreadNotifications > 0)
                 <form method="POST"
-                      action="{{ route('visitor.notifications.read', $notification->id) }}">
-
+                      action="{{ route('visitor.notifications.readAll') }}">
                     @csrf
                     @method('PATCH')
-
                     <button type="submit"
-                            class="btn primary"
-                            data-en="Mark as Read"
-                            data-ar="تحديد كمقروء">
-
-                        Mark as Read
-
+                            class="vk-btn vk-btn--ink"
+                            data-en="Mark All as Read"
+                            data-ar="تحديد الكل كمقروء">
+                        Mark All as Read
                     </button>
-
                 </form>
-
             @endif
-
         </div>
 
-    @empty
+        <ol class="vk-feed">
 
-        <div class="booking-card">
+            @forelse($notifications as $notification)
 
-            <p data-en="You have no notifications yet."
-               data-ar="لا توجد لديك إشعارات حتى الآن.">
+                @php [$tone, $glyph] = $toneFor($notification->title); @endphp
 
-                You have no notifications yet.
+                <li class="vk-feed-item {{ $notification->is_read ? 'is-read' : 'is-unread' }}">
 
-            </p>
+                    <span class="vk-feed-icon vk-tone-{{ $tone }}" aria-hidden="true">{{ $glyph }}</span>
 
+                    <div class="vk-feed-body">
+
+                        <div class="vk-feed-top">
+                            <h3 data-en="{{ $notification->title }}"
+                                data-ar="{{ \App\Services\NotificationTranslationService::title($notification->title) }}">
+                                {{ $notification->title }}
+                            </h3>
+
+                            {{-- Notification Status --}}
+                            @if($notification->is_read)
+                                <span class="vk-read-tag" data-en="Read" data-ar="مقروء">Read</span>
+                            @else
+                                <span class="vk-status" data-status="unread">
+                                    <i aria-hidden="true"></i>
+                                    <span data-en="Unread" data-ar="غير مقروء">Unread</span>
+                                </span>
+                            @endif
+                        </div>
+
+                        <p dir="auto"
+                           data-en="{{ $notification->message }}"
+                           data-ar="{{ \App\Services\NotificationTranslationService::message($notification->message) }}">
+                            {{ $notification->message }}
+                        </p>
+
+                        <div class="vk-feed-foot">
+                            @if($notification->created_at)
+                                @php
+                                    $notificationDate = $notification->created_at;
+                                    $arabicDate = $notificationDate->copy()->locale('ar')->translatedFormat('d F Y');
+                                    $arabicTime = $notificationDate->format('h:i')
+                                        . ($notificationDate->format('A') === 'AM' ? ' صباحاً' : ' مساءً');
+                                @endphp
+                                <time datetime="{{ $notificationDate->toIso8601String() }}"
+                                      data-en="{{ $notificationDate->format('d M Y - h:i A') }}"
+                                      data-ar="{{ $arabicDate }} - {{ $arabicTime }}">
+                                    {{ $notificationDate->format('d M Y - h:i A') }}
+                                </time>
+                            @endif
+
+                            @unless($notification->is_read)
+                                <form method="POST"
+                                      action="{{ route('visitor.notifications.read', $notification->id) }}">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit"
+                                            class="vk-link"
+                                            data-en="Mark as Read"
+                                            data-ar="تحديد كمقروء">
+                                        Mark as Read
+                                    </button>
+                                </form>
+                            @endunless
+                        </div>
+
+                    </div>
+
+                </li>
+
+            @empty
+
+                <li class="vk-empty">
+                    <img src="{{ asset('landing/images/exhibits/library.jpg') }}" alt="" aria-hidden="true">
+                    <p data-en="You have no notifications yet."
+                       data-ar="لا توجد لديك إشعارات حتى الآن.">
+                        You have no notifications yet.
+                    </p>
+                </li>
+
+            @endforelse
+
+        </ol>
+
+        {{-- Pagination --}}
+        <div class="vk-pager">
+            {{ $notifications->links('components.pagination.visitor') }}
         </div>
-
-    @endforelse
-
-
-    {{-- Pagination --}}
-
-    <div class="pagination-container">
-
-        {{ $notifications->links('components.pagination.visitor') }}
 
     </div>
 

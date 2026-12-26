@@ -1,0 +1,175 @@
+/*
+VOICE   The museum floor team: fast, friendly, readable at arm's length on a tablet at the gate.
+IDEA    A gate-keeper's clipboard: mint operations colour, big counts, status tags you can read from a step away.
+PICTURE The live numbers and queues themselves; the scanner card is the hero of its page.
+COLOUR  Cream ground, white sheets, navy ink sidebar; mint marks the active area; sky / sun / coral for status.
+TYPE    Great Vibes / Aref Ruqaa for the logo only; Plus Jakarta Sans / IBM Plex Sans Arabic for work.
+LAYOUT  Fixed sidebar (slides in on tablets and phones), sticky topbar, content max 1440px.
+Scope: body.mp-staff (layouts/staff.blade.php). Loaded after every staff page stylesheet.
+*/
+body.mp-staff {
+  --ink: #243247; --ink-2: #172235; --soft-ink: #4a5566; --muted: #69727f;
+  --cream: #fff9f0; --paper: #fffdf8; --line: #ece4d8; --line-2: #e2d8c9; --hover: #fbf6ee;
+  --sky-c: #b9ddf5; --sky-l: #e8f3fb; --sky-d: #2f6e9e; --sun: #ffda76; --sun-l: #fff3cf; --sun-d: #8a6200;
+  --mint: #bce5d0; --mint-l: #e6f3ec; --mint-d: #2c7a57; --coral-c: #ffb5a7; --coral-l: #ffeee9; --coral-d: #b9503c;
+  --navy: var(--ink); --sky: var(--sky-l); --yellow: var(--sun-l); --coral: var(--coral-l);
+  --f: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; --f-ar: 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif;
+  --script: 'Great Vibes', 'Segoe Script', cursive; --script-ar: 'Aref Ruqaa', serif;
+  --r: 20px; --ease: cubic-bezier(.2, .8, .2, 1); --side: 264px;
+  --sheet-shadow: 0 1px 2px rgb(36 50 71 / .04), 0 8px 28px rgb(36 50 71 / .05);
+  margin: 0; background: var(--cream); color: var(--ink); font-family: var(--f); font-size: 15px; -webkit-font-smoothing: antialiased; overflow-x: clip
+}
+html[dir=rtl] body.mp-staff { font-family: var(--f-ar) }
+body.mp-staff :is(input, select, textarea, button) { font-family: inherit }
+body.mp-staff :focus-visible { outline: 3px solid var(--sky-d); outline-offset: 2px }
+
+/* ================= sidebar ================= */
+body.mp-staff .sidebar { position: fixed; inset-block: 0; inset-inline-start: 0; inset-inline-end: auto; width: var(--side); padding: 18px 14px; background: linear-gradient(180deg, var(--ink), var(--ink-2)); color: #dfe5ee; display: flex; flex-direction: column; gap: 4px; z-index: 60; transition: transform .35s var(--ease) }
+body.mp-staff .brand { display: flex; gap: 12px; align-items: center; padding: 6px 8px 22px; text-decoration: none; color: #fff }
+body.mp-staff .mp-logo-mark { width: 42px; height: 42px; flex: none; border-radius: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 8px; background: #fff }
+body.mp-staff .mp-logo-mark i { border-radius: 50%; background: var(--sky-c) } body.mp-staff .mp-logo-mark i:nth-child(2) { background: var(--sun) } body.mp-staff .mp-logo-mark i:nth-child(3) { background: var(--coral-c); grid-column: span 2; border-radius: 6px }
+body.mp-staff .brand h2 { margin: 0; font-family: var(--script); font-weight: 400; font-size: 28px; line-height: 1; color: #fff; white-space: nowrap }
+html[dir=rtl] body.mp-staff .brand h2 { font-family: var(--script-ar); font-weight: 700; font-size: 22px; line-height: 1.35 }
+body.mp-staff .brand p { margin: 3px 0 0; font-size: 11.5px; font-weight: 600; color: var(--mint) }
+body.mp-staff .sidebar nav { display: grid; gap: 2px }
+body.mp-staff .sidebar nav a { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 10px 12px; border-radius: 14px; color: #c9d2df; font-weight: 500; font-size: 14.5px; text-decoration: none; transition: background .25s, color .25s }
+body.mp-staff .sidebar nav a svg, body.mp-staff .logout-form svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+body.mp-staff .sidebar nav a:hover { background: rgb(255 255 255 / .07); color: #fff }
+body.mp-staff .sidebar nav a.active { background: var(--mint); color: var(--ink); font-weight: 700; box-shadow: 0 8px 20px rgb(0 0 0 / .18) }
+body.mp-staff .mp-side-card { margin-top: auto; display: grid; gap: 2px; padding: 16px; border-radius: 18px; background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08) }
+body.mp-staff .mp-side-card b { color: #fff; font-size: 14px } body.mp-staff .mp-side-card span { font-size: 12.5px; color: #aeb8c7 }
+body.mp-staff .mp-side-card a { margin-top: 10px; display: inline-flex; justify-content: center; min-height: 40px; align-items: center; border-radius: 999px; background: var(--mint); color: var(--ink); font-weight: 700; font-size: 13.5px; text-decoration: none }
+body.mp-staff .logout-form { margin: 10px 0 0 }
+body.mp-staff .logout-form button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 10px 12px; border: 0; border-radius: 14px; background: transparent; color: #c9d2df; font-size: 14.5px; cursor: pointer }
+body.mp-staff .logout-form button:hover { background: rgb(255 181 167 / .14); color: var(--coral-c) }
+body.mp-staff .mp-scrim { position: fixed; inset: 0; z-index: 55; background: rgb(23 34 53 / .4); backdrop-filter: blur(3px) }
+
+/* ================= topbar ================= */
+body.mp-staff .main-content { margin: 0; margin-inline-start: var(--side); min-height: 100vh; min-width: 0 }
+body.mp-staff .topbar { position: sticky; top: 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 74px; padding: 12px clamp(16px, 2.6vw, 36px); background: rgb(255 249 240 / .85); backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid rgb(36 50 71 / .07) }
+body.mp-staff .mp-top-left { display: flex; align-items: center; gap: 12px; min-width: 0 }
+body.mp-staff .mp-top-left strong { display: block; font-size: 18px; font-weight: 700; letter-spacing: -.01em }
+body.mp-staff .topbar p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted) }
+body.mp-staff .mp-burger { display: none; width: 44px; height: 44px; place-items: center; border: 0; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); cursor: pointer; flex: none }
+body.mp-staff .mp-burger svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round }
+body.mp-staff .staff-account { display: flex; align-items: center; gap: 10px }
+body.mp-staff #visitor-language { min-height: 40px; padding: 8px 16px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer }
+body.mp-staff .avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: var(--ink); font-weight: 700 }
+body.mp-staff .mp-me strong { display: block; font-size: 14px; line-height: 1.2 } body.mp-staff .mp-me p { margin: 0 }
+body.mp-staff .page-content { max-width: 1440px; margin: 0 auto; padding: clamp(18px, 2.6vw, 36px); animation: mpIn .6s var(--ease) both }
+@keyframes mpIn { from { opacity: 0; transform: translateY(10px) } }
+
+@media (max-width: 1000px) {
+  body.mp-staff .sidebar { transform: translateX(-105%); box-shadow: 0 0 70px rgb(0 0 0 / .35) }
+  html[dir=rtl] body.mp-staff .sidebar { transform: translateX(105%) }
+  body.mp-staff .sidebar.open { transform: none }
+  body.mp-staff .main-content { margin-inline-start: 0 }
+  body.mp-staff .mp-burger { display: inline-grid }
+}
+@media (max-width: 560px) { body.mp-staff .mp-me, body.mp-staff .topbar p { display: none } }
+
+/* ================= page heading ================= */
+body.mp-staff .page-content :is(.page-heading, .scanner-heading, .reward-heading, .profile-header) { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px }
+body.mp-staff .page-content .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--mint-d); margin-bottom: 6px }
+body.mp-staff .page-content .eyebrow::before { content: ''; width: 20px; height: 2px; border-radius: 2px; background: currentColor }
+body.mp-staff .page-content :is(.page-heading, .scanner-heading, .reward-heading) h1 { margin: 0 0 6px; font-size: clamp(28px, 2.8vw, 40px); font-weight: 500; letter-spacing: -.03em; line-height: 1.1 }
+html[dir=rtl] body.mp-staff .page-content h1 { letter-spacing: 0; line-height: 1.35 }
+body.mp-staff .page-content :is(.page-heading, .scanner-heading, .reward-heading) p { margin: 0; color: var(--soft-ink); font-size: 15.5px }
+body.mp-staff .page-content .date-badge { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; font-size: 14px; white-space: nowrap }
+body.mp-staff .page-content .date-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--mint-d); box-shadow: 0 0 0 4px rgb(44 122 87 / .15) }
+
+/* ================= stat cards ================= */
+body.mp-staff .page-content .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 22px }
+body.mp-staff .page-content .stat-card { --acc: var(--sky-c); position: relative; overflow: hidden; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; min-height: 104px; padding: 18px 20px; border-radius: var(--r); background: #fff; border: 1px solid var(--line); box-shadow: var(--sheet-shadow); transition: transform .35s var(--ease), box-shadow .35s }
+body.mp-staff .page-content .stat-card:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgb(36 50 71 / .09) }
+body.mp-staff .page-content .stat-card::after { content: ''; position: absolute; inset-inline-end: -26px; top: -26px; width: 86px; height: 86px; border-radius: 50%; background: var(--acc); opacity: .35 }
+body.mp-staff .page-content .stat-card.yellow { --acc: var(--sun) } body.mp-staff .page-content .stat-card.cream { --acc: var(--mint) } body.mp-staff .page-content .stat-card.coral { --acc: var(--coral-c) }
+body.mp-staff .page-content .stat-card h2 { margin: 0; font-size: clamp(28px, 2.6vw, 38px); font-weight: 600; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink) }
+body.mp-staff .page-content .stat-card p { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--muted) }
+
+/* ================= sheets ================= */
+body.mp-staff .page-content :is(.table-card, .scanner-card, .profile-card, .reward-section, .booking-section, .history-section, .explorer-panel, .booking-result, .scanner-guide) { background: #fff; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--sheet-shadow); padding: clamp(16px, 2vw, 24px); margin-bottom: 18px }
+body.mp-staff .page-content :is(.section-heading, .queue-table-heading, .profile-card-heading, .results-heading, .result-heading) { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line) }
+body.mp-staff .page-content :is(.section-heading, .queue-table-heading, .profile-card-heading, .results-heading) h2 { margin: 0 0 2px; font-size: 19px; font-weight: 700 }
+body.mp-staff .page-content :is(.section-heading, .queue-table-heading, .profile-card-heading, .results-heading) p { margin: 0; color: var(--muted); font-size: 14px }
+body.mp-staff .page-content .queue-count { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 10px; border-radius: 999px; background: var(--mint-l); color: var(--mint-d); font-weight: 700 }
+
+/* ================= forms ================= */
+body.mp-staff .page-content :is(.filter-form, .queue-filters, .reward-search-form) { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 14px; margin-bottom: 18px; border-radius: 18px; background: var(--hover); border: 1px solid var(--line) }
+body.mp-staff .page-content .filter-group { display: grid; gap: 6px; flex: 1 1 170px }
+body.mp-staff .page-content :is(.filter-group, .profile-field, .reward-search) label { font-size: 13px; font-weight: 600; color: var(--soft-ink) }
+body.mp-staff .page-content :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea) { width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line-2); background: #fff; color: var(--ink); font-size: 15px; box-shadow: none; transition: border-color .2s, box-shadow .2s }
+body.mp-staff .page-content :is(input, select, textarea):focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px rgb(188 229 208 / .7) }
+body.mp-staff .page-content .search-input { min-height: 54px; font-size: 16px }
+body.mp-staff .page-content :is(.filter-actions, .scanner-actions) { display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
+
+/* ================= buttons ================= */
+body.mp-staff .page-content :is(.queue-btn, .scanner-btn, .profile-button, .redeem-button) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 0; font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .25s var(--ease), background .2s, box-shadow .2s; background: var(--ink); color: #fff; box-shadow: 0 8px 20px rgb(36 50 71 / .18) }
+body.mp-staff .page-content :is(.queue-btn, .scanner-btn, .profile-button, .redeem-button):hover { transform: translateY(-1px); background: var(--ink-2) }
+body.mp-staff .page-content :is(.queue-btn, .scanner-btn, .profile-button, .redeem-button):active { transform: scale(.97) }
+body.mp-staff .page-content :is(.queue-btn.secondary, .scanner-btn.secondary) { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-2) }
+body.mp-staff .page-content :is(.queue-btn.secondary, .scanner-btn.secondary):hover { box-shadow: inset 0 0 0 1.5px var(--ink); background: #fff }
+body.mp-staff .page-content :is(.queue-btn.complete, .redeem-button) { background: var(--mint-d); box-shadow: 0 8px 20px rgb(44 122 87 / .25) }
+body.mp-staff .page-content .queue-btn.inside { background: var(--sky-d) }
+body.mp-staff .page-content tbody .queue-btn { min-height: 38px; padding: 7px 14px; font-size: 13px }
+
+/* ================= tables ================= */
+body.mp-staff .page-content .table-responsive { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line) }
+body.mp-staff .page-content table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14.5px; background: #fff; margin: 0 }
+body.mp-staff .page-content thead th { padding: 13px 16px; background: var(--hover); color: var(--muted); font-size: 12.5px; font-weight: 700; text-align: start; white-space: nowrap; border: 0; border-bottom: 1px solid var(--line) }
+body.mp-staff .page-content tbody td { padding: 14px 16px; border: 0; border-bottom: 1px solid var(--line); vertical-align: middle; background: transparent }
+body.mp-staff .page-content tbody tr:last-child td { border-bottom: 0 }
+body.mp-staff .page-content tbody tr:hover td { background: #fffcf6 }
+body.mp-staff .page-content :is(.booking-reference, .visitor-number) { font-weight: 700; font-variant-numeric: tabular-nums }
+body.mp-staff .page-content .visitor-name { font-weight: 600 }
+
+/* ================= status ================= */
+body.mp-staff .page-content :is(span.status, .account-status) { --c: var(--muted); --b: #f1ede6; display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 10px; border-radius: 999px; background: var(--b); color: var(--c); font-size: 12.5px; font-weight: 700; white-space: nowrap; border: 0 }
+body.mp-staff .page-content :is(span.status, .account-status)::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor }
+body.mp-staff .page-content :is(span.status, .account-status):is(.confirmed, .active, .approved) { --c: var(--mint-d); --b: var(--mint-l) }
+body.mp-staff .page-content span.status:is(.pending, .waiting) { --c: var(--sun-d); --b: var(--sun-l) }
+body.mp-staff .page-content span.status:is(.inside, .completed) { --c: var(--sky-d); --b: var(--sky-l) }
+body.mp-staff .page-content span.status:is(.cancelled, .absent, .rejected) { --c: var(--coral-d); --b: var(--coral-l) }
+
+/* ================= details ================= */
+body.mp-staff .page-content :is(.booking-details-grid, .profile-grid, .achievement-grid, .passport-stats) { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px }
+body.mp-staff .page-content :is(.detail-item, .booking-detail, .achievement-card, .points-box, .level-box) { padding: 14px 16px; border-radius: 14px; background: var(--hover); border: 1px solid var(--line) }
+body.mp-staff .page-content :is(.detail-item, .booking-detail) > :first-child { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px }
+body.mp-staff .page-content :is(.detail-item, .booking-detail) > :last-child { font-weight: 600; overflow-wrap: anywhere }
+body.mp-staff .page-content :is(.profile-avatar, .profile-icon, .voucher-icon, .medal-icon, .passport-icon) { border-radius: 50%; background: var(--mint); color: var(--ink) }
+body.mp-staff .page-content :is(.empty-state, .scanner-empty, .reward-empty, .history-empty) { padding: 36px 16px; text-align: center; color: var(--muted); border-radius: 18px; background: var(--hover); border: 1.5px dashed var(--line-2) }
+body.mp-staff .page-content .timeline-dot { background: var(--mint-d); box-shadow: 0 0 0 4px rgb(44 122 87 / .15) }
+
+/* ================= scanner ================= */
+body.mp-staff .page-content .scanner-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; align-items: start }
+body.mp-staff .page-content .camera-area { border-radius: 22px; overflow: hidden; background: radial-gradient(circle at 50% 40%, #2c4a60, #142030); min-height: 280px }
+body.mp-staff .page-content .guide-step { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px dashed var(--line) }
+@media (max-width: 900px) { body.mp-staff .page-content .scanner-grid { grid-template-columns: 1fr } }
+
+/* ================= pagination ================= */
+body.mp-staff .visitor-pagination { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; color: var(--muted); font-size: 14px }
+body.mp-staff .pagination-links { display: flex; gap: 6px; flex-wrap: wrap }
+body.mp-staff .pagination-link { min-width: 40px; height: 40px; padding: 0 12px; display: inline-grid; place-items: center; border-radius: 12px; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; font-weight: 600 }
+body.mp-staff .pagination-link.active { background: var(--ink); color: #fff; box-shadow: none } body.mp-staff .pagination-link.disabled { opacity: .45; pointer-events: none }
+
+@media (max-width: 640px) {
+  body.mp-staff .page-content .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  body.mp-staff .page-content thead th, body.mp-staff .page-content tbody td { padding: 11px 12px; font-size: 13.5px }
+}
+@media (prefers-reduced-motion: reduce) { body.mp-staff *, body.mp-staff *::before, body.mp-staff *::after { animation: none !important; transition: none !important } }
+
+/* ---- View = eye icon (site-wide) ---- */
+a.mp-eye, .mp-eye { display: inline-grid !important; place-items: center; width: 36px !important; height: 36px !important; min-width: 36px; min-height: 0 !important; padding: 0 !important; border-radius: 50% !important; font-size: 0 !important; gap: 0 !important; background: var(--sky-2, #e8f3fb) !important; color: var(--sky-ink, #2f6e9e) !important; border: 0 !important; box-shadow: inset 0 0 0 1.5px rgb(47 110 158 / .18) !important; transition: background .2s, color .2s, transform .2s }
+a.mp-eye:hover, .mp-eye:hover { background: var(--ink, #243247) !important; color: #fff !important; transform: translateY(-1px) }
+.mp-eye .mp-eye-ico { width: 18px !important; height: 18px !important; flex: none; margin: 0 !important; display: block }
+
+/* ---- tables fit the card: no sideways scroll on laptop/desktop ---- */
+@media (min-width: 901px) {
+  body.mp-staff .page-content .table-responsive { overflow-x: visible }
+  body.mp-staff .page-content table { table-layout: auto; font-size: 13.5px }
+  body.mp-staff .page-content thead th { padding: 11px 10px; white-space: normal; font-size: 12px }
+  body.mp-staff .page-content tbody td { padding: 11px 10px; white-space: normal; overflow-wrap: anywhere }
+  body.mp-staff .page-content tbody td:first-child { max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  body.mp-staff .page-content tbody td :is(.status, [class*="status"], .badge, .queue-btn, .mp-eye) { white-space: nowrap }
+  body.mp-staff .page-content tbody td:last-child { white-space: nowrap; width: 1% }
+}

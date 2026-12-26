@@ -1,0 +1,288 @@
+/*
+VOICE   The museum's control room: calm, exact, quietly warm. Work first, playful only in the logo and accents.
+IDEA    A museum back office: navy wall, cream paper, sun-yellow labels, colour-coded status tags like exhibit tickets.
+PICTURE The data itself (KPI cards, charts, tables) on white sheets; no decoration behind numbers.
+COLOUR  Cream ground, white sheets, navy #243247 sidebar and ink; sun marks "you are here"; mint / sky / sun / coral for status.
+TYPE    Great Vibes / Aref Ruqaa for the logo only; Plus Jakarta Sans / IBM Plex Sans Arabic everywhere else.
+LAYOUT  Fixed navy sidebar + sticky glass topbar; content max 1440px; tables scroll inside their sheet on phones.
+Scope: body.mp-admin (layouts/dashboard.blade.php). Loaded last, after every page stylesheet.
+*/
+body.mp-admin {
+  --ink: #243247; --ink-2: #172235; --ink-3: #101a2a; --soft-ink: #4a5566; --muted: #69727f;
+  --cream: #fff9f0; --paper: #fffdf8; --line: #ece4d8; --line-2: #e2d8c9; --hover: #fbf6ee;
+  --sky: #b9ddf5; --sky-l: #e8f3fb; --sky-d: #2f6e9e; --sun: #ffda76; --sun-l: #fff3cf; --sun-d: #8a6200;
+  --mint: #bce5d0; --mint-l: #e6f3ec; --mint-d: #2c7a57; --coral: #ffb5a7; --coral-l: #ffeee9; --coral-d: #b9503c;
+  --f: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; --f-ar: 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif;
+  --script: 'Great Vibes', 'Segoe Script', cursive; --script-ar: 'Aref Ruqaa', serif;
+  --r: 20px; --r-sm: 12px; --ease: cubic-bezier(.2, .8, .2, 1);
+  --sheet-shadow: 0 1px 2px rgb(36 50 71 / .04), 0 8px 28px rgb(36 50 71 / .05);
+  /* legacy nx tokens, remapped */
+  --nx-primary: var(--ink); --nx-primary-hover: var(--ink-2); --nx-primary-active: var(--ink-3); --nx-accent: var(--coral-d); --nx-accent-soft: var(--sun);
+  --nx-bg: var(--cream); --nx-surface: var(--hover); --nx-card: #fff; --nx-sidebar: var(--ink);
+  --nx-text: var(--ink); --nx-text-secondary: var(--soft-ink); --nx-text-muted: var(--muted); --nx-border: var(--line); --nx-divider: var(--line);
+  --nx-sidebar-width: 268px; --nx-topbar-height: 74px; --nx-dashboard-container: 1440px;
+  margin: 0; background: var(--cream); color: var(--ink); font-family: var(--f); font-size: 15px; -webkit-font-smoothing: antialiased;
+}
+html[dir=rtl] body.mp-admin { font-family: var(--f-ar) }
+body.mp-admin *, body.mp-admin *::before, body.mp-admin *::after { box-sizing: border-box }
+body.mp-admin :focus-visible { outline: 3px solid var(--sky-d); outline-offset: 2px }
+body.mp-admin :is(input, select, textarea, button) { font-family: inherit }
+
+/* ================= shell ================= */
+body.mp-admin .nx-dashboard { background: var(--cream); min-height: 100vh }
+body.mp-admin .mp-side { width: var(--nx-sidebar-width); background: linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%); color: #dfe5ee; border: 0; padding: 18px 14px; position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; z-index: 60 }
+html[dir=rtl] body.mp-admin .mp-side { border: 0 }
+body.mp-admin .mp-side-brand { padding: 6px 8px 22px; color: #fff }
+body.mp-admin .mp-logo { display: flex; gap: 12px; align-items: center; text-decoration: none; color: #fff }
+body.mp-admin .mp-logo-mark { width: 42px; height: 42px; flex: none; border-radius: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 8px; background: #fff }
+body.mp-admin .mp-logo-mark i { border-radius: 50%; background: var(--sky) } body.mp-admin .mp-logo-mark i:nth-child(2) { background: var(--sun) } body.mp-admin .mp-logo-mark i:nth-child(3) { background: var(--coral); grid-column: span 2; border-radius: 6px }
+body.mp-admin .mp-logo-txt b { display: block; font-family: var(--script); font-weight: 400; font-size: 28px; line-height: 1; white-space: nowrap }
+html[dir=rtl] body.mp-admin .mp-logo-txt b { font-family: var(--script-ar); font-weight: 700; font-size: 22px; line-height: 1.35 }
+body.mp-admin .mp-logo-txt small { display: block; font-size: 11.5px; font-weight: 600; color: var(--sun); margin-top: 3px; letter-spacing: .02em }
+body.mp-admin .mp-side-nav { flex: 1; overflow-y: auto; padding: 4px 0; scrollbar-width: none }
+body.mp-admin .mp-side-group { display: grid; gap: 2px; padding: 8px 0; border-top: 1px solid rgb(255 255 255 / .07) } body.mp-admin .mp-side-group:first-child { border-top: 0; padding-top: 0 }
+body.mp-admin .mp-side .nx-sidebar__link { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; margin: 0; padding: 10px 12px; border-radius: 14px; border: 0; background: transparent; color: #c9d2df; font: 500 14.5px/1.2 inherit; font-family: inherit; text-decoration: none; text-align: start; cursor: pointer; transition: background .25s, color .25s }
+body.mp-admin .mp-side .nx-sidebar__link svg { flex: none; opacity: .85 }
+body.mp-admin .mp-side .nx-sidebar__link:hover { background: rgb(255 255 255 / .07); color: #fff }
+body.mp-admin .mp-side .nx-sidebar__link.is-active { background: var(--sun); color: var(--ink); font-weight: 700; box-shadow: 0 8px 20px rgb(0 0 0 / .18) }
+body.mp-admin .mp-side .nx-sidebar__link.is-active svg { opacity: 1 }
+body.mp-admin .mp-side-foot { padding: 10px 0 0; border-top: 1px solid rgb(255 255 255 / .08); display: grid; gap: 2px }
+body.mp-admin .mp-side-foot form { margin: 0 }
+body.mp-admin .mp-logout:hover { background: rgb(255 181 167 / .14) !important; color: var(--coral) !important }
+
+body.mp-admin .nx-dashboard__content { flex: 1; min-width: 0; display: flex; flex-direction: column }
+body.mp-admin .mp-top { position: sticky; top: 0; z-index: 40; min-height: var(--nx-topbar-height); padding: 12px clamp(16px, 2.6vw, 36px); background: rgb(255 249 240 / .85); backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid rgb(36 50 71 / .07); display: flex; align-items: center; justify-content: space-between; gap: 14px }
+body.mp-admin .mp-burger { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; border: 0; background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); cursor: pointer; padding: 0 }
+body.mp-admin .mp-burger:hover { box-shadow: inset 0 0 0 1.5px var(--ink) }
+body.mp-admin .mp-top-title { display: grid; line-height: 1.2 } body.mp-admin .mp-top-title small { font-size: 12px; font-weight: 600; color: var(--muted) } body.mp-admin .mp-top-title strong { font-size: 18px; font-weight: 700; letter-spacing: -.01em }
+body.mp-admin .nx-topbar__right { display: flex; align-items: center; gap: 8px }
+body.mp-admin .mp-today { display: inline-flex; gap: 6px; align-items: center; padding: 8px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; font-weight: 600; color: var(--soft-ink); white-space: nowrap }
+body.mp-admin .mp-top-link { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: #fff; box-shadow: inset 0 0 0 1px var(--line) } body.mp-admin .mp-top-link:hover { background: var(--sky-l) }
+body.mp-admin #languageToggle { min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 0; background: var(--ink); color: #fff; font: 700 13px inherit; font-family: inherit; cursor: pointer } body.mp-admin #languageToggle:hover { background: var(--ink-2) }
+body.mp-admin .mp-me { display: flex; align-items: center; gap: 10px; padding-inline-start: 6px }
+body.mp-admin .mp-me strong { display: block; font-size: 14px; line-height: 1.2 } body.mp-admin .mp-me small { display: block; font-size: 12px; color: var(--muted) }
+body.mp-admin .nx-avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--sky); color: var(--ink); font-weight: 700; flex: none }
+body.mp-admin .nx-dashboard__main { width: 100%; max-width: var(--nx-dashboard-container); margin-inline: auto; padding: clamp(14px, 2vw, 26px); animation: mpIn .6s var(--ease) both }
+@keyframes mpIn { from { opacity: 0; transform: translateY(10px) } }
+
+@media (min-width: 769px) { body.mp-admin .nx-dashboard.is-nav-collapsed .mp-side { display: none } }
+@media (max-width: 768px) {
+  body.mp-admin .mp-side { position: fixed; inset-block: 0; inset-inline-start: 0; box-shadow: 0 0 70px rgb(0 0 0 / .35); transition: transform .35s var(--ease) }
+  body.mp-admin .nx-dashboard.is-nav-closed-mobile .mp-side { transform: translateX(-105%) } html[dir=rtl] body.mp-admin .nx-dashboard.is-nav-closed-mobile .mp-side { transform: translateX(105%) }
+  body.mp-admin .mp-today, body.mp-admin .mp-me > div:last-child, body.mp-admin .mp-top-title small { display: none }
+}
+
+/* ================= page header ================= */
+body.mp-admin #nx-main .nx-page-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin: 0 0 16px; padding: 0; background: none; border: 0 }
+body.mp-admin #nx-main .nx-page-header h1 { margin: 0 0 6px; font-size: clamp(28px, 2.8vw, 40px); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; color: var(--ink) }
+html[dir=rtl] body.mp-admin #nx-main .nx-page-header h1 { letter-spacing: 0; line-height: 1.35 }
+body.mp-admin #nx-main .nx-page-header p { margin: 0; color: var(--soft-ink); font-size: 15.5px; max-width: 62ch }
+body.mp-admin #nx-main :is(h2, h3) { color: var(--ink); letter-spacing: -.015em }
+html[dir=rtl] body.mp-admin #nx-main :is(h2, h3) { letter-spacing: 0 }
+
+/* ================= sheets (panels / cards) ================= */
+body.mp-admin #nx-main :is([class$="-panel"], .museum-panel, .admin-details-card, .studio-tool-card, .studio-result-card, .studio-history-card, .studio-loading-card, .social-sharing-card) {
+  background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--sheet-shadow); padding: clamp(12px, 1.4vw, 18px)
+}
+body.mp-admin #nx-main :is([class$="-panel-header"], .museum-panel-header, .admin-details-header, .studio-section-header, .campaign-panel-header) { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; padding: 0 0 10px; border: 0; border-bottom: 1px solid var(--line); background: none }
+body.mp-admin #nx-main :is([class$="-panel-header"], .museum-panel-header, .admin-details-header) h2 { margin: 0 0 2px; font-size: 19px; font-weight: 700 }
+body.mp-admin #nx-main :is([class$="-panel-header"], .museum-panel-header, .admin-details-header) p { margin: 0; color: var(--muted); font-size: 14px }
+
+/* ================= KPI / stat cards ================= */
+body.mp-admin #nx-main :is([class*="-stats"], .museum-kpi-grid) { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px }
+body.mp-admin #nx-main :is([class*="stat-card"], .museum-kpi-card, .campaign-stat, .reward-stat) {
+  --acc: var(--sky); position: relative; overflow: hidden; display: flex; gap: 14px; align-items: center; min-height: 78px; padding: 14px 16px; border-radius: var(--r); border: 1px solid var(--line); background: #fff; box-shadow: var(--sheet-shadow); transition: transform .35s var(--ease), box-shadow .35s
+}
+body.mp-admin #nx-main :is([class*="stat-card"], .campaign-stat, .reward-stat) { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px }
+body.mp-admin #nx-main :is([class*="stat-card"], .museum-kpi-card, .campaign-stat, .reward-stat)::before { content: ''; position: absolute; inset-inline-start: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 0 4px 4px 0; background: var(--acc) }
+html[dir=rtl] body.mp-admin #nx-main :is([class*="stat-card"], .museum-kpi-card, .campaign-stat, .reward-stat)::before { border-radius: 4px 0 0 4px }
+body.mp-admin #nx-main :is([class*="stat-card"], .museum-kpi-card, .campaign-stat, .reward-stat):hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgb(36 50 71 / .09) }
+body.mp-admin #nx-main :is([class*="-stats"], .museum-kpi-grid) > :nth-child(4n+2) { --acc: var(--sun) }
+body.mp-admin #nx-main :is([class*="-stats"], .museum-kpi-grid) > :nth-child(4n+3) { --acc: var(--mint) }
+body.mp-admin #nx-main :is([class*="-stats"], .museum-kpi-grid) > :nth-child(4n+4) { --acc: var(--coral) }
+body.mp-admin #nx-main :is([class*="stat-card"], .campaign-stat, .reward-stat) p, body.mp-admin #nx-main .museum-kpi-label { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--muted); order: 0 }
+body.mp-admin #nx-main :is([class*="stat-card"], .campaign-stat, .reward-stat) :is(h2, h3, strong, b), body.mp-admin #nx-main .museum-kpi-value { margin: 0; font-size: clamp(24px, 2.2vw, 32px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
+body.mp-admin #nx-main .museum-kpi-icon { width: 52px; height: 52px; flex: none; border-radius: 16px; display: grid; place-items: center; background: var(--sky-l) !important; color: var(--sky-d) !important }
+body.mp-admin #nx-main .museum-kpi-grid > :nth-child(4n+2) .museum-kpi-icon { background: var(--sun-l) !important; color: var(--sun-d) !important }
+body.mp-admin #nx-main .museum-kpi-grid > :nth-child(4n+3) .museum-kpi-icon { background: var(--mint-l) !important; color: var(--mint-d) !important }
+body.mp-admin #nx-main .museum-kpi-grid > :nth-child(4n+4) .museum-kpi-icon { background: var(--coral-l) !important; color: var(--coral-d) !important }
+
+/* ================= filters & forms ================= */
+body.mp-admin #nx-main :is(form[class*="-filters"], .museum-dashboard-filter, .museum-bookings-filter, .slots-filters) { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; padding: 10px 12px; margin-bottom: 14px; border-radius: 16px; background: var(--hover); border: 1px solid var(--line); box-shadow: none }
+body.mp-admin #nx-main .museum-dashboard-filter { width: fit-content; padding: 10px 14px; align-items: center; background: #fff }
+body.mp-admin #nx-main :is(.filter-field, [class*="-filter-group"], .museum-filter-field, .museum-search-field) { display: grid; gap: 6px; flex: 1 1 170px; margin: 0 }
+body.mp-admin #nx-main :is(.filter-field, [class*="-filter-group"], .museum-filter-field, .museum-search-field, [class*="-field"], [class*="form-group"]) > label,
+body.mp-admin #nx-main .museum-dashboard-filter label { font-size: 13px; font-weight: 600; color: var(--soft-ink); margin: 0 }
+body.mp-admin #nx-main :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]):not([type=color]), select, textarea) {
+  width: 100%; min-height: 40px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--line-2); background: #fff; color: var(--ink); font-size: 15px; transition: border-color .2s, box-shadow .2s; box-shadow: none
+}
+body.mp-admin #nx-main textarea { min-height: 110px; resize: vertical; line-height: 1.5 }
+body.mp-admin #nx-main select { appearance: none; -webkit-appearance: none; padding-inline-end: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23243247' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: 16px; background-position: right 12px center }
+html[dir=rtl] body.mp-admin #nx-main select { background-position: left 12px center }
+body.mp-admin #nx-main .museum-dashboard-filter select { width: auto; min-width: 170px }
+body.mp-admin #nx-main :is(input, select, textarea):hover { border-color: #cdbfac }
+body.mp-admin #nx-main :is(input, select, textarea):focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px rgb(185 221 245 / .55) }
+body.mp-admin #nx-main input::placeholder, body.mp-admin #nx-main textarea::placeholder { color: #9aa1ab }
+body.mp-admin #nx-main input[type=checkbox], body.mp-admin #nx-main input[type=radio] { accent-color: var(--ink); width: 18px; height: 18px }
+
+/* ================= buttons ================= */
+body.mp-admin #nx-main :is(button, a)[class$="-btn"], body.mp-admin #nx-main :is(.apply-btn, .reset-btn) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 7px 16px; border-radius: 999px; border: 0; font-size: 13.5px; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .25s var(--ease), background .2s, box-shadow .2s, color .2s; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-2)
+}
+body.mp-admin #nx-main :is(button, a)[class$="-btn"]:hover { transform: translateY(-1px); box-shadow: inset 0 0 0 1.5px var(--ink) }
+body.mp-admin #nx-main :is(button, a)[class$="-btn"]:active { transform: scale(.97) }
+body.mp-admin #nx-main :is(button, a)[class$="-btn"] svg { width: 17px; height: 17px; flex: none }
+/* primary actions */
+body.mp-admin #nx-main :is([class*="add-btn"], [class*="save-btn"], [class*="publish-btn"]:not([class*="unpublish"]), .studio-generate-btn, .studio-approve-btn, .apply-btn, [class*="password-btn"], button[type=submit][class*="-btn"]:not([class*="delete"]):not([class*="cancel"]):not([class*="reset"]):not([class*="status"]):not([class*="toggle"]):not(.admin-action-btn)) {
+  background: var(--ink); color: #fff; box-shadow: 0 8px 20px rgb(36 50 71 / .18)
+}
+body.mp-admin #nx-main :is([class*="add-btn"], [class*="save-btn"], .studio-generate-btn, .apply-btn):hover { background: var(--ink-2); box-shadow: 0 12px 26px rgb(36 50 71 / .24) }
+body.mp-admin #nx-main :is([class*="add-btn"], .studio-generate-btn) { background: var(--sun); color: var(--ink); box-shadow: 0 8px 20px rgb(255 218 118 / .4) }
+body.mp-admin #nx-main :is([class*="add-btn"], .studio-generate-btn):hover { background: #ffd05a }
+/* destructive */
+body.mp-admin #nx-main :is([class*="delete"][class$="-btn"], .action-delete, [class*="unpublish-btn"], .reward-deactivate) { color: var(--coral-d); box-shadow: inset 0 0 0 1.5px #f3c9bf; background: var(--coral-l) }
+body.mp-admin #nx-main :is([class*="delete"][class$="-btn"], .action-delete):hover { background: var(--coral-d); color: #fff; box-shadow: none }
+/* quiet */
+body.mp-admin #nx-main :is([class*="cancel-btn"], [class*="reset-btn"], [class*="close-btn"]) { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-2) }
+body.mp-admin #nx-main :is([class*="close-btn"]) { width: 40px; min-height: 40px; padding: 0; border-radius: 50% }
+/* small row actions */
+body.mp-admin #nx-main :is(.admin-actions, [class$="-actions"]:not(.studio-header-actions)) { display: flex; gap: 5px; align-items: center; flex-wrap: nowrap }
+body.mp-admin #nx-main :is(.admin-actions, [class$="-actions"]) form { margin: 0; display: inline-flex }
+body.mp-admin #nx-main :is(.admin-action-btn, [class*="view-btn"], [class*="edit-btn"], .reward-status-btn, .ticket-toggle-btn, .campaign-status-select) { min-height: 32px; padding: 4px 11px; font-size: 12.5px; background: var(--hover); box-shadow: inset 0 0 0 1px var(--line); gap: 5px }
+body.mp-admin #nx-main :is(.admin-action-btn, [class*="view-btn"], [class*="edit-btn"], .reward-status-btn, .ticket-toggle-btn) svg { width: 15px; height: 15px }
+/* row actions inside tables: icon-only round buttons (the text stays for screen readers) */
+body.mp-admin #nx-main td :is([class*="view-btn"]:has(svg), [class*="edit-btn"]:has(svg), [class*="delete"][class$="-btn"]:has(svg), .admin-action-btn:has(svg)) { width: 32px; min-width: 32px; padding: 0; font-size: 0; gap: 0; border-radius: 50% }
+body.mp-admin #nx-main td :is([class*="view-btn"], [class*="edit-btn"], [class*="delete"][class$="-btn"], .admin-action-btn):has(svg) svg { width: 16px; height: 16px }
+body.mp-admin #nx-main td .campaign-status-select { width: auto; min-width: 120px; min-height: 32px; padding-block: 4px }
+/* nothing inside a table cell is drawn as a sheet */
+body.mp-admin #nx-main td :is([class$="-panel"], [class$="-card"], [class*="stat-card"], form) { background: none; border: 0; box-shadow: none; padding: 0; margin: 0; min-height: 0; border-radius: 0 }
+body.mp-admin #nx-main td::before { content: none }
+body.mp-admin #nx-main :is(.action-view, [class*="view-btn"]):hover { background: var(--sky-l); color: var(--sky-d); box-shadow: inset 0 0 0 1px #c5def0 }
+body.mp-admin #nx-main :is([class*="edit-btn"]):hover { background: var(--sun-l); color: var(--sun-d); box-shadow: inset 0 0 0 1px #f2dc9a }
+body.mp-admin #nx-main .admin-action-btn.action-delete { width: 36px; padding: 0; border-radius: 50% }
+body.mp-admin #nx-main .reward-activate { background: var(--mint-l); color: var(--mint-d); box-shadow: inset 0 0 0 1px #c3e3d2 }
+
+/* ================= tables ================= */
+body.mp-admin #nx-main :is([class$="-table-wrapper"], .table-scroll, .studio-history-wrapper) { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); background: #fff; box-shadow: none; padding: 0; margin: 0 }
+body.mp-admin #nx-main table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14.5px; background: #fff; border: 0; box-shadow: none; margin: 0 }
+body.mp-admin #nx-main thead th { position: sticky; top: 0; z-index: 1; padding: 10px 14px; background: var(--hover); color: var(--muted); font-size: 12.5px; font-weight: 700; text-align: start; white-space: nowrap; border: 0; border-bottom: 1px solid var(--line); text-transform: none; letter-spacing: 0 }
+body.mp-admin #nx-main tbody td { padding: 9px 14px; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); vertical-align: middle; background: transparent }
+body.mp-admin #nx-main tbody tr:last-child td { border-bottom: 0 }
+body.mp-admin #nx-main tbody tr { transition: background .2s } body.mp-admin #nx-main tbody tr:hover td { background: #fffcf6 }
+body.mp-admin #nx-main tbody td[colspan] { text-align: center; padding: 40px 16px; color: var(--muted) }
+body.mp-admin #nx-main :is(.user-name, .staff-name) { display: flex; align-items: center; gap: 10px }
+body.mp-admin #nx-main :is([class$="-avatar"]:not(.profile-avatar)) { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--sky); color: var(--ink); font-weight: 700; font-size: 14px }
+body.mp-admin #nx-main tbody tr:nth-child(3n+2) [class$="-avatar"] { background: var(--sun) } body.mp-admin #nx-main tbody tr:nth-child(3n) [class$="-avatar"] { background: var(--mint) }
+body.mp-admin #nx-main .user-role { display: inline-flex; padding: 4px 10px; border-radius: 999px; background: var(--hover); box-shadow: inset 0 0 0 1px var(--line); font-size: 12.5px; font-weight: 600 }
+
+/* ================= status chips ================= */
+body.mp-admin #nx-main :is(span, div)[class*="-status"]:not([class*="-status-"]), body.mp-admin #nx-main .museum-status {
+  --c: var(--muted); --b: #f1ede6; display: inline-flex; align-items: center; gap: 7px; width: fit-content; padding: 5px 12px 5px 10px; border-radius: 999px; background: var(--b); color: var(--c); font-size: 12.5px; font-weight: 700; line-height: 1.3; white-space: nowrap; border: 0; box-shadow: none
+}
+html[dir=rtl] body.mp-admin #nx-main :is(span, div)[class*="-status"]:not([class*="-status-"]) { padding: 5px 10px 5px 12px }
+body.mp-admin #nx-main :is(span, div)[class*="-status"]:not([class*="-status-"])::before, body.mp-admin #nx-main .museum-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none }
+body.mp-admin #nx-main :is(.status-active, .status-confirmed, .status-approved, .status-paid, .status-succeeded, .status-available, .status-published, .active, .published, .approved, .museum-status--confirmed):is([class*="-status"], .museum-status) { --c: var(--mint-d); --b: var(--mint-l) }
+body.mp-admin #nx-main :is(.status-pending, .status-waiting, .status-draft, .status-processing, .draft, .pending, .generated, .archived, .museum-status--waiting, .museum-status--pending):is([class*="-status"], .museum-status) { --c: var(--sun-d); --b: var(--sun-l) }
+body.mp-admin #nx-main :is(.status-inside, .museum-status--inside, .status-completed, .museum-status--completed, .completed):is([class*="-status"], .museum-status) { --c: var(--sky-d); --b: var(--sky-l) }
+body.mp-admin #nx-main :is(.status-cancelled, .status-rejected, .status-failed, .status-inactive, .status-absent, .status-full, .status-closed, .status-refunded, .museum-status--cancelled, .museum-status--absent, .cancelled, .rejected, .inactive):is([class*="-status"], .museum-status) { --c: var(--coral-d); --b: var(--coral-l) }
+
+/* ================= details pages ================= */
+body.mp-admin #nx-main .admin-details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px }
+body.mp-admin #nx-main .admin-detail-item { padding: 14px 16px; border-radius: 14px; background: var(--hover); border: 1px solid var(--line) }
+body.mp-admin #nx-main .admin-detail-item > :first-child { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px }
+body.mp-admin #nx-main .admin-detail-item > :last-child { font-size: 15.5px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere }
+
+/* ================= dashboard charts ================= */
+body.mp-admin #nx-main .museum-charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 16px }
+body.mp-admin #nx-main .museum-chart-bar { background: linear-gradient(180deg, var(--sky-d), #4f8fc0) !important; border-radius: 10px 10px 4px 4px }
+body.mp-admin #nx-main .museum-bar-column:hover .museum-chart-bar { background: linear-gradient(180deg, var(--ink), var(--sky-d)) !important }
+body.mp-admin #nx-main .museum-bar-value { color: var(--ink); font-weight: 700 }
+body.mp-admin #nx-main .museum-bar-label { color: var(--muted); font-size: 12px }
+body.mp-admin #nx-main .museum-css-ring { background: conic-gradient(var(--mint-d) var(--completion, 0%), var(--line) 0) !important }
+body.mp-admin #nx-main .museum-css-ring-inner { background: #fff !important } body.mp-admin #nx-main .museum-css-ring-inner strong { color: var(--ink); font-weight: 600; letter-spacing: -.03em }
+
+/* ================= pagination ================= */
+body.mp-admin .admin-pagination { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; color: var(--muted); font-size: 14px }
+body.mp-admin .admin-pagination-links { display: flex; gap: 6px; flex-wrap: wrap }
+body.mp-admin .admin-page-link { min-width: 40px; height: 40px; padding: 0 12px; display: inline-grid; place-items: center; border-radius: 12px; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; font-weight: 600; border: 0 }
+body.mp-admin .admin-page-link:hover { box-shadow: inset 0 0 0 1.5px var(--ink) }
+body.mp-admin .admin-page-link.current { background: var(--ink); color: #fff; box-shadow: none }
+body.mp-admin .admin-page-link.disabled { opacity: .45; pointer-events: none }
+body.mp-admin .admin-page-size select { min-height: 40px; width: auto }
+
+/* ================= modals (box only; open / close stays with the page scripts) ================= */
+body.mp-admin :is(.campaign-modal, .ticket-modal, .reward-modal, .studio-preview-modal) > :first-child:not(script) { border-radius: 24px }
+body.mp-admin :is([class$="-modal-header"]) { border-bottom: 1px solid var(--line) }
+body.mp-admin :is([class$="-modal-header"]) h2, body.mp-admin :is([class$="-modal-header"]) h3 { font-weight: 600; letter-spacing: -.02em }
+
+/* phones: tables keep all columns and scroll inside their sheet */
+@media (max-width: 640px) {
+  body.mp-admin #nx-main :is([class*="-stats"], .museum-kpi-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  body.mp-admin #nx-main :is([class*="stat-card"], .museum-kpi-card, .campaign-stat, .reward-stat) { min-height: 84px; padding: 14px }
+  body.mp-admin #nx-main .museum-kpi-icon { display: none }
+  body.mp-admin #nx-main thead th, body.mp-admin #nx-main tbody td { padding: 11px 12px; font-size: 13.5px }
+}
+@media (prefers-reduced-motion: reduce) { body.mp-admin *, body.mp-admin *::before, body.mp-admin *::after { animation: none !important; transition: none !important } }
+
+/* ---- View = eye icon (site-wide) ---- */
+a.mp-eye, .mp-eye { display: inline-grid !important; place-items: center; width: 36px !important; height: 36px !important; min-width: 36px; min-height: 0 !important; padding: 0 !important; border-radius: 50% !important; font-size: 0 !important; gap: 0 !important; background: var(--sky-2, #e8f3fb) !important; color: var(--sky-ink, #2f6e9e) !important; border: 0 !important; box-shadow: inset 0 0 0 1.5px rgb(47 110 158 / .18) !important; transition: background .2s, color .2s, transform .2s }
+a.mp-eye:hover, .mp-eye:hover { background: var(--ink, #243247) !important; color: #fff !important; transform: translateY(-1px) }
+.mp-eye .mp-eye-ico { width: 18px !important; height: 18px !important; flex: none; margin: 0 !important; display: block }
+
+/* ---- tables fit the card: no sideways scroll on laptop/desktop ---- */
+@media (min-width: 901px) {
+  body.mp-admin #nx-main :is([class*="table-wrapper"], [class*="table-container"], .table-responsive) { overflow-x: visible }
+  body.mp-admin #nx-main table { width: 100%; table-layout: auto }
+  body.mp-admin #nx-main table :is(th, td) { white-space: normal; overflow-wrap: anywhere }
+  body.mp-admin #nx-main table td:last-child { white-space: nowrap; width: 1% }
+  body.mp-admin #nx-main table td :is([class*="status"], .badge) { white-space: nowrap }
+}
+
+/* =========================================================
+   ONE STYLE FOR EVERY ROW ACTION (view / edit / toggle / delete)
+   Same size circle, icon only, text kept for screen readers + tooltip.
+   ========================================================= */
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) { white-space: nowrap }
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions) { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; gap: 6px !important; justify-content: flex-start !important }
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions) form { display: inline-flex !important; margin: 0 !important }
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.admin-action-btn, [class*="view-btn"], .mp-eye, .ticket-edit-btn, .reward-edit-btn, .edit-btn, .ticket-delete-btn, .reward-delete-btn, .delete-btn, .campaign-delete-btn, .ticket-toggle-btn, .reward-status-btn) {
+  position: relative !important; display: inline-grid !important; place-items: center !important; flex: none !important;
+  width: 34px !important; height: 34px !important; min-width: 34px !important; min-height: 0 !important; max-width: 34px !important;
+  padding: 0 !important; margin: 0 !important; border: 0 !important; border-radius: 50% !important;
+  font-size: 0 !important; line-height: 0 !important; gap: 0 !important; letter-spacing: 0 !important; overflow: hidden !important;
+  text-decoration: none !important; cursor: pointer; transform: none !important; transition: background .2s, color .2s, box-shadow .2s !important;
+}
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.admin-action-btn, [class*="view-btn"], .mp-eye, .ticket-edit-btn, .reward-edit-btn, .edit-btn, .ticket-delete-btn, .reward-delete-btn, .delete-btn, .campaign-delete-btn, .ticket-toggle-btn, .reward-status-btn) > svg, body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.admin-action-btn, [class*="view-btn"], .mp-eye, .ticket-edit-btn, .reward-edit-btn, .edit-btn, .ticket-delete-btn, .reward-delete-btn, .delete-btn, .campaign-delete-btn, .ticket-toggle-btn, .reward-status-btn) > img, body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.admin-action-btn, [class*="view-btn"], .mp-eye, .ticket-edit-btn, .reward-edit-btn, .edit-btn, .ticket-delete-btn, .reward-delete-btn, .delete-btn, .campaign-delete-btn, .ticket-toggle-btn, .reward-status-btn) > i, body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.admin-action-btn, [class*="view-btn"], .mp-eye, .ticket-edit-btn, .reward-edit-btn, .edit-btn, .ticket-delete-btn, .reward-delete-btn, .delete-btn, .campaign-delete-btn, .ticket-toggle-btn, .reward-status-btn) > span { display: none !important }
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.admin-action-btn, [class*="view-btn"], .mp-eye, .ticket-edit-btn, .reward-edit-btn, .edit-btn, .ticket-delete-btn, .reward-delete-btn, .delete-btn, .campaign-delete-btn, .ticket-toggle-btn, .reward-status-btn)::after { display: none !important; content: none !important }
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.admin-action-btn, [class*="view-btn"], .mp-eye, .ticket-edit-btn, .reward-edit-btn, .edit-btn, .ticket-delete-btn, .reward-delete-btn, .delete-btn, .campaign-delete-btn, .ticket-toggle-btn, .reward-status-btn)::before {
+  content: '' !important; display: block !important; position: static !important; inset: auto !important; transform: none !important;
+  width: 17px !important; height: 17px !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; opacity: 1 !important;
+  background: currentColor !important; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat;
+}
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.admin-action-btn.action-view, [class*="view-btn"], .mp-eye) { background: #e8f3fb !important; color: #2f6e9e !important; box-shadow: inset 0 0 0 1.5px rgb(47 110 158 / .2) !important }
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.admin-action-btn.action-view, [class*="view-btn"], .mp-eye)::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") }
+
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.ticket-edit-btn, .reward-edit-btn, .edit-btn) { background: #fff6dc !important; color: #8a6200 !important; box-shadow: inset 0 0 0 1.5px rgb(138 98 0 / .18) !important }
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.ticket-edit-btn, .reward-edit-btn, .edit-btn)::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z'/%3E%3Cpath d='m13.5 6.5 4 4'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z'/%3E%3Cpath d='m13.5 6.5 4 4'/%3E%3C/svg%3E") }
+
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.ticket-delete-btn, .reward-delete-btn, .delete-btn, .campaign-delete-btn, .action-delete) { background: #fdeeea !important; color: #b9503c !important; box-shadow: inset 0 0 0 1.5px rgb(185 80 60 / .2) !important }
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.ticket-delete-btn, .reward-delete-btn, .delete-btn, .campaign-delete-btn, .action-delete)::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'/%3E%3C/svg%3E") }
+
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) .action-reject { background: #fdeeea !important; color: #b9503c !important; box-shadow: inset 0 0 0 1.5px rgb(185 80 60 / .2) !important }
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) .action-reject::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 6 12 12M18 6 6 18'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 6 12 12M18 6 6 18'/%3E%3C/svg%3E") }
+
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) .action-approve { background: #e7f5ee !important; color: #2c7a57 !important; box-shadow: inset 0 0 0 1.5px rgb(44 122 87 / .2) !important }
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) .action-approve::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") }
+
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.ticket-toggle-btn.activate-btn, .reward-status-btn.reward-activate) { background: #e7f5ee !important; color: #2c7a57 !important; box-shadow: inset 0 0 0 1.5px rgb(44 122 87 / .2) !important }
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.ticket-toggle-btn.activate-btn, .reward-status-btn.reward-activate)::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v8'/%3E%3Cpath d='M7 6.5a7 7 0 1 0 10 0'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v8'/%3E%3Cpath d='M7 6.5a7 7 0 1 0 10 0'/%3E%3C/svg%3E") }
+
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.ticket-toggle-btn.deactivate-btn, .reward-status-btn.reward-deactivate) { background: #f1eee8 !important; color: #4b5668 !important; box-shadow: inset 0 0 0 1.5px rgb(36 50 71 / .14) !important }
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.ticket-toggle-btn.deactivate-btn, .reward-status-btn.reward-deactivate)::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6v12M15 6v12'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6v12M15 6v12'/%3E%3C/svg%3E") }
+
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.admin-action-btn, [class*="view-btn"], .mp-eye, .ticket-edit-btn, .reward-edit-btn, .edit-btn, .ticket-delete-btn, .reward-delete-btn, .delete-btn, .campaign-delete-btn, .ticket-toggle-btn, .reward-status-btn):hover { background: #243247 !important; color: #fff !important; box-shadow: none !important }
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.admin-action-btn, [class*="view-btn"], .mp-eye, .ticket-edit-btn, .reward-edit-btn, .edit-btn, .ticket-delete-btn, .reward-delete-btn, .delete-btn, .campaign-delete-btn, .ticket-toggle-btn, .reward-status-btn):focus-visible { outline: 3px solid #2f6e9e !important; outline-offset: 2px }
+/* actions: keep every button next to each other, icons centred */
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions) > form { flex: none !important; width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; padding: 0 !important }
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions) > :is(a, button) { width: 34px !important; min-width: 34px !important }
+body.mp-admin #nx-main :is(.admin-actions, .staff-actions, .ticket-actions, .campaign-actions, .slot-actions, td) :is(.admin-action-btn, [class*="view-btn"], .mp-eye, .ticket-edit-btn, .reward-edit-btn, .edit-btn, .ticket-delete-btn, .reward-delete-btn, .delete-btn, .campaign-delete-btn, .ticket-toggle-btn, .reward-status-btn) { display: inline-flex !important; align-items: center !important; justify-content: center !important; vertical-align: middle !important }
