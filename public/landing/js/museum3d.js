@@ -126,6 +126,25 @@
     </section>`;
   }
 
+  function reviewsBlock() {
+    const list = (SQ.reviews || []).filter(r => r && r.rating && r.comment);
+    if (!list.length) return '';
+    const stars = n => Array.from({ length: 5 }, (_, i) => `<i class="${i < n ? 'on' : ''}">★</i>`).join('');
+    return `
+    <section class="mp-revs" aria-label="${L('Visitor reviews', 'آراء الزوار')}">
+      <div class="wrap">
+        <div class="mp-revs-head" data-rv><p class="mp-script sm" aria-hidden="true">${L('From our visitors', 'من زوارنا')}</p><h2>${L('What families say.', 'ماذا تقول العائلات.')}</h2></div>
+        <div class="mp-revs-grid">
+          ${list.map(r => `<figure class="mp-rev" data-rv>
+            <div class="mp-rev-stars" aria-label="${r.rating}/5">${stars(r.rating)}</div>
+            ${r.comment ? `<blockquote dir="auto">${e(r.comment)}</blockquote>` : ''}
+            <figcaption><span class="mp-rev-av" aria-hidden="true">${e((r.name || '?').charAt(0))}</span><b dir="auto">${e(r.name || L('Visitor', 'زائر'))}</b></figcaption>
+          </figure>`).join('')}
+        </div>
+      </div>
+    </section>`;
+  }
+
   function render() {
     return `
     <div class="mp-home">
@@ -150,6 +169,7 @@
       ${visitBlock()}
       ${galleriesBlock()}
       ${programsBlock()}
+      ${reviewsBlock()}
       <section class="mp-final">
         <div class="wrap mp-final-in" data-rv>
           <p class="mp-script xl" aria-hidden="true">${L('See you soon', 'نراكم قريبًا')}</p>

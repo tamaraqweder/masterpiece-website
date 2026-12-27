@@ -28,6 +28,7 @@
 
   <script>
       SQ.ticketTypes = {{ \Illuminate\Support\Js::from($ticketTypes) }};
+      SQ.reviews = {{ \Illuminate\Support\Js::from($reviews ?? []) }};
   </script>
   <script src="{{ asset('landing/js/i18n.js') }}"></script>
   <script src="{{ asset('landing/js/landing-data.js') }}"></script>
